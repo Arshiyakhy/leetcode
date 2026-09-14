@@ -1,4 +1,4 @@
-# LeetCode
+# LeetCode 150 blind 
 
 Personal archive of LeetCode problems I've solved, organized by topic, with notes for review.
 
