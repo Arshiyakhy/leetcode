@@ -43,31 +43,8 @@ ALERTS = {"TIP": "Key idea", "IMPORTANT": "Pattern to remember", "WARNING": "Wat
           "CAUTION": "Watch out", "NOTE": "Note"}
 
 
-# The figures are drawn in GitHub's colours for the READMEs. In the notebook they are
-# recoloured to its palette (003135 024950 964734 0fa4af afdde5), one map per theme.
-RECOLOR = {
-    "fig-l": {
-        "#ffffff": "#f7fbfc", "#1f2328": "#003135", "#59636e": "#4a6f73", "#d0d7de": "#cfe5e9",
-        "#f6f8fa": "#eef7f9", "#e0431a": "#964734", "#ffe6dd": "#f1e1db", "#0969da": "#024950",
-        "#ddf4ff": "#cfeaef", "#1a7f37": "#0a7f88", "#dafbe1": "#d4f1f4", "#bf8700": "#024950",
-        "#d4a72c": "#024950", "#cf222e": "#964734",
-    },
-    "fig-d": {
-        "#0d1117": "#003135", "#e6edf3": "#e6f4f6", "#9198a1": "#8fbcc3", "#30363d": "#0d4a50",
-        "#161b22": "#01282c", "#ff6a3d": "#d9825f", "#3a1a10": "#3e2c25", "#4493f8": "#afdde5",
-        "#0c2d6b": "#024950", "#3fb950": "#0fa4af", "#0f2e1a": "#064a50", "#d29922": "#afdde5",
-        "#d4a72c": "#afdde5", "#f85149": "#d9825f", "#cf222e": "#d9825f", "#ffffff": "#e6f4f6",
-    },
-}
-
-
-def recolor(svg: str, theme: str) -> str:
-    cmap = RECOLOR[theme]
-    return re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: cmap.get(m.group(0).lower(), m.group(0)), svg)
-
-
 def inline_figures(body: str, problem_dir: Path) -> str:
-    """Swap each <picture> for two embedded images, one per theme, in the notebook's palette."""
+    """Swap each <picture> for two embedded images, one per theme."""
     def repl(m):
         light = re.search(r'src="(assets/[^"]+)"', m.group(0))
         if not light:
@@ -78,7 +55,7 @@ def inline_figures(body: str, problem_dir: Path) -> str:
         for cls, rel in (("fig-l", light.group(1)), ("fig-d", light.group(1).replace("-light.", "-dark."))):
             f = problem_dir / rel
             if f.exists():
-                data = base64.b64encode(recolor(f.read_text(encoding="utf-8"), cls).encode("utf-8")).decode()
+                data = base64.b64encode(f.read_bytes()).decode()
                 out.append(f'<img class="fig {cls}" alt="{alt}" src="data:image/svg+xml;base64,{data}">')
         return "\n".join(out)
     return re.sub(r"<picture>.*?</picture>", repl, body, flags=re.S)
