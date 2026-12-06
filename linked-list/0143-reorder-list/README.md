@@ -1,10 +1,22 @@
-# 143. Reorder List
+<!--
+Title: Reorder List
+Difficulty: Medium
+Topic: Linked List, Two Pointers, Recursion (combines: midpoint finding + reversal + merge)
+Link: https://leetcode.com/problems/reorder-list/
+-->
 
-**Link:** https://leetcode.com/problems/reorder-list/
-**Difficulty:** Medium
-**Topic:** Linked List, Two Pointers, Recursion (combines: midpoint finding + reversal + merge)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="143. Reorder List · Medium · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/reorder-list/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given the head of a singly linked list `L0 -> L1 -> ... -> Ln`, reorder it
 **in-place** into the form:
@@ -21,7 +33,8 @@ Input:  1 -> 2 -> 3 -> 4
 Output: 1 -> 4 -> 2 -> 3
 ```
 
-## The Brute Force (and why we don't stop there)
+<details>
+<summary><b>Brute force, and why we don't stop there</b></summary>
 
 The direct-but-clumsy idea: dump every node into an array (or use a
 stack), then rebuild the list by alternately picking from the front and
@@ -51,7 +64,12 @@ the end." The whole point of the smarter solution is: linked lists don't
 support random access, but you can _simulate_ "access from both ends" in
 O(1) space by physically splitting and reversing the list instead.
 
-## The Key Insight
+</details>
+
+## The idea
+
+> [!TIP]
+> Three tools in a row: find the middle with slow/fast, reverse the second half in place, then weave the halves together.
 
 Reordering `L0, Ln, L1, Ln-1, L2, Ln-2, ...` is really just **interleaving
 two halves of the list — the front half in its original order, and the
@@ -72,7 +90,14 @@ Recognizing that a "new" problem is actually three familiar patterns
 chained together is a big part of getting efficient at these — the hard
 part isn't inventing new tricks, it's noticing which old tricks combine.
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 143. Reorder List" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ### Step 1 — Find the middle
 
@@ -132,7 +157,8 @@ while second:
   leaves any leftover middle node from an odd-length list in place at the
   end untouched.
 
-### Trace through `[1, 2, 3, 4]`
+<details>
+<summary><b>Trace through <code>[1, 2, 3, 4]</code></b></summary>
 
 **Step 1 (find middle):** `fast` starts at `2`.
 
@@ -156,6 +182,8 @@ second=3`.
 
 Result: `1 -> 4 -> 2 -> 3` ✓ — exactly matches the expected output.
 
+</details>
+
 ## Complexity
 
 - **Time: O(n)** — each of the three steps (find middle, reverse, merge)
@@ -164,11 +192,12 @@ Result: `1 -> 4 -> 2 -> 3` ✓ — exactly matches the expected output.
   arrays, no recursion, no extra data structures. This is the best
   possible space complexity, beating the O(n)-space array approach.
 
-## Pattern to Remember
+## Pattern to remember
 
-**Complex in-place linked list restructuring often decomposes into: find
-midpoint (fast/slow) → reverse a portion (three-pointer reversal) → merge
-back together (splice while walking two pointers).**
+> [!IMPORTANT]
+> **Complex in-place linked list restructuring often decomposes into: find
+> midpoint (fast/slow) → reverse a portion (three-pointer reversal) → merge
+> back together (splice while walking two pointers).**
 
 This exact three-step combo pattern reappears in:
 
@@ -183,7 +212,7 @@ reversal, merge/splice) from earlier problems, recognizing when a new
 problem is "just" a combination of them becomes much faster than solving
 from scratch each time.
 
-## Edge Cases Handled
+## Edge cases
 
 - **Single node** (`[1]`) — `fast = head.next = None` immediately, loop
   never runs, `slow` stays at the only node. `second = slow.next = None`,
@@ -197,8 +226,7 @@ None`. List is untouched — correct, nothing to reorder.
   correctly for both cases; verified with both the 4-node and 5-node test
   cases above.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did the fast pointer's
-starting position confuse you at first? Did you originally try the O(n)
-space array approach before working out the O(1) in-place version?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did the fast pointer's starting position confuse you at first? Did you originally try the O(n) space array approach before working out the O(1) in-place version?

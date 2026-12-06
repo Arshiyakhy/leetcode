@@ -1,18 +1,40 @@
-# 198. House Robber
+<!--
+Title: House Robber
+Difficulty: Medium
+Topic: Dynamic Programming, Memoization
+Link: https://leetcode.com/problems/house-robber/
+-->
 
-**Link:** https://leetcode.com/problems/house-robber/
-**Difficulty:** Medium
-**Topic:** Dynamic Programming, Memoization
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="198. House Robber · Medium · O(n) time, O(n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/house-robber/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Each house has some money; you can't rob two adjacent houses. Return the maximum you can rob.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> f(i) = best total if house i is the last one robbed: nums[i] + the better of f(i − 2) and f(i − 3).
 
 Here `f(i)` = the best total **if you rob house `i`** (and it's the last one robbed). The previous robbed house must be `i - 2` or `i - 3` — skipping more than two houses in a row is never better, because you could always also rob the one in the middle. The answer is the best of ending at the last or second-to-last house.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 198. House Robber" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -42,14 +64,16 @@ class Solution:
 - **Time:** O(n) — each `i` is computed once.
 - **Space:** O(n) — memo and recursion stack.
 
-## Pattern to Remember
+## Pattern to remember
 
-**Take / skip DP.** Reused in House Robber II (run it twice on the circular array) and Delete and Earn.
+> [!IMPORTANT]
+> **Take / skip DP.** Reused in House Robber II (run it twice on the circular array) and Delete and Earn.
 
-## Edge Cases Handled
+## Edge cases
 
 - One house → `f(-1) = 0`, so `max(nums[0], 0)` works.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

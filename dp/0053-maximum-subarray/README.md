@@ -1,10 +1,22 @@
-# 53. Maximum Subarray
+<!--
+Title: Maximum Subarray
+Difficulty: Medium
+Topic: Array, Dynamic Programming (Kadane's Algorithm)
+Link: https://leetcode.com/problems/maximum-subarray/
+-->
 
-**Link:** https://leetcode.com/problems/maximum-subarray/
-**Difficulty:** Medium
-**Topic:** Array, Dynamic Programming (Kadane's Algorithm)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="53. Maximum Subarray · Medium · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/maximum-subarray/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given an integer array `nums`, find the contiguous subarray (containing at
 least one number) with the largest sum, and return that sum.
@@ -14,7 +26,8 @@ Input:  nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
 Output: 6        # subarray [4, -1, 2, 1] sums to 6
 ```
 
-## The Brute Force (and why we don't stop there)
+<details>
+<summary><b>Brute force, and why we don't stop there</b></summary>
 
 Check every possible contiguous subarray:
 
@@ -31,7 +44,12 @@ calling `sum()` each time. Either way, we're redoing a lot of overlapping
 work: subarrays starting near each other share huge chunks of the same
 sum.
 
-## The Key Insight
+</details>
+
+## The idea
+
+> [!TIP]
+> Track the best sum of a subarray ending here. If that running sum goes negative it can only hurt, so restart from the current number.
 
 This is **Kadane's Algorithm**, and the insight is a single question asked
 at every index:
@@ -50,7 +68,14 @@ only on `curSum` at the _previous_ index (plus the current number) — a
 classic optimal-substructure relationship, computed in one pass instead of
 recomputing every subarray from scratch.
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 53. Maximum Subarray" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 maxSub, curSum = nums[0], 0
@@ -75,7 +100,8 @@ return maxSub
      point, not just the final one, since the best subarray might end
      earlier than the last index.
 
-### Trace through `[-2, 1, -3, 4, -1, 2, 1, -5, 4]`
+<details>
+<summary><b>Trace through <code>[-2, 1, -3, 4, -1, 2, 1, -5, 4]</code></b></summary>
 
 | num | curSum < 0? (reset?) | curSum after += num | maxSub       |
 | --- | -------------------- | ------------------- | ------------ |
@@ -91,6 +117,8 @@ return maxSub
 
 Final answer: `6` — matches `[4, -1, 2, 1]`.
 
+</details>
+
 ## Complexity
 
 - **Time: O(n)** — a single pass, constant work per element.
@@ -99,10 +127,11 @@ Final answer: `6` — matches `[4, -1, 2, 1]`.
   you can't do better than O(n) time since you must inspect every element
   at least once (an adversary could hide the max anywhere).
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Extend or restart?" → Kadane's Algorithm: a running value that resets
-whenever carrying it forward would only hurt.**
+> [!IMPORTANT]
+> **"Extend or restart?" → Kadane's Algorithm: a running value that resets
+> whenever carrying it forward would only hurt.**
 
 This is a slightly different flavor of the "running accumulator" pattern
 seen in Best Time to Buy/Sell Stock — there, the running value (`lowest`)
@@ -121,7 +150,7 @@ Related problems that build directly on this idea:
 - Best Time to Buy and Sell Stock — the "reset when it stops helping"
   cousin, applied to a running minimum instead of a running sum
 
-## Edge Cases Handled
+## Edge cases
 
 - **All negative numbers** (`[-1]`, `[-3, -2, -1]`) — because `maxSub`
   starts at `nums[0]` (a real array value) rather than `0`, the answer
@@ -133,8 +162,7 @@ Related problems that build directly on this idea:
 - **All positive / increasing sums** (`[5, 4, -1, 7, 8]`) — `curSum` never
   needs to reset, and the whole array ends up being the answer (`23`).
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up here — e.g. did you initially
-initialize `maxSub` to `0` and get a wrong answer on an all-negative test
-case?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you initially initialize `maxSub` to `0` and get a wrong answer on an all-negative test case?

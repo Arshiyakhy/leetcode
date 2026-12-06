@@ -31,5 +31,4 @@ Set-Content -Path (Join-Path $Dir "solution.py") -Value $solutionContent -NoNewl
 
 Write-Host "Created $Dir/"
 Write-Host ""
-Write-Host "Add this row to the index table in README.md:"
-Write-Host "| $Number | $Title | $Difficulty | $Topic | [link]($($Dir -replace '\\','/')) |"
+Write-Host "Fill in $Dir/README.md, then run: python viz/build.py"

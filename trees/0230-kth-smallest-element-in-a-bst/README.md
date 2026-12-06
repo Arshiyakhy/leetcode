@@ -1,10 +1,22 @@
-# 230. Kth Smallest Element in a BST
+<!--
+Title: Kth Smallest Element in a BST
+Difficulty: Medium
+Topic: Binary Search Tree, Depth-First Search (Inorder Traversal)
+Link: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+-->
 
-**Link:** https://leetcode.com/problems/kth-smallest-element-in-a-bst/
-**Difficulty:** Medium
-**Topic:** Binary Search Tree, Depth-First Search (Inorder Traversal)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="230. Kth Smallest Element in a BST · Medium · O(n) time, O(n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given the root of a **binary search tree (BST)** and an integer `k`,
 return the `k`-th smallest value among all node values in the tree
@@ -15,7 +27,10 @@ Input:  root = [3, 1, 4, null, 2], k = 1
 Output: 1
 ```
 
-## The Key Property of a BST (why this problem isn't "just any tree")
+## The idea
+
+> [!TIP]
+> An inorder traversal (left, node, right) of a BST visits values in increasing order, so the kth visit is the answer.
 
 A BST has a defining rule: for every node, everything in its **left**
 subtree is smaller, and everything in its **right** subtree is larger.
@@ -31,7 +46,14 @@ almost every "find the k-th / find the median / find values in a range"
 BST problem reduces to "do an inorder traversal, then do something simple
 with the resulting sorted sequence."
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 230. Kth Smallest Element in a BST" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 def inorder(self, root):
@@ -67,7 +89,8 @@ def kthSmallest(self, root, k):
   (converting the 1-indexed `k` from the problem into Python's 0-indexed
   list access).
 
-### Trace through `[3, 1, 4, null, 2]` (tree from the example)
+<details>
+<summary><b>Trace through <code>[3, 1, 4, null, 2]</code> (tree from the example)</b></summary>
 
 ```
         3
@@ -90,6 +113,8 @@ Inorder traversal order:
 
 Final `result = [1, 2, 3, 4]` — fully sorted, exactly as guaranteed by the
 inorder-on-a-BST property. For `k = 1`: `result[0] = 1` ✓.
+
+</details>
 
 ## Complexity
 
@@ -236,10 +261,11 @@ It's also a favorite interview "can you do better?" follow-up precisely
 because it's non-obvious and demonstrates a deeper understanding of tree
 structure manipulation.
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Do I need values from a BST in sorted order?" → inorder traversal,
-which produces sorted order automatically, with no separate sort step.**
+> [!IMPORTANT]
+> **"Do I need values from a BST in sorted order?" → inorder traversal,
+> which produces sorted order automatically, with no separate sort step.**
 
 This is the master key for a whole category of BST problems:
 
@@ -253,7 +279,7 @@ This is the master key for a whole category of BST problems:
 - Binary Tree Inorder Traversal — Morris Traversal itself is the direct
   O(1)-space answer to "traverse this tree without recursion or a stack"
 
-## Edge Cases Handled
+## Edge cases
 
 - **Single-node tree** (`[1]`, `k=1`) — traversal visits just the root,
   `result = [1]`, `result[0] = 1`. Correct.
@@ -264,9 +290,7 @@ This is the master key for a whole category of BST problems:
   the same as any other shape; no special casing needed, since the
   algorithm doesn't assume balance.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you consider the
-early-stopping iterative version, or go straight for the simpler
-build-then-index approach? Worth noting which one you'd reach for first in
-an interview under time pressure.)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you consider the early-stopping iterative version, or go straight for the simpler build-then-index approach? Worth noting which one you'd reach for first in an interview under time pressure.

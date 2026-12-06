@@ -1,18 +1,40 @@
-# 11. Container With Most Water
+<!--
+Title: Container With Most Water
+Difficulty: Medium
+Topic: Two Pointers, Greedy
+Link: https://leetcode.com/problems/container-with-most-water/
+-->
 
-**Link:** https://leetcode.com/problems/container-with-most-water/
-**Difficulty:** Medium
-**Topic:** Two Pointers, Greedy
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="11. Container With Most Water · Medium · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/container-with-most-water/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given heights of vertical lines, pick two that, together with the x-axis, hold the most water. Return that max area.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Start with the widest container. The shorter wall limits the area, so moving it is the only move that can ever help.
 
 Area = `min(h[l], h[r]) * (r - l)`. Start with the widest container. Moving the **taller** line inward can never help (width shrinks and height is still capped by the shorter line), so always move the **shorter** one.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 11. Container With Most Water" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -41,15 +63,17 @@ class Solution:
 - **Time:** O(n).
 - **Space:** O(1).
 
-## Pattern to Remember
+## Pattern to remember
 
-**Greedy two pointers: discard the side that can't improve the answer.** Brute force is O(n²) over all pairs.
+> [!IMPORTANT]
+> **Greedy two pointers: discard the side that can't improve the answer.** Brute force is O(n²) over all pairs.
 
-## Edge Cases Handled
+## Edge cases
 
 - Equal heights → moving either pointer is fine.
 - Two lines → one area computed.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

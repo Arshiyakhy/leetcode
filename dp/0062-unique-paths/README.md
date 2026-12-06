@@ -1,18 +1,40 @@
-# 62. Unique Paths
+<!--
+Title: Unique Paths
+Difficulty: Medium
+Topic: Dynamic Programming, Grid
+Link: https://leetcode.com/problems/unique-paths/
+-->
 
-**Link:** https://leetcode.com/problems/unique-paths/
-**Difficulty:** Medium
-**Topic:** Dynamic Programming, Grid
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="62. Unique Paths · Medium · O(m · n) time, O(m · n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/unique-paths/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 A robot on an `m × n` grid starts top-left and can only move right or down. How many unique paths reach the bottom-right?
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> You can only arrive from above or from the left, so paths(r, c) = paths(r − 1, c) + paths(r, c − 1). Edges have exactly 1 path.
 
 You reach `(r, c)` only from above `(r-1, c)` or from the left `(r, c-1)`, so `paths(r, c) = paths(r-1, c) + paths(r, c-1)`. Every cell in the first row or column has exactly one path.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 62. Unique Paths" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -34,15 +56,17 @@ class Solution:
 - **Time:** O(m · n).
 - **Space:** O(m · n) — reducible to O(n) by keeping one row.
 
-## Pattern to Remember
+## Pattern to remember
 
-**2D grid DP.** Closed form: `C(m + n - 2, m - 1)` (choose which of the moves are downs).
+> [!IMPORTANT]
+> **2D grid DP.** Closed form: `C(m + n - 2, m - 1)` (choose which of the moves are downs).
 
-## Edge Cases Handled
+## Edge cases
 
 - `1 × 1` grid → `1`.
 - Single row or column → `1`.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

@@ -1,18 +1,40 @@
-# 242. Valid Anagram
+<!--
+Title: Valid Anagram
+Difficulty: Easy
+Topic: Hash Map, String, Counting
+Link: https://leetcode.com/problems/valid-anagram/
+-->
 
-**Link:** https://leetcode.com/problems/valid-anagram/
-**Difficulty:** Easy
-**Topic:** Hash Map, String, Counting
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="242. Valid Anagram · Easy · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/valid-anagram/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given two strings `s` and `t`, return `true` if `t` is an anagram of `s` (same letters, same counts, any order).
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Count every letter of s up and every letter of t down. They are anagrams only if every count ends at zero.
 
 Two strings are anagrams exactly when every character appears the same number of times in both. So instead of sorting, count: add `+1` for each char of `s`, `-1` for each char of `t`, and check every count ends at `0`.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 242. Valid Anagram" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -40,15 +62,17 @@ class Solution:
 - **Time:** O(n) — one pass over each string plus one pass over the map.
 - **Space:** O(k) — `k` distinct characters (at most 26 for lowercase letters, so effectively O(1)).
 
-## Pattern to Remember
+## Pattern to remember
 
-**Frequency counting with a hash map** — reach for it whenever a problem says "same characters, any order" (anagrams, permutations, ransom note). Alternatives: `sorted(s) == sorted(t)` (O(n log n)) or `Counter(s) == Counter(t)`.
+> [!IMPORTANT]
+> **Frequency counting with a hash map** — reach for it whenever a problem says "same characters, any order" (anagrams, permutations, ransom note). Alternatives: `sorted(s) == sorted(t)` (O(n log n)) or `Counter(s) == Counter(t)`.
 
-## Edge Cases Handled
+## Edge cases
 
 - Different lengths → returns `False` immediately.
 - Same letters, different counts (`"aab"` vs `"abb"`) → a non-zero balance remains.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

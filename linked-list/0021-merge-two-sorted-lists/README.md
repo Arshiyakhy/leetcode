@@ -1,10 +1,22 @@
-# 21. Merge Two Sorted Lists
+<!--
+Title: Merge Two Sorted Lists
+Difficulty: Easy
+Topic: Linked List, Recursion, Two Pointers
+Link: https://leetcode.com/problems/merge-two-sorted-lists/
+-->
 
-**Link:** https://leetcode.com/problems/merge-two-sorted-lists/
-**Difficulty:** Easy
-**Topic:** Linked List, Recursion, Two Pointers
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="21. Merge Two Sorted Lists · Easy · O(m + n) time, O(m + n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/merge-two-sorted-lists/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given the heads of two **sorted** linked lists `list1` and `list2`, merge
 them into one sorted list by splicing together the existing nodes (not
@@ -15,7 +27,10 @@ Input:  list1 = 1 -> 2 -> 4,  list2 = 1 -> 3 -> 4
 Output: 1 -> 1 -> 2 -> 3 -> 4 -> 4
 ```
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Whichever head is smaller goes first; its next is the merge of everything that's left. Recursion builds the list for you.
 
 Both lists are already sorted — that's the constraint that makes this
 efficient. This is the exact same idea behind the "merge" step of merge
@@ -34,7 +49,14 @@ This is a classic case of a problem having **optimal substructure** —
 merging the full lists reduces directly to solving the same problem on a
 smaller pair of lists.
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 21. Merge Two Sorted Lists" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 if list1 is None:
@@ -68,7 +90,8 @@ else:
   `.next` pointers (`list1.next = ...`), exactly as the problem requires
   ("splicing together the existing nodes").
 
-### Trace through `list1 = [1, 2, 4]`, `list2 = [1, 3, 4]`
+<details>
+<summary><b>Trace through <code>list1 = [1, 2, 4]</code>, <code>list2 = [1, 3, 4]</code></b></summary>
 
 | call                    | list1.val | list2.val | comparison                   | result of this call       |
 | ----------------------- | --------- | --------- | ---------------------------- | ------------------------- |
@@ -80,6 +103,8 @@ else:
 | merge([], [4])          | —         | —         | list1 is None → return list2 | 4                         |
 
 Unwinding the recursion: `1 -> 1 -> 2 -> 3 -> 4 -> 4` ✓
+
+</details>
 
 ## Complexity
 
@@ -96,10 +121,11 @@ Unwinding the recursion: `1 -> 1 -> 2 -> 3 -> 4 -> 4` ✓
   safer (no risk of hitting Python's recursion limit / stack overflow) —
   worth having both in your back pocket.
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Merge two already-sorted sequences" → compare fronts, take the smaller,
-recurse (or loop) on what's left.**
+> [!IMPORTANT]
+> **"Merge two already-sorted sequences" → compare fronts, take the smaller,
+> recurse (or loop) on what's left.**
 
 This exact merge step is the beating heart of **merge sort** — this
 problem is literally "implement the merge step of merge sort, but on
@@ -115,7 +141,7 @@ Related problems building on this:
 - Sort List — full merge sort on a linked list, using this exact merge
   step as its combine phase
 
-## Edge Cases Handled
+## Edge cases
 
 - **Both lists empty** (`[]`, `[]`) — first base case (`list1 is None`)
   triggers immediately, returns `list2` (which is also `None`). Correct.
@@ -126,8 +152,7 @@ Related problems building on this:
   handled correctly by using `<=` rather than `<`, so ties resolve
   deterministically (list1's node goes first) instead of being ambiguous.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you use `<` instead of
-`<=` initially and get bitten by duplicate values? Did you consider the
-iterative version and decide against it?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you use `<` instead of `<=` initially and get bitten by duplicate values? Did you consider the iterative version and decide against it?

@@ -1,132 +1,112 @@
-# 206. Reverse Linked List
+<!--
+Title: Reverse Linked List
+Difficulty: Easy
+Topic: Linked List, Two Pointers
+Link: https://leetcode.com/problems/reverse-linked-list/
+-->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="206. Reverse Linked List · Easy · Linked List, Two Pointers · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-**Link:** https://leetcode.com/problems/reverse-linked-list/
-**Difficulty:** Easy
-**Topic:** Linked List, Two Pointers
+<p align="center">
+  <a href="https://leetcode.com/problems/reverse-linked-list/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
 
-## Problem
+## The problem
 
-Given the `head` of a singly linked list, reverse the list and return the
-new head.
+Given the `head` of a singly linked list, reverse the list and return the new head.
 
-```
-Input:  1 -> 2 -> 3 -> 4 -> 5 -> None
-Output: 5 -> 4 -> 3 -> 2 -> 1 -> None
-```
+| Input | Output |
+| :-- | :-- |
+| `1 → 2 → 3 → 4 → 5 → None` | `5 → 4 → 3 → 2 → 1 → None` |
 
-## Why This Isn't Like Array Problems
+**Why this is harder than reversing an array:** a linked list has no random access. The only way forward is `.next`, and the moment you overwrite `curr.next`, you lose your only path to the rest of the list.
 
-With an array, "reversing" is just re-indexing — you can jump straight to
-`nums[len(nums)-1-i]`. A linked list has **no random access**: the only way
-to get from one node to another is by following `.next` pointers, and
-those pointers only go one direction (forward). To reverse the list, you
-have to physically flip every `.next` pointer to point backward instead of
-forward — you can't just "read it backward."
+## The idea
 
-That's the whole challenge here: how do you flip every arrow without
-losing your place in the list, given that once you overwrite `curr.next`,
-you've destroyed your only way to reach the rest of the list?
+> [!TIP]
+> **Save the next node before you overwrite the pointer.**
+> Walk two pointers, `prev` and `curr`, forward together. At each node: save `temp = curr.next`, flip `curr.next` to point back at `prev`, then slide both pointers forward.
 
-## The Key Insight
+Think of flipping dominoes as you walk past them, without losing sight of the next one in line.
 
-The fix is to **save the "next" pointer before you overwrite it.** At each
-node, you need to juggle three things at once:
+## See it work
 
-1. **temp** — where you were _about_ to go (save this before it's gone)
-2. **curr.next** — flip it to point backward, at `prev`
-3. **prev, curr** — both slide forward one step, using the saved `temp`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step: prev, curr and temp walk along 1 → 2 → 3, flipping one arrow per step" src="assets/walkthrough-light.svg" width="100%">
+</picture>
 
-This is a **two-pointer** technique (`prev` and `curr`), walking forward in
-lockstep while reversing the arrow behind them as they go — like flipping
-dominoes over one at a time as you walk past them, without losing track of
-the next domino in line.
+The vermilion arrow in each row is the one that was just flipped. Notice the gap between `prev` and `curr`: that link is broken, which is exactly why `temp` has to be saved first.
 
-## Walkthrough of the Code
+## The algorithm
+
+1. Start with `prev = None` (the new tail will point here) and `curr = head`.
+2. While `curr` is not `None`:
+   1. **Save:** `temp = curr.next`
+   2. **Flip:** `curr.next = prev`
+   3. **Slide prev:** `prev = curr`
+   4. **Slide curr:** `curr = temp`
+3. Return `prev`. It sits on the old tail, which is the new head.
+
+## The code
 
 ```python
-prev, curr = None, head
-
-while curr:
-    temp = curr.next
-    curr.next = prev
-    prev = curr
-    curr = temp
-return prev
+class Solution:
+    def reverseList(self, head):
+        prev, curr = None, head
+        while curr:
+            temp = curr.next     # 1. save the rest of the list
+            curr.next = prev     # 2. flip the arrow backward
+            prev = curr          # 3. slide prev forward
+            curr = temp          # 4. slide curr forward
+        return prev              # old tail = new head
 ```
-
-- **Initial state:** `prev = None` (there's nothing before the first
-  node — its `.next` should eventually point to `None`, marking the new
-  tail). `curr = head` (start at the front of the original list).
-- **Inside the loop, at each node**, in this exact order:
-  1. `temp = curr.next` — **save** the next node before we lose access to
-     it (this is the critical step — skip it and the rest of the list is
-     gone).
-  2. `curr.next = prev` — **flip the arrow**: this node now points
-     backward to whatever came before it.
-  3. `prev = curr` — **advance prev** to the node we just finished
-     flipping.
-  4. `curr = temp` — **advance curr** to the node we saved in step 1.
-- **Loop ends** when `curr` becomes `None` (we've walked off the end of
-  the original list).
-- **Return `prev`** — at that point, `prev` is sitting on the _last_ node
-  of the original list, which is now the _first_ node of the reversed
-  list — exactly the new head we need.
-
-### Trace through `1 -> 2 -> 3 -> None`
-
-| step  | prev | curr | temp (curr.next, saved) | curr.next set to |
-| ----- | ---- | ---- | ----------------------- | ---------------- |
-| start | None | 1    | —                       | —                |
-| 1     | 1    | 2    | 2                       | 1.next = None    |
-| 2     | 2    | 3    | 3                       | 2.next = 1       |
-| 3     | 3    | None | None                    | 3.next = 2       |
-
-Loop ends (`curr` is `None`). Return `prev = 3`.
-
-Resulting list: `3 -> 2 -> 1 -> None` ✓
 
 ## Complexity
 
-- **Time: O(n)** — visit each node exactly once, constant work per node.
-- **Space: O(1)** — only three pointer variables (`prev`, `curr`, `temp`),
-  no matter how long the list is. This beats a recursive solution, which
-  would use **O(n)** space for the call stack (one stack frame per node) —
-  worth knowing both, but the iterative version is the one to default to
-  for a long list, to avoid stack overflow.
+| Approach | Time | Space | Note |
+| :-- | :--: | :--: | :-- |
+| **Iterative, prev/curr** | **O(n)** | **O(1)** | three pointers, whatever the length |
+| Recursive | O(n) | O(n) | one stack frame per node, can overflow on long lists |
 
-## Pattern to Remember
+<details>
+<summary><b>Trace table for <code>1 → 2 → 3 → None</code></b></summary>
 
-**"Reversing pointers in a linked list" → two pointers (`prev`, `curr`)
-walking forward together, with a `temp` variable to preserve the link
-you're about to destroy.**
+| step | temp (saved) | flip | prev | curr |
+| :-: | :-: | :-- | :-: | :-: |
+| start | — | — | None | 1 |
+| 1 | 2 | `1.next = None` | 1 | 2 |
+| 2 | 3 | `2.next = 1` | 2 | 3 |
+| 3 | None | `3.next = 2` | 3 | None |
 
-This exact three-pointer dance (save next → flip → advance both) is the
-foundation for a huge family of linked list problems:
+`curr` is `None`, so the loop ends and returns `prev = 3`: `3 → 2 → 1 → None` ✓
 
-- Reverse Linked List (this problem) — reverse the whole list
-- Reverse Linked List II — reverse only a sub-section between positions
-  `left` and `right`
-- Swap Nodes in Pairs — reverse two nodes at a time
-- Reverse Nodes in k-Group — reverse in chunks of `k`
+</details>
 
-The core habit worth internalizing: **whenever you're about to overwrite a
-`.next` pointer, ask "do I still need the old value of this?" — if yes,
-save it in a temp variable first.**
+## Pattern to remember
 
-## Edge Cases Handled
+> [!IMPORTANT]
+> **Reversing pointers → `prev` and `curr` walk together, with `temp` saving the link you're about to destroy.**
+> Before overwriting any `.next`, ask: "Do I still need the old value?" If yes, save it first.
 
-- **Empty list** (`head = None`) — the `while curr` loop never executes
-  (since `curr` starts as `None`), and `prev` (still `None`) is returned
-  correctly.
-- **Single node** (`[5]`) — loop runs once: `temp = None`, `curr.next =
-None` (already correct, since it was already the tail), `prev` becomes
-  that node, `curr` becomes `None`, loop ends. Returns the same single
-  node — correct, since reversing a 1-element list is a no-op.
-- **Two nodes** — traced conceptually the same as the 3-node example
-  above; verified working via the `[1, 2]` test case.
+The same save → flip → advance move powers:
 
-## What I Got Wrong / Things to Watch
+- **Reverse Linked List II**: reverse only positions `left` to `right`
+- **Swap Nodes in Pairs**: reverse two at a time
+- **Reverse Nodes in k-Group**: reverse in chunks of `k`
+- **Reorder List**: reverse the second half, then weave
 
-_(fill in anything that tripped you up — e.g. did you first forget to save
-`temp` before reassigning `curr.next`, losing the rest of the list? That's
-the single most common bug on this problem.)_
+## Edge cases
+
+- **Empty list** (`head = None`): the loop never runs, and `prev = None` is returned.
+- **One node** (`[5]`): the loop runs once, `5.next` stays `None`, and the same node is returned.
+- **Two nodes** (`[1, 2]`): same steps as above, covered by the test in `solution.py`.
+
+## My notes
+
+> [!WARNING]
+> **What tripped me up:** _not written yet._ The classic bug is assigning `curr.next = prev` before saving `temp`, which drops the rest of the list. Write down what happened to you here.

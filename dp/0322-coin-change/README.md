@@ -1,18 +1,40 @@
-# 322. Coin Change
+<!--
+Title: Coin Change
+Difficulty: Medium
+Topic: Dynamic Programming, Memoization
+Link: https://leetcode.com/problems/coin-change/
+-->
 
-**Link:** https://leetcode.com/problems/coin-change/
-**Difficulty:** Medium
-**Topic:** Dynamic Programming, Memoization
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="322. Coin Change · Medium · O(amount · coins) time, O(amount) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/coin-change/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given coin denominations and an `amount`, return the fewest coins that make up that amount (unlimited coins of each kind), or `-1`.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> f(a) = fewest coins for amount a. Try each coin as the last one: 1 + f(a − coin), keep the minimum. Memo stops repeated work.
 
 Greedy (always take the biggest coin) fails, e.g. coins `[1, 3, 4]`, amount `6`. Instead: the best for amount `a` is `1 +` the best for `a - coin`, minimized over every coin. Overlapping subproblems → memoize.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 322. Coin Change" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -46,16 +68,18 @@ class Solution:
 - **Time:** O(amount · len(coins)).
 - **Space:** O(amount).
 
-## Pattern to Remember
+## Pattern to remember
 
-**Unbounded knapsack / min-coins DP.** Sister problem: Coin Change II (count the ways instead of minimizing).
+> [!IMPORTANT]
+> **Unbounded knapsack / min-coins DP.** Sister problem: Coin Change II (count the ways instead of minimizing).
 
-## Edge Cases Handled
+## Edge cases
 
 - `amount = 0` → `0`.
 - Unreachable amount → stays `inf` → `-1`.
 - Large `amount` with recursion can hit Python's recursion limit; bottom-up avoids that.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

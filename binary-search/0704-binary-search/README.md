@@ -1,18 +1,40 @@
-# 704. Binary Search
+<!--
+Title: Binary Search
+Difficulty: Easy
+Topic: Binary Search
+Link: https://leetcode.com/problems/binary-search/
+-->
 
-**Link:** https://leetcode.com/problems/binary-search/
-**Difficulty:** Easy
-**Topic:** Binary Search
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="704. Binary Search · Easy · O(log n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/binary-search/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given a sorted array and a `target`, return its index or `-1`. Must be O(log n).
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Look at the middle. If it is too small the answer can only be to the right, otherwise to the left. Each step throws away half.
 
 Compare with the middle element and throw away the half that can't contain the target. Each step halves the search space.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 704. Binary Search" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution(object):
@@ -44,15 +66,17 @@ class Solution(object):
 - **Time:** O(log n).
 - **Space:** O(1).
 
-## Pattern to Remember
+## Pattern to remember
 
-**Classic binary search template** (inclusive bounds, `<=`, `mid ± 1`). Every other binary-search problem is a variation of these lines.
+> [!IMPORTANT]
+> **Classic binary search template** (inclusive bounds, `<=`, `mid ± 1`). Every other binary-search problem is a variation of these lines.
 
-## Edge Cases Handled
+## Edge cases
 
 - Single element.
 - Target smaller/larger than everything → loop ends with `low > high` → `-1`.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

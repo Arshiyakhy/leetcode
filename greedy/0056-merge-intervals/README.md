@@ -1,18 +1,40 @@
-# 56. Merge Intervals
+<!--
+Title: Merge Intervals
+Difficulty: Medium
+Topic: Intervals, Sorting
+Link: https://leetcode.com/problems/merge-intervals/
+-->
 
-**Link:** https://leetcode.com/problems/merge-intervals/
-**Difficulty:** Medium
-**Topic:** Intervals, Sorting
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="56. Merge Intervals · Medium · O(n log n) time, O(n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/merge-intervals/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Merge all overlapping intervals and return the non-overlapping result.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> After sorting by start, an interval overlaps the last merged one exactly when start ≤ last end. Then just extend the end.
 
 After sorting by start, any interval that overlaps the merged set can only overlap the **last** merged interval. So one pass comparing against `result[-1]` is enough.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 56. Merge Intervals" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -37,15 +59,17 @@ class Solution:
 - **Time:** O(n log n) — dominated by the sort.
 - **Space:** O(n) for the output.
 
-## Pattern to Remember
+## Pattern to remember
 
-**Sort intervals by start, then sweep.** Same skeleton as Insert Interval, Non-overlapping Intervals, Meeting Rooms.
+> [!IMPORTANT]
+> **Sort intervals by start, then sweep.** Same skeleton as Insert Interval, Non-overlapping Intervals, Meeting Rooms.
 
-## Edge Cases Handled
+## Edge cases
 
 - Touching intervals (`[1,4]`, `[4,5]`) count as overlapping because of `<=`.
 - Fully contained interval (`[2,3]` in `[1,4]`) → `max` keeps the bigger end.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

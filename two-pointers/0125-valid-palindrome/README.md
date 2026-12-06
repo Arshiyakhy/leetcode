@@ -1,18 +1,40 @@
-# 125. Valid Palindrome
+<!--
+Title: Valid Palindrome
+Difficulty: Easy
+Topic: Two Pointers, String
+Link: https://leetcode.com/problems/valid-palindrome/
+-->
 
-**Link:** https://leetcode.com/problems/valid-palindrome/
-**Difficulty:** Easy
-**Topic:** Two Pointers, String
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="125. Valid Palindrome · Easy · O(n) time, O(n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/valid-palindrome/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 A phrase is a palindrome if, after lowercasing and removing all non-alphanumeric characters, it reads the same forward and backward. Return whether `s` is one.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Lowercase and keep only letters and digits. A palindrome reads the same reversed, so compare the cleaned list with its reverse.
 
 Normalize first, then compare. Lowercase the string, keep only `isalnum()` characters, and check the cleaned sequence against its reverse.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 125. Valid Palindrome" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution(object):
@@ -39,15 +61,17 @@ class Solution(object):
 - **Time:** O(n).
 - **Space:** O(n) for the cleaned copy (O(1) with the two-pointer version).
 
-## Pattern to Remember
+## Pattern to remember
 
-**Two pointers from both ends** for symmetric checks. Normalize-then-compare is the quick version.
+> [!IMPORTANT]
+> **Two pointers from both ends** for symmetric checks. Normalize-then-compare is the quick version.
 
-## Edge Cases Handled
+## Edge cases
 
 - String with no alphanumerics (`" "`) → empty list, which is a palindrome → `True`.
 - Digits count as alphanumeric (`"0P"` → `False`).
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

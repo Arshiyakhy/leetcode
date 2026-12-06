@@ -1,18 +1,42 @@
-# 36. Valid Sudoku
+<!--
+Title: Valid Sudoku
+Difficulty: Medium
+Topic: Hash Set, Matrix
+Link: https://leetcode.com/problems/valid-sudoku/
+-->
 
-**Link:** https://leetcode.com/problems/valid-sudoku/
-**Difficulty:** Medium
-**Topic:** Hash Set, Matrix
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="36. Valid Sudoku · Medium · O(1) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/valid-sudoku/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Determine whether a partially filled 9×9 Sudoku board is valid: no digit repeats within any row, column, or 3×3 box. (It doesn't need to be solvable.)
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Keep a set for every row, every column and every 3×3 box. A digit already in any of its three sets breaks the rules.
 
 Each cell belongs to exactly one row, one column, and one box. The box index is just `(r // 3, c // 3)` — integer division collapses the 9×9 grid into a 3×3 grid of boxes. Keep a set of seen digits for every row, column, and box, and check all three in one pass.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 36. Valid Sudoku" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+The board is scanned row by row. The blue band is the current row and column, the outlined block is the current 3×3 box.
+
+## The code
 
 ```python
 class Solution(object):
@@ -47,15 +71,17 @@ class Solution(object):
 - **Time:** O(81) = O(1) — the board size is fixed.
 - **Space:** O(81) = O(1).
 
-## Pattern to Remember
+## Pattern to remember
 
-**Hash set for duplicate detection + index math to identify groups.** The `(r // 3, c // 3)` trick is the reusable part.
+> [!IMPORTANT]
+> **Hash set for duplicate detection + index math to identify groups.** The `(r // 3, c // 3)` trick is the reusable part.
 
-## Edge Cases Handled
+## Edge cases
 
 - Empty board → valid.
 - Duplicate in a box but not in its row/column → caught by `squares`.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

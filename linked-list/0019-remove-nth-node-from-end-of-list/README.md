@@ -1,10 +1,22 @@
-# 19. Remove Nth Node From End of List
+<!--
+Title: Remove Nth Node From End of List
+Difficulty: Medium
+Topic: Linked List, Two Pointers
+Link: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
+-->
 
-**Link:** https://leetcode.com/problems/remove-nth-node-from-end-of-list/
-**Difficulty:** Medium
-**Topic:** Linked List, Two Pointers
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="19. Remove Nth Node From End of List · Medium · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given the `head` of a linked list, remove the `n`-th node **from the
 end**, and return the head of the resulting list.
@@ -22,7 +34,19 @@ backward. The whole problem is: how do you find a position defined
 relative to the end, in a structure that only lets you move toward the
 end?
 
-## Your Approach: Two Passes
+## The idea
+
+> [!TIP]
+> The nth from the end is index N - n from the front. Count N in one pass, walk to the node just before it, and skip over it.
+
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 19. Remove Nth Node From End of List" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 Your solution resolves this with the most direct fix: **since you can't
 count from the end directly, first find out how long the list is, then
@@ -66,7 +90,8 @@ return head
   node, you need a handle on the node _before_ it, so you can do
   `cur.next = cur.next.next` (skip over the target node entirely).
 
-### Trace through `[1, 2, 3, 4, 5]`, `n = 2`
+<details>
+<summary><b>Trace through <code>[1, 2, 3, 4, 5]</code>, <code>n = 2</code></b></summary>
 
 **Pass 1:** count nodes → `N = 5`.
 
@@ -82,6 +107,8 @@ return head
 
 `cur` was sitting on node `3` when the match hit, so `3.next` gets set to
 `5` (skipping `4` entirely). Result: `1 -> 2 -> 3 -> 5` ✓
+
+</details>
 
 ## Complexity
 
@@ -127,12 +154,13 @@ asymptotically than your two passes — both are O(n)), but it does it in a
 single traversal, and the dummy-node trick is broadly useful across linked
 list problems.
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Find a node whose position is defined relative to the end / relative to
-another node" → either (a) two passes: measure the whole structure first,
-then compute an absolute position, or (b) two pointers with a fixed gap,
-moved together — one pass.**
+> [!IMPORTANT]
+> **"Find a node whose position is defined relative to the end / relative to
+> another node" → either (a) two passes: measure the whole structure first,
+> then compute an absolute position, or (b) two pointers with a fixed gap,
+> moved together — one pass.**
 
 Both are valid and O(n) — (a) is often more intuitive to write correctly
 under pressure, (b) is the "expected" optimization interviewers may probe
@@ -146,7 +174,7 @@ Related problems:
 - Linked List Cycle — different problem, same "two pointers moving through
   a list at a relative offset" family
 
-## Edge Cases Handled
+## Edge cases
 
 - **Removing the head** (`[1, 2]`, `n = 2`) — the `removeIndex == 0`
   branch catches this and returns `head.next` directly, avoiding the
@@ -158,9 +186,7 @@ None`. Correct — result is an empty list.
   above, since removing the n-th-from-end when n = length means removing
   the very first node.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you initially forget the
-`removeIndex == 0` special case and get an error trying to unlink "before"
-the head? Did the off-by-one in converting `N - n` to a 0-indexed position
-take a couple tries to get right?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you initially forget the `removeIndex == 0` special case and get an error trying to unlink "before" the head? Did the off-by-one in converting `N - n` to a 0-indexed position take a couple tries to get right?

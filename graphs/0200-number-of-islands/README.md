@@ -1,10 +1,22 @@
-# 200. Number of Islands
+<!--
+Title: Number of Islands
+Difficulty: Medium
+Topic: Graph (Grid), Depth-First Search / Breadth-First Search, Matrix Traversal
+Link: https://leetcode.com/problems/number-of-islands/
+-->
 
-**Link:** https://leetcode.com/problems/number-of-islands/
-**Difficulty:** Medium
-**Topic:** Graph (Grid), Depth-First Search / Breadth-First Search, Matrix Traversal
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="200. Number of Islands · Medium · O(m × n) time, O(m × n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/number-of-islands/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given an `m x n` 2D grid of `"1"`s (land) and `"0"`s (water), return the
 number of **islands** — where an island is a group of `"1"`s connected
@@ -34,7 +46,10 @@ problems: once you see it as "a graph where neighbors = up/down/left/right
 cells," every graph algorithm you know (DFS, BFS, Union-Find) becomes
 directly applicable.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Scan every cell. Each time you hit unvisited land, that's a new island: count it, then DFS to sink all land connected to it.
 
 **Counting connected components** is a two-part strategy:
 
@@ -50,7 +65,14 @@ consideration." This "flood fill" is a super common DFS/BFS use case, and
 step 1 + step 2 together form the standard **connected components**
 algorithm template.
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 200. Number of Islands" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]
@@ -96,7 +118,8 @@ return islands
   it into `"0"`). Increment `islands` and let `dfs` erase the entire
   connected region so it's never double-counted.
 
-### Trace through a small example
+<details>
+<summary><b>Trace through a small example</b></summary>
 
 ```
 1 1 0
@@ -115,6 +138,8 @@ return islands
 
 Final answer: `2` islands.
 
+</details>
+
 ## Complexity
 
 - **Time: O(m × n)** — every cell is visited by the outer loop exactly
@@ -132,11 +157,12 @@ Final answer: `2` islands.
   of mutating `grid`, trading a bit of extra space for not modifying the
   input).
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Count connected groups in a grid/graph" → for each unvisited node,
-start a DFS/BFS that marks its entire connected component as visited, and
-count how many times you had to start a fresh search.**
+> [!IMPORTANT]
+> **"Count connected groups in a grid/graph" → for each unvisited node,
+> start a DFS/BFS that marks its entire connected component as visited, and
+> count how many times you had to start a fresh search.**
 
 This is the **connected components** template, and it's foundational for
 a huge range of grid and graph problems:
@@ -155,7 +181,7 @@ The "mutate the input to mark visited, instead of a separate visited set"
 trick is also broadly reusable whenever you're allowed to modify the
 input and don't need to preserve it.
 
-## Edge Cases Handled
+## Edge cases
 
 - **All water** (`[["0"]]`) — outer loop never finds a `"1"`, `dfs` is
   never called, returns `0`. Correct.
@@ -166,9 +192,7 @@ input and don't need to preserve it.
   includes the 4 orthogonal moves (no diagonals), matching the problem's
   explicit rule that only horizontal/vertical connections count.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you first try using a
-separate `visited` set before realizing you could mutate the grid
-directly? Did you consider whether destroying the input grid was
-acceptable here?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you first try using a separate `visited` set before realizing you could mutate the grid directly? Did you consider whether destroying the input grid was acceptable here?

@@ -1,18 +1,40 @@
-# 49. Group Anagrams
+<!--
+Title: Group Anagrams
+Difficulty: Medium
+Topic: Hash Map, String, Counting
+Link: https://leetcode.com/problems/group-anagrams/
+-->
 
-**Link:** https://leetcode.com/problems/group-anagrams/
-**Difficulty:** Medium
-**Topic:** Hash Map, String, Counting
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="49. Group Anagrams · Medium · O(n · m) time, O(n · m) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/group-anagrams/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given an array of strings `strs`, group the anagrams together (any order).
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Anagrams have identical letter counts. Use the 26-slot count tuple as a hash map key and every anagram lands in the same bucket.
 
 All anagrams share the same **letter-count signature**. Turn each word into a 26-length count vector, make it hashable with `tuple(...)`, and use it as a dictionary key — every anagram lands in the same bucket.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 49. Group Anagrams" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution(object):
@@ -40,15 +62,17 @@ class Solution(object):
 - **Time:** O(n · m) — `n` words of average length `m`; building each signature is O(m) (vs O(m log m) for a sorted-string key).
 - **Space:** O(n · m) — every word is stored once in the groups.
 
-## Pattern to Remember
+## Pattern to remember
 
-**Canonical key for grouping.** When items are "equivalent" under some transformation, compute a canonical form and group by it in a hash map. `"".join(sorted(s))` is the simpler alternative key.
+> [!IMPORTANT]
+> **Canonical key for grouping.** When items are "equivalent" under some transformation, compute a canonical form and group by it in a hash map. `"".join(sorted(s))` is the simpler alternative key.
 
-## Edge Cases Handled
+## Edge cases
 
 - Empty string `""` → signature of all zeros; forms its own group.
 - LeetCode accepts `dict_values` directly; wrap in `list(...)` if you need a real list.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._
