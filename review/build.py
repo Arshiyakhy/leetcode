@@ -3,17 +3,23 @@
 Usage (from the repo root):
     python review/build.py
 
-Reads every <topic>/<number>-<slug>/ folder (README.md + solution.py)
-and fills review/template.html with that data.
+Reads every <topic>/<number>-<slug>/ folder (README.md + solution.py or
+solution.c) and fills review/template.html with that data, plus the full
+NeetCode 150 / Blind 75 lists for the progress dashboard.
 """
 
 import base64
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "review"
+sys.path.insert(0, str(ROOT / "viz"))
+import figures, figs_arrays, figs_dp, figs_lists_trees, figs_misc  # noqa: E401,F401,E402  (fill FIGURES)
+from lists import BLIND_75, NEETCODE_150, lists_for  # noqa: E402
+from registry import FIGURES  # noqa: E402
 FOLDER = re.compile(r"^(\d{1,4})-[a-z0-9-]+$")
 
 # Topic order for the sidebar; anything else is appended alphabetically.
@@ -58,6 +64,9 @@ def inline_figures(body: str, problem_dir: Path) -> str:
 def load(problem_dir: Path) -> dict:
     readme = problem_dir / "README.md"
     solution = problem_dir / "solution.py"
+    lang = "python"
+    if not solution.exists() and (problem_dir / "solution.c").exists():
+        solution, lang = problem_dir / "solution.c", "c"
     text = readme.read_text(encoding="utf-8") if readme.exists() else ""
     num = int(FOLDER.match(problem_dir.name).group(1))
 
@@ -76,6 +85,10 @@ def load(problem_dir: Path) -> dict:
     body = inline_figures(body, problem_dir)
 
     difficulty = meta(text, "Difficulty") or "Medium"
+    slug = problem_dir.name.split("-", 1)[1]
+    folder = f"{problem_dir.parent.name}/{problem_dir.name}"
+    fig = FIGURES.get(folder, {})
+    tip = re.search(r"^> \[!TIP\][ \t]*\n((?:>.*\n?)+)", text, re.M)
     return {
         "id": problem_dir.name,
         "num": num,
@@ -87,13 +100,20 @@ def load(problem_dir: Path) -> dict:
         "topicName": topic_name(problem_dir.parent.name),
         "body": body.strip(),
         "code": solution.read_text(encoding="utf-8").strip() if solution.exists() else "",
+        "lang": lang,
+        "slug": slug,
+        "lists": lists_for(slug),
+        "time": fig.get("time") or meta(text, "Time"),
+        "space": fig.get("space") or meta(text, "Space"),
+        "pattern": fig.get("pattern") or meta(text, "Pattern"),
+        "tip": re.sub(r"^>\s?", "", tip.group(1), flags=re.M).strip() if tip else "",
     }
 
 
 def main() -> None:
     problems = []
     for topic_dir in ROOT.iterdir():
-        if not topic_dir.is_dir() or topic_dir.name.startswith((".", "_")) or topic_dir.name in ("review", "viz", "assets"):
+        if not topic_dir.is_dir() or topic_dir.name.startswith((".", "_")) or topic_dir.name in ("review", "viz", "assets", "site"):
             continue
         for d in topic_dir.iterdir():
             if d.is_dir() and FOLDER.match(d.name):
@@ -104,7 +124,13 @@ def main() -> None:
         return (TOPIC_ORDER.index(t) if t in TOPIC_ORDER else len(TOPIC_ORDER), t, p["num"])
 
     problems.sort(key=order)
-    data = json.dumps(problems, ensure_ascii=False).replace("</", "<\\/")
+    payload = {
+        "problems": problems,
+        "neetcode": [{"cat": cat, "items": [{"num": n, "slug": sl, "title": t, "difficulty": d} for n, sl, t, d in items]}
+                     for cat, items in NEETCODE_150],
+        "blind": sorted(BLIND_75),
+    }
+    data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/", data)
     (HERE / "index.html").write_text(html, encoding="utf-8")
     print(f"Built review/index.html with {len(problems)} problems.")

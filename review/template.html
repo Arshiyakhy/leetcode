@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeetCode Review Notebook</title>
+<title>LeetCode Notebook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* VOICE everyday study tool, calm and dense, built for long reading sessions
-   IDEA a printed study notebook: an index tab per topic down the side, one problem per spread
-   PICTURE the problem itself: a big vermilion problem number beside its title, then readable notes and code
+   IDEA a printed study notebook: an index tab per topic down the side, one problem per spread,
+        a progress board on the first page and a deck of flashcards at the back
    COLOUR white paper, near-black ink, vermilion #ff4a1c for the number, active item and links; night is the same on warm black
    TYPE Sofia Sans Condensed 800 for numbers and titles, Instrument Sans for reading, JetBrains Mono for code
-   LAYOUT laptop: index column at left, one 72-character reading column; phone: top bar with a drawer for the index */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#121212,#f2ebe6);--mute:light-dark(#62605d,#a99f98);--line:light-dark(#e6e2de,#2c2420);--side:light-dark(#faf8f6,#18110e);--code:light-dark(#f6f3f0,#1d1612);--acc:#ff4a1c;--acc-ink:light-dark(#d4330c,#ff6a42);--easy:light-dark(#0b7a4b,#3ccf8e);--med:light-dark(#a15c00,#f2a93b);--hard:light-dark(#c01d34,#ff6b7d)}
+   LAYOUT laptop: index column at left, one reading column; phone: top bar with a drawer for the index */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#121212,#f2ebe6);--mute:light-dark(#62605d,#a99f98);--line:light-dark(#e6e2de,#2c2420);--side:light-dark(#faf8f6,#18110e);--code:light-dark(#f6f3f0,#1d1612);--acc:#ff4a1c;--acc-ink:light-dark(#d4330c,#ff6a42);--easy:light-dark(#0b7a4b,#3ccf8e);--med:light-dark(#a15c00,#f2a93b);--hard:light-dark(#c01d34,#ff6b7d);--tile:light-dark(#f1ede9,#211915)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,22 +24,29 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .app{display:grid;grid-template-columns:310px minmax(0,1fr);height:100%}
 .side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100%;overflow:hidden}
-.side-head{padding:20px 18px 12px}
-.brand{font:800 26px/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 4px}
-.count{color:var(--mute);font-size:14px;margin:0 0 14px}
+.side-head{padding:18px 18px 10px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font:800 26px/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+.theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
+.count{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.view{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+.view[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.badge{font:700 12px "JetBrains Mono",monospace;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px}
 .search{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer;min-height:34px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.toggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;cursor:pointer;user-select:none}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;cursor:pointer;user-select:none}
 .toggle input{width:18px;height:18px;accent-color:var(--acc)}
 .list{overflow-y:auto;padding:4px 10px 28px;flex:1}
 .topic{font-weight:700;font-size:14px;color:var(--mute);margin:16px 8px 4px;display:flex;justify-content:space-between}
-.item{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3;min-height:44px}
+.item{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3;min-height:44px}
 .item:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .item[aria-current=true]{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .item .n{font:600 13px "JetBrains Mono",monospace;color:var(--mute)}
 .item[aria-current=true] .n{color:var(--acc-ink)}
+.item .star{font-size:12px;color:var(--med)}
 .dot{width:8px;height:8px;border-radius:50%}
 .d-Easy{background:var(--easy)}.d-Medium{background:var(--med)}.d-Hard{background:var(--hard)}
 .done .t::after{content:" ✓";color:var(--easy);font-weight:700}
@@ -47,20 +54,26 @@ button{font:inherit;color:inherit}
 .main{overflow-y:auto;height:100%;scroll-padding-top:70px}
 .topbar{display:none}
 .page{max-width:820px;padding:40px max(4vw,20px) 80px;margin:0 auto}
+.page.wide{max-width:1080px}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:end;padding-bottom:22px;border-bottom:3px solid var(--ink)}
 .num{font:800 clamp(64px,10vw,112px)/.82 "Sofia Sans Condensed",sans-serif;color:var(--acc);letter-spacing:-.03em;grid-row:span 2}
 h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
-.diff{font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
+.meta>*{flex:none}
+.diff{font-weight:700;padding:3px 10px;border-radius:999px;color:light-dark(#fff,#120d0b)}
 .diff.Easy{background:var(--easy)}.diff.Medium{background:var(--med)}.diff.Hard{background:var(--hard)}
-:root .diff{color:light-dark(#fff,#120d0b)}
-.tag{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tag{padding:3px 10px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tag.list{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc-ink);font-weight:600}
+.tag.lang{font-family:"JetBrains Mono",monospace;font-size:12.5px}
 .meta a{font-weight:600;white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font:600 14px "JetBrains Mono",monospace}
 .toc{display:flex;gap:6px;overflow-x:auto;padding:12px 0;margin-bottom:8px;border-bottom:1px solid var(--line);scrollbar-width:thin;background:var(--bg)}
 .toc a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .toc a:hover{border-color:var(--acc)}
+.toc a.run{border-color:var(--acc);color:var(--acc-ink);font-weight:600}
 @media(min-width:900px){.toc{position:sticky;top:0;z-index:2}}
-.doc h2{font:800 28px/1.1 "Sofia Sans Condensed",sans-serif;margin:44px 0 12px;letter-spacing:-.01em}
+.doc h2,.sec-h{font:800 28px/1.1 "Sofia Sans Condensed",sans-serif;margin:44px 0 12px;letter-spacing:-.01em}
 .doc h3{font-size:18px;margin:30px 0 8px}
 .doc p,.doc li{max-width:70ch}
 .doc ul,.doc ol{padding-left:1.3em}
@@ -87,8 +100,10 @@ h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Sofia Sans Condensed",sans-serif;letter
 .reveal{margin:28px 0;padding:24px;border:2px dashed var(--line);border-radius:12px;text-align:center}
 .reveal p{margin:0 0 12px;color:var(--mute)}
 .btn{border:0;background:var(--ink);color:var(--bg);font-weight:600;padding:11px 20px;border-radius:8px;cursor:pointer;min-height:44px}
+.btn.acc{background:var(--acc);color:#fff}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
-.hidden{display:none}
+.btn:disabled{opacity:.5;cursor:default}
+.hidden{display:none!important}
 .doc img.fig{display:block;width:100%;height:auto;margin:16px 0}
 .doc img.fig-d{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .doc img.fig-l{display:none}:root:not([data-theme=light]) .doc img.fig-d{display:block}}
@@ -100,32 +115,122 @@ h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Sofia Sans Condensed",sans-serif;letter
 details.file{margin-top:40px;border:1px solid var(--line);border-radius:10px}
 details.file summary{cursor:pointer;padding:14px 18px;font-weight:700;font-family:"JetBrains Mono",monospace;font-size:14px}
 details.file .cb{margin:0 12px 12px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:44px;padding-top:20px;border-top:3px solid var(--ink)}
+
+/* ---- run it live ---- */
+.runner{margin-top:12px;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.run-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--side)}
+.run-bar .hint{color:var(--mute);font-size:13px;margin-left:auto}
+.run-bar .btn{min-height:38px;padding:8px 16px}
+.editor{display:block;width:100%;min-height:320px;border:0;resize:vertical;background:var(--code);color:var(--ink);font:14px/1.6 "JetBrains Mono",monospace;padding:14px 16px;tab-size:4;white-space:pre;overflow:auto}
+.editor:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
+.out{margin:0;min-height:72px;max-height:340px;overflow:auto;padding:12px 16px;font:13.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;border-top:1px solid var(--line)}
+.out .err{color:var(--hard)}
+.out .sys{color:var(--mute);font-style:italic}
+.c-note{padding:14px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:15px}
+
+/* ---- rating ---- */
+.rate{margin-top:44px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--side)}
+.rate h3{margin:0 0 4px;font-size:17px}
+.rate p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.rate-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rb{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px}
+.rb b{font-size:15px}
+.rb span{font-size:12.5px;color:var(--mute)}
+.rb:hover{border-color:var(--ink)}
+.rb.r1 b{color:var(--hard)}.rb.r2 b{color:var(--med)}.rb.r3 b{color:var(--easy)}.rb.r4 b{color:light-dark(#0b4f8a,#7cc0ff)}
+.rb kbd{font:11px "JetBrains Mono",monospace;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:3px solid var(--ink)}
 .foot .nav{display:flex;gap:8px;flex-wrap:wrap}
 .keys{color:var(--mute);font-size:13px;margin-top:14px}
+
+/* ---- dashboard ---- */
+.hero{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;background:var(--bg)}
+.stat .big{font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+.stat .lbl{font-size:14px;color:var(--mute);line-height:1.3}
+.stat .lbl b{display:block;color:var(--ink);font-size:15px}
+.ring{flex:none}
+.ring .bg{stroke:var(--tile)}
+.ring .fg{stroke:var(--acc);transition:stroke-dashoffset .8s ease}
+.ring text{font:800 17px "Sofia Sans Condensed",sans-serif;fill:var(--ink)}
+.stat.due{cursor:pointer;border-color:var(--acc)}
+.stat.due .big{color:var(--acc)}
+.diffbar{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:3px;margin:4px 0 6px}
+.diffbar div{min-width:max-content;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:light-dark(#fff,#120d0b);white-space:nowrap;overflow:hidden}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-h small{font:500 15px "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:0}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px 28px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cat-h{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.cat-h span{font:600 12.5px "JetBrains Mono",monospace;color:var(--mute)}
+.cat-bar{height:4px;border-radius:2px;background:var(--tile);overflow:hidden}
+.cat-bar i{display:block;height:100%;background:var(--acc)}
+.tiles{display:flex;flex-wrap:wrap;gap:5px}
+.tl{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font:600 10.5px "JetBrains Mono",monospace;text-decoration:none;cursor:pointer;border:1px solid transparent;position:relative;padding:0}
+.tl.todo{background:var(--tile);color:var(--mute)}
+.tl.todo:hover{border-color:var(--mute);color:var(--ink)}
+.tl.ok{color:light-dark(#fff,#120d0b)}
+.tl.ok.Easy{background:var(--easy)}.tl.ok.Medium{background:var(--med)}.tl.ok.Hard{background:var(--hard)}
+.tl.ok:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.tl.b75::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75}
+.tip-pop{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:7px;max-width:280px;line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;cursor:pointer;align-items:start}
+.pcard:hover{border-color:var(--acc)}
+.pcard .n{font:800 24px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc);grid-row:span 2}
+.pcard .t{font-weight:600;font-size:14.5px;line-height:1.3}
+.pcard .s{font-size:12.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.group-h{font-weight:700;font-size:14px;color:var(--mute);margin:18px 0 8px}
+
+/* ---- flashcards ---- */
+.deck-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.deck-top .prog{flex:1;height:6px;border-radius:3px;background:var(--tile);overflow:hidden}
+.deck-top .prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.deck-top span{font:600 13px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+.card{border:2px solid var(--ink);border-radius:16px;padding:28px clamp(18px,4vw,36px);box-shadow:6px 6px 0 var(--ink);background:var(--bg)}
+.card .num{font-size:clamp(56px,8vw,84px)}
+.card .ask{margin:22px 0 0;padding:14px 16px;border-radius:10px;background:var(--side);color:var(--mute);font-size:15px}
+.card .stage{margin-top:8px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.summary{text-align:center;padding:40px 20px}
+.summary .big{font:800 72px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
 .scrim{display:none}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
 .app{display:block}
 .side{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);z-index:20;transform:translateX(-102%);transition:transform .22s ease}
 .open .side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 .open .scrim{display:block;position:fixed;inset:0;z-index:19}
 .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}
-.topbar b{font:800 20px "Sofia Sans Condensed",sans-serif}
+.topbar b{font:800 20px "Sofia Sans Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .topbar span{color:var(--mute);font-size:14px;margin-left:auto;white-space:nowrap}
 .page{padding-top:24px}
 .head{grid-template-columns:minmax(0,1fr)}
 .num{grid-row:auto;font-size:64px}
+.rate-btns{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.side{transition:none}}
+@media(prefers-reduced-motion:reduce){.side,.ring .fg,.deck-top .prog i{transition:none}.tl.ok:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <aside class="side" id="side" aria-label="Problems">
     <div class="side-head">
-      <p class="brand">LeetCode notebook</p>
+      <div class="brandrow"><p class="brand">LeetCode notebook</p><button class="theme" type="button" id="theme" aria-label="Switch colour theme">Auto</button></div>
       <p class="count" id="count">Loading problems…</p>
-      <input class="search" id="q" type="search" placeholder="Search number, title or topic" aria-label="Search problems">
+      <div class="views">
+        <button class="view" type="button" data-view="home" id="v-home">Dashboard</button>
+        <button class="view" type="button" data-view="review" id="v-review">Review <span class="badge" id="due-badge"></span></button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search number, title, topic or pattern" aria-label="Search problems">
+      <div class="filters" id="cols" role="group" aria-label="Collection"></div>
       <div class="filters" id="filters" role="group" aria-label="Difficulty"></div>
       <label class="toggle"><input type="checkbox" id="practice"> Practice mode: hide the answer until I ask</label>
     </div>
@@ -133,30 +238,74 @@ details.file .cb{margin:0 12px 12px}
   </aside>
   <div class="scrim" id="scrim"></div>
   <main class="main" id="main">
-    <div class="topbar"><button class="btn ghost" id="menu" aria-label="Open problem list">☰ Problems</button><b id="tb-num"></b><span id="tb-pos"></span></div>
+    <div class="topbar"><button class="btn ghost" id="menu" aria-label="Open problem list">☰</button><b id="tb-num"></b><span id="tb-pos"></span></div>
     <article class="page" id="page"></article>
   </main>
 </div>
+<div class="tip-pop hidden" id="pop" role="tooltip"></div>
 <script id="data" type="application/json">/*DATA*/</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
 {
-const P = JSON.parse(document.getElementById('data').textContent);
+const D = JSON.parse(document.getElementById('data').textContent);
+const P = D.problems;
+const BLIND = new Set(D.blind);
+const bySlug = new Map(P.map(p => [p.slug, p]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
   get(k, d) { try { const v = localStorage.getItem('lc-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('lc-' + k, JSON.stringify(v)); } catch {} }
 };
+const COLS = ['All', 'NeetCode 150', 'Blind 75', 'Beyond the 150'];
+let col = store.get('col', 'All');
 let diff = store.get('diff', 'All');
 let done = store.get('done', {});
+let srs = store.get('srs', {});
 let current = null;
+let view = 'problem';
 let visible = P;
+const inCol = (p, c) => c === 'All' || (c === 'Beyond the 150' ? !p.lists.includes('NeetCode 150') : p.lists.includes(c));
 
+/* ---------- dates & spaced repetition ---------- */
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d + n); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+const isDue = p => srs[p.id] && srs[p.id].due <= today();
+const dueList = () => P.filter(isDue).sort((a, b) => srs[a.id].due.localeCompare(srs[b.id].due));
+function schedule(card, r) {
+  let iv = card ? card.iv : 0, ease = card ? card.ease : 2.5;
+  if (r === 1) { iv = 0; ease = Math.max(1.3, ease - 0.2); }
+  else if (r === 2) { iv = Math.max(1, Math.round(iv * 1.2)); ease = Math.max(1.3, ease - 0.15); }
+  else if (r === 3) { iv = iv ? Math.max(iv + 1, Math.round(iv * ease)) : 2; }
+  else { iv = iv ? Math.max(iv + 2, Math.round(iv * ease * 1.3)) : 4; ease += 0.15; }
+  return { iv, ease, due: addDays(today(), iv), reps: (card ? card.reps : 0) + 1, last: today() };
+}
+const ivLabel = n => n === 0 ? 'today' : n === 1 ? '1 day' : n < 30 ? n + ' days' : Math.round(n / 30) + ' mo';
+function rate(p, r) {
+  srs[p.id] = schedule(srs[p.id], r);
+  store.set('srs', srs);
+  done[p.id] = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  store.set('done', done);
+  updateBadge();
+}
+function rateBox(p) {
+  const c = srs[p.id];
+  const names = ['Again', 'Hard', 'Good', 'Easy'];
+  const status = c ? 'Last rated ' + esc(c.last) + ', next review ' + (c.due <= today() ? '<b>due now</b>' : 'on ' + esc(c.due)) + '.' : 'Not reviewed yet. Rate it to add it to your review deck.';
+  return '<section class="rate" id="rate"><h3>How well do you know this one?</h3><p>' + status + '</p><div class="rate-btns">' +
+    names.map((n, i) => '<button class="rb r' + (i + 1) + '" type="button" data-rate="' + (i + 1) + '"><b>' + n + '</b><span>' + ivLabel(schedule(c, i + 1).iv) + '</span><kbd>' + (i + 1) + '</kbd></button>').join('') +
+    '</div></section>';
+}
+
+/* ---------- code highlighting & markdown ---------- */
 const KW = new Set('def class return if elif else for while in not and or is None True False import from as with try except finally raise lambda yield pass break continue global nonlocal del assert async await'.split(' '));
-const BI = new Set('len range enumerate zip min max sum sorted reversed list dict set tuple int str float abs map filter any all print isinstance self heapq collections deque defaultdict Counter float'.split(' '));
-function highlight(src) {
-  const re = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+const BI = new Set('len range enumerate zip min max sum sorted reversed list dict set tuple int str float abs map filter any all print isinstance self heapq collections deque defaultdict Counter'.split(' '));
+const CKW = new Set('struct int void return if else while for do NULL bool double long char unsigned sizeof static const true false TRUE FALSE break continue typedef'.split(' '));
+function highlight(src, c) {
+  const re = c
+    ? /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g
+    : /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+  const kw = c ? CKW : KW;
   let out = '', last = 0, m;
   while ((m = re.exec(src))) {
     out += esc(src.slice(last, m.index));
@@ -165,7 +314,7 @@ function highlight(src) {
     else if (m[3]) out += '<span class="hl-num">' + m[3] + '</span>';
     else {
       const w = m[4], paren = m[5] || '';
-      const cls = KW.has(w) ? 'hl-kw' : BI.has(w) ? 'hl-bi' : paren ? 'hl-fn' : '';
+      const cls = kw.has(w) ? 'hl-kw' : !c && BI.has(w) ? 'hl-bi' : paren ? 'hl-fn' : '';
       out += (cls ? '<span class="' + cls + '">' + w + '</span>' : w) + esc(paren);
     }
     last = re.lastIndex;
@@ -173,25 +322,44 @@ function highlight(src) {
   return out + esc(src.slice(last));
 }
 const codeBlock = (code, lang) => {
-  const py = !lang || /py/.test(lang);
-  return '<div class="cb"><button class="copy" type="button">Copy</button><pre><code>' + (py ? highlight(code) : esc(code)) + '</code></pre></div>';
+  const isC = /^c$/i.test(lang || '');
+  const known = !lang || /py/.test(lang) || isC;
+  return '<div class="cb"><button class="copy" type="button">Copy</button><pre><code>' + (known ? highlight(code, isC) : esc(code)) + '</code></pre></div>';
 };
 const renderer = new marked.Renderer();
 renderer.code = (code, lang) => codeBlock(typeof code === 'object' ? code.text : code, typeof code === 'object' ? code.lang : lang);
 renderer.table = function (h, b) { return '<div class="tw"><table><thead>' + h + '</thead><tbody>' + b + '</tbody></table></div>'; };
 marked.use({ renderer, gfm: true });
-
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-function renderFilters() {
-  $('filters').innerHTML = ['All', 'Easy', 'Medium', 'Hard'].map(d =>
-    '<button class="chip" type="button" data-d="' + d + '" aria-pressed="' + (d === diff) + '">' + d + '</button>').join('');
+function docOf(p) {
+  const div = document.createElement('div');
+  div.className = 'doc';
+  div.innerHTML = marked.parse(p.body);
+  return div;
+}
+function section(div, name) {
+  const h = [...div.querySelectorAll('h2')].find(h => h.textContent.trim().toLowerCase() === name);
+  if (!h) return '';
+  let html = '', el = h.nextElementSibling;
+  while (el && el.tagName !== 'H2') { html += el.outerHTML; el = el.nextElementSibling; }
+  return html;
 }
 
+/* ---------- sidebar ---------- */
+function renderFilters() {
+  $('cols').innerHTML = COLS.map(c => '<button class="chip" type="button" data-col="' + c + '" aria-pressed="' + (c === col) + '">' + c + '</button>').join('');
+  $('filters').innerHTML = ['All', 'Easy', 'Medium', 'Hard'].map(d =>
+    '<button class="chip" type="button" data-d="' + d + '" aria-pressed="' + (d === diff) + '">' + (d === 'All' ? 'Any difficulty' : d) + '</button>').join('');
+}
+function updateBadge() {
+  const n = dueList().length;
+  $('due-badge').textContent = n || '';
+  $('due-badge').classList.toggle('hidden', !n);
+}
 function renderList() {
   const q = $('q').value.trim().toLowerCase();
-  visible = P.filter(p => (diff === 'All' || p.difficulty === diff) &&
-    (!q || (p.num + ' ' + p.title + ' ' + p.tags.join(' ') + ' ' + p.topicName).toLowerCase().includes(q)));
+  visible = P.filter(p => inCol(p, col) && (diff === 'All' || p.difficulty === diff) &&
+    (!q || (p.num + ' ' + p.title + ' ' + p.tags.join(' ') + ' ' + p.topicName + ' ' + p.pattern).toLowerCase().includes(q)));
   const groups = [];
   for (const p of visible) {
     let g = groups.find(g => g.name === p.topicName);
@@ -199,51 +367,74 @@ function renderList() {
     g.items.push(p);
   }
   const nDone = P.filter(p => done[p.id]).length;
-  $('count').textContent = P.length + ' problems · ' + nDone + ' reviewed';
+  $('count').textContent = P.length + ' problems solved · ' + nDone + ' reviewed';
   $('list').innerHTML = groups.length ? groups.map(g =>
     '<div class="topic"><span>' + esc(g.name) + '</span><span>' + g.items.length + '</span></div>' +
-    g.items.map(p => '<button type="button" class="item' + (done[p.id] ? ' done' : '') + '" data-id="' + esc(p.id) + '" aria-current="' + (current && current.id === p.id) + '">' +
-      '<span class="n">' + p.num + '</span><span class="t">' + esc(p.title) + '</span><span class="dot d-' + esc(p.difficulty) + '" title="' + esc(p.difficulty) + '"></span></button>').join('')
-  ).join('') : '<p class="empty">No problems match. Clear the search or pick another difficulty.</p>';
+    g.items.map(p => '<button type="button" class="item' + (done[p.id] ? ' done' : '') + '" data-id="' + esc(p.id) + '" aria-current="' + (view === 'problem' && current && current.id === p.id) + '">' +
+      '<span class="n">' + p.num + '</span><span class="t">' + esc(p.title) + '</span>' +
+      '<span class="star" title="Blind 75">' + (p.lists.includes('Blind 75') ? '★' : '') + '</span>' +
+      '<span class="dot d-' + esc(p.difficulty) + '" title="' + esc(p.difficulty) + '"></span></button>').join('')
+  ).join('') : '<p class="empty">No problems match. Clear the search or pick another filter.</p>';
+  $('v-home').setAttribute('aria-current', view === 'home');
+  $('v-review').setAttribute('aria-current', view === 'review');
 }
 
+/* ---------- problem page ---------- */
 function show(p, keepScroll) {
+  view = 'problem';
   current = p;
+  stopRun();
+  $('page').className = 'page';
   const practice = $('practice').checked;
-  const div = document.createElement('div');
-  div.className = 'doc';
-  div.innerHTML = marked.parse(p.body);
+  const div = docOf(p);
   const heads = [...div.querySelectorAll('h2')];
   heads.forEach(h => { h.id = 's-' + slugify(h.textContent); });
+  let gated = false;
   if (practice) {
     const kids = [...div.children];
-    const firstAnswer = kids.findIndex((el, i) => el.tagName === 'H2' && i > 0 && !/^problem/i.test(el.textContent));
+    const firstAnswer = kids.findIndex((el, i) => el.tagName === 'H2' && i > 0 && !/^the problem/i.test(el.textContent));
     if (firstAnswer > 0) {
+      gated = true;
       const wrap = document.createElement('div');
       wrap.className = 'hidden';
       wrap.id = 'answer';
       kids.slice(firstAnswer).forEach(el => wrap.appendChild(el));
-      div.insertAdjacentHTML('beforeend', '<div class="reveal" id="gate"><p>Try it yourself first. What is the key idea, and what is the complexity?</p><button class="btn" type="button" id="show-ans">Show my solution</button></div>');
+      div.insertAdjacentHTML('beforeend', '<div class="reveal" id="gate"><p>Try it yourself first. What is the key idea, and what is the complexity? You can also write your own version in the runner below.</p><button class="btn" type="button" id="show-ans">Show my solution</button></div>');
       div.appendChild(wrap);
     }
   }
   const idx = P.indexOf(p);
   const prev = P[idx - 1], next = P[idx + 1];
   const tags = p.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('');
+  const lists = p.lists.map(l => '<span class="tag list">' + esc(l) + '</span>').join('') || '<span class="tag list">Beyond the 150</span>';
+  const isPy = p.lang === 'python' && p.code;
+  const fname = isPy ? 'solution.py' : 'solution.c';
   $('page').innerHTML =
     '<header class="head"><div class="num">' + p.num + '</div><h1>' + esc(p.title) + '</h1>' +
-    '<div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + tags +
+    '<div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + lists + '<span class="tag lang">' + (isPy ? 'Python' : 'C') + '</span>' + tags +
     (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">Open on LeetCode ↗</a>' : '') + '</div></header>' +
-    (heads.length > 1 && !practice ? '<nav class="toc" aria-label="Sections">' + heads.map(h => '<a href="#' + p.id + '" data-to="' + h.id + '">' + esc(h.textContent) + '</a>').join('') + '</nav>' : '');
+    (p.time || p.pattern ? '<div class="facts">' + (p.time ? '<span>Time <b>' + esc(p.time) + '</b></span>' : '') + (p.space ? '<span>Space <b>' + esc(p.space) + '</b></span>' : '') + (p.pattern && !practice ? '<span>Pattern <b>' + esc(p.pattern) + '</b></span>' : '') + '</div>' : '') +
+    (heads.length > 1 && !practice ? '<nav class="toc" aria-label="Sections">' + heads.map(h => '<a href="#' + p.id + '" data-to="' + h.id + '">' + esc(h.textContent) + '</a>').join('') +
+      (p.code ? '<a href="#' + p.id + '" data-to="run-it" class="run">' + (isPy ? '▶ Run it' : 'C solution') + '</a>' : '') + '</nav>' : '');
   $('page').appendChild(div);
   if (p.code) {
-    $('page').insertAdjacentHTML('beforeend', '<details class="file' + (practice ? ' hidden' : '') + '" id="file"><summary>solution.py, the full file with tests</summary>' + codeBlock(p.code, 'python') + '</details>');
+    if (isPy) {
+      const starter = practice ? starterFor(p) : p.code;
+      $('page').insertAdjacentHTML('beforeend',
+        '<h2 class="sec-h" id="run-it">Run it <small>Python in your browser · edit the code or the tests at the bottom</small></h2>' +
+        '<div class="runner"><div class="run-bar"><button class="btn acc" type="button" id="run">▶ Run</button><button class="btn ghost hidden" type="button" id="stop">■ Stop</button>' +
+        '<button class="btn ghost" type="button" id="reset">Reset</button><span class="hint">Ctrl + Enter to run</span></div>' +
+        '<textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code to run">' + esc(starter) + '</textarea>' +
+        '<pre class="out" id="out" aria-live="polite"><span class="sys">Output appears here. The first run downloads Python for the browser (about 10 MB), then it is instant.</span></pre></div>');
+    } else {
+      $('page').insertAdjacentHTML('beforeend', '<h2 class="sec-h" id="run-it">C solution</h2><p class="c-note">This one was solved in C, so it can\'t run in the browser here. Open it on LeetCode to run it, or compile it locally with gcc.</p>');
+    }
+    $('page').insertAdjacentHTML('beforeend', '<details class="file' + (gated ? ' hidden' : '') + '" id="file"><summary>' + fname + ', the full file</summary>' + codeBlock(p.code, isPy ? 'python' : 'c') + '</details>');
   }
-  $('page').insertAdjacentHTML('beforeend',
-    '<footer class="foot"><button class="btn' + (done[p.id] ? ' ghost' : '') + '" type="button" id="mark">' + (done[p.id] ? 'Reviewed ' + esc(done[p.id]) + ' · undo' : 'Mark as reviewed') + '</button>' +
-    '<div class="nav">' + (prev ? '<button class="btn ghost" type="button" data-id="' + esc(prev.id) + '">← ' + prev.num + '. ' + esc(prev.title) + '</button>' : '') +
+  $('page').insertAdjacentHTML('beforeend', rateBox(p) +
+    '<footer class="foot"><div class="nav">' + (prev ? '<button class="btn ghost" type="button" data-id="' + esc(prev.id) + '">← ' + prev.num + '. ' + esc(prev.title) + '</button>' : '') +
     (next ? '<button class="btn ghost" type="button" data-id="' + esc(next.id) + '">' + next.num + '. ' + esc(next.title) + ' →</button>' : '') + '</div></footer>' +
-    '<p class="keys">Keys: j / k for next and previous, / to search, r to mark reviewed.</p>');
+    '<p class="keys">Keys: j / k next and previous · / search · 1–4 rate · g dashboard · v review deck · Ctrl + Enter run.</p>');
   $('tb-num').textContent = p.num + '. ' + p.title;
   $('tb-pos').textContent = (idx + 1) + ' of ' + P.length;
   document.title = p.num + '. ' + p.title;
@@ -254,25 +445,220 @@ function show(p, keepScroll) {
   const cur = $('list').querySelector('[aria-current=true]');
   if (cur) cur.scrollIntoView({ block: 'nearest' });
 }
+function starterFor(p) {
+  // Practice mode: keep imports, helper classes and tests; blank out the method bodies of the
+  // solution class (the first top-level class that isn't the TreeNode / ListNode helper).
+  const lines = p.code.split('\n');
+  const start = lines.findIndex(l => /^class (?!TreeNode\b|ListNode\b)\w+/.test(l));
+  if (start < 0) return p.code;
+  let end = start + 1;
+  while (end < lines.length && (lines[end].trim() === '' || /^\s/.test(lines[end]))) end++;
+  const stubs = [];
+  for (const l of lines.slice(start + 1, end)) {
+    const m = l.match(/^ {4}def (\w+)\((.*)\)\s*(->[^:]*)?:\s*$/);
+    if (m) stubs.push('    def ' + m[1] + '(' + m[2] + ')' + (m[3] ? ' ' + m[3].trim() : '') + ':', '        # your solution here', '        pass', '');
+  }
+  if (!stubs.length) stubs.push('    pass', '');
+  return [...lines.slice(0, start), lines[start], ...stubs, '', ...lines.slice(end)].join('\n');
+}
 
+/* ---------- python runner (Pyodide in a worker, so Stop can kill infinite loops) ---------- */
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const WORKER_SRC = `
+importScripts('${PYODIDE}pyodide.js');
+let py = null;
+self.onmessage = async (e) => {
+  try {
+    if (!py) { self.postMessage({ t: 'sys', s: 'Loading Python…' }); py = await loadPyodide({ indexURL: '${PYODIDE}' }); self.postMessage({ t: 'ready' }); }
+    py.setStdout({ batched: s => self.postMessage({ t: 'out', s }) });
+    py.setStderr({ batched: s => self.postMessage({ t: 'err', s }) });
+    const ns = py.globals.get('dict')();
+    ns.set('__name__', '__main__');
+    try { await py.runPythonAsync(e.data.code, { globals: ns }); self.postMessage({ t: 'done', ok: true }); }
+    finally { ns.destroy(); }
+  } catch (err) {
+    let msg = String(err && err.message || err);
+    const at = msg.indexOf('  File "<exec>"');
+    if (at >= 0) msg = 'Traceback (most recent call last):\\n' + msg.slice(at);
+    msg = msg.split('\\n').filter(l => !/\\/lib\\/python|_pyodide|pyodide\\.asm/.test(l)).join('\\n').trim();
+    self.postMessage({ t: 'err', s: msg });
+    self.postMessage({ t: 'done', ok: false });
+  }
+};`;
+let worker = null, running = false, t0 = 0, loaded = false;
+function out(cls, s) {
+  const o = $('out'); if (!o) return;
+  o.insertAdjacentHTML('beforeend', '<span class="' + cls + '">' + esc(s) + '\n</span>');
+  o.scrollTop = o.scrollHeight;
+}
+function setRunning(on) {
+  running = on;
+  if ($('run')) { $('run').disabled = on; $('stop').classList.toggle('hidden', !on); }
+}
+function run() {
+  const ed = $('editor'); if (!ed || running) return;
+  $('out').innerHTML = '';
+  if (!worker) {
+    try { worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' }))); }
+    catch (e) { out('err', 'This browser could not start the Python runner: ' + e.message); return; }
+    worker.onmessage = e => {
+      const m = e.data;
+      if (m.t === 'out') out('', m.s);
+      else if (m.t === 'err') out('err', m.s);
+      else if (m.t === 'sys') { if (!loaded) out('sys', 'Downloading Python for the browser (about 10 MB, first run only)…'); }
+      else if (m.t === 'ready') { loaded = true; $('out').innerHTML = ''; }
+      else if (m.t === 'done') { out('sys', (m.ok ? 'Finished' : 'Stopped with an error') + ' in ' + ((performance.now() - t0) / 1000).toFixed(2) + ' s'); setRunning(false); }
+    };
+    worker.onerror = e => { out('err', 'Could not load Python. Check your internet connection. (' + (e.message || 'worker error') + ')'); setRunning(false); worker = null; };
+  }
+  t0 = performance.now();
+  setRunning(true);
+  worker.postMessage({ code: ed.value });
+}
+function stopRun() {
+  if (worker && running) { worker.terminate(); worker = null; loaded = false; out('sys', 'Stopped. The next run reloads Python.'); }
+  setRunning(false);
+}
+
+/* ---------- dashboard ---------- */
+function ring(n, total, label) {
+  const r = 30, c = 2 * Math.PI * r, f = total ? n / total : 0;
+  return '<svg class="ring" width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="' + label + ': ' + n + ' of ' + total + '">' +
+    '<circle class="bg" cx="38" cy="38" r="' + r + '" fill="none" stroke-width="8"/>' +
+    '<circle class="fg" cx="38" cy="38" r="' + r + '" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 38 38)" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - f)).toFixed(1) + '"/>' +
+    '<text x="38" y="44" text-anchor="middle">' + Math.round(f * 100) + '%</text></svg>';
+}
+function home() {
+  view = 'home';
+  current = null;
+  stopRun();
+  $('page').className = 'page wide';
+  const nc = D.neetcode.reduce((a, c) => a + c.items.filter(i => bySlug.has(i.slug)).length, 0);
+  const b75 = D.blind.filter(s => bySlug.has(s)).length;
+  const beyond = P.filter(p => !p.lists.includes('NeetCode 150'));
+  const due = dueList().length, fresh = P.filter(p => !srs[p.id]).length;
+  const counts = ['Easy', 'Medium', 'Hard'].map(d => [d, P.filter(p => p.difficulty === d).length]);
+  const nextNc = D.neetcode.flatMap(c => c.items).find(i => !bySlug.has(i.slug));
+  const topics = [];
+  for (const p of beyond) { let g = topics.find(g => g.name === p.topicName); if (!g) topics.push(g = { name: p.topicName, items: [] }); g.items.push(p); }
+  $('page').innerHTML =
+    '<header class="hero"><div><h1>My LeetCode</h1><p>' + P.length + ' problems solved · ' + Object.keys(srs).length + ' in the review deck</p></div>' +
+    '<div class="acts"><button class="btn acc" type="button" data-view="review">' + (due ? 'Review ' + due + ' due' : 'Start a review') + '</button>' +
+    '<button class="btn ghost" type="button" id="random">Random solved problem</button></div></header>' +
+    '<div class="stats">' +
+      '<div class="stat">' + ring(nc, 150, 'NeetCode 150') + '<div class="lbl"><b>NeetCode 150</b>' + nc + ' of 150 solved</div></div>' +
+      '<div class="stat">' + ring(b75, 75, 'Blind 75') + '<div class="lbl"><b>Blind 75</b>' + b75 + ' of 75 solved</div></div>' +
+      '<div class="stat"><div class="big">' + beyond.length + '</div><div class="lbl"><b>Beyond the 150</b>other problems solved</div></div>' +
+      '<div class="stat due" data-view="review" role="button" tabindex="0"><div class="big">' + due + '</div><div class="lbl"><b>Due for review</b>' + fresh + ' never reviewed</div></div>' +
+    '</div>' +
+    '<div class="diffbar" role="img" aria-label="' + counts.map(c => c[1] + ' ' + c[0]).join(', ') + '">' + counts.filter(c => c[1]).map(([d, n]) => '<div class="d-' + d + '" style="flex:' + n + '">' + d + ' ' + n + '</div>').join('') + '</div>' +
+    '<h2 class="sec-h">NeetCode 150 <small>' + (nextNc ? 'Next up: <a href="https://leetcode.com/problems/' + esc(nextNc.slug) + '/" target="_blank" rel="noopener">' + nextNc.num + '. ' + esc(nextNc.title) + ' ↗</a>' : 'All 150 done!') + '</small></h2>' +
+    '<div class="map">' + D.neetcode.map(c => {
+      const k = c.items.filter(i => bySlug.has(i.slug)).length;
+      return '<div class="cat"><div class="cat-h">' + esc(c.cat) + '<span>' + k + '/' + c.items.length + '</span></div>' +
+        '<div class="cat-bar"><i style="width:' + (100 * k / c.items.length) + '%"></i></div><div class="tiles">' +
+        c.items.map(i => {
+          const p = bySlug.get(i.slug), b = BLIND.has(i.slug) ? ' b75' : '';
+          const tip = i.num + '. ' + i.title + ' · ' + i.difficulty + (b ? ' · Blind 75' : '') + (p ? (srs[p.id] ? ' · next review ' + srs[p.id].due : ' · solved') : ' · not solved yet, opens LeetCode');
+          return p
+            ? '<button type="button" class="tl ok ' + i.difficulty + b + '" data-id="' + esc(p.id) + '" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + i.num + '</button>'
+            : '<a class="tl todo' + b + '" href="https://leetcode.com/problems/' + esc(i.slug) + '/" target="_blank" rel="noopener" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + i.num + '</a>';
+        }).join('') + '</div></div>';
+    }).join('') + '</div>' +
+    '<div class="legend"><span><i class="d-Easy"></i>Easy</span><span><i class="d-Medium"></i>Medium</span><span><i class="d-Hard"></i>Hard</span><span><i style="background:var(--tile)"></i>not solved yet (opens LeetCode)</span><span>• dot = Blind 75</span></div>' +
+    '<h2 class="sec-h">Beyond the 150 <small>' + beyond.length + ' more problems</small></h2>' +
+    topics.map(g => '<div class="group-h">' + esc(g.name) + ' · ' + g.items.length + '</div><div class="cards">' +
+      g.items.map(p => '<button type="button" class="pcard" data-id="' + esc(p.id) + '"><span class="n">' + p.num + '</span><span class="t">' + esc(p.title) + '</span>' +
+        '<span class="s"><span class="dot d-' + p.difficulty + '"></span>' + p.difficulty + (p.lang === 'c' ? ' · C' : '') + (done[p.id] ? ' · ✓' : '') + '</span></button>').join('') + '</div>').join('');
+  $('tb-num').textContent = 'Dashboard';
+  $('tb-pos').textContent = '';
+  document.title = 'LeetCode notebook';
+  if (location.hash !== '#home') history.replaceState(null, '', '#home');
+  $('main').scrollTop = 0;
+  renderList();
+}
+
+/* ---------- review deck ---------- */
+let deck = null;
+function buildDeck(extraNew) {
+  const due = dueList();
+  const fresh = P.filter(p => !srs[p.id]).sort(() => Math.random() - 0.5).slice(0, extraNew);
+  return { cards: [...due, ...fresh], i: 0, stage: 0, rated: [] };
+}
+function review(fresh) {
+  view = 'review';
+  current = null;
+  stopRun();
+  $('page').className = 'page';
+  if (!deck || fresh) deck = buildDeck(dueList().length ? 0 : 5);
+  $('tb-num').textContent = 'Review';
+  $('tb-pos').textContent = deck.cards.length ? Math.min(deck.i + 1, deck.cards.length) + ' of ' + deck.cards.length : '';
+  document.title = 'Review · LeetCode notebook';
+  if (location.hash !== '#review') history.replaceState(null, '', '#review');
+  renderList();
+  if (!deck.cards.length) {
+    $('page').innerHTML = '<div class="summary"><div class="big">0</div><h1>Nothing to review</h1><p>Every problem in your deck is scheduled for later. Open any problem and rate it to add it.</p>' +
+      '<button class="btn" type="button" data-view="home">Back to the dashboard</button></div>';
+    return;
+  }
+  if (deck.i >= deck.cards.length) {
+    const again = deck.rated.filter(r => r === 1).length;
+    $('page').innerHTML = '<div class="summary"><div class="big">' + deck.rated.length + '</div><h1>cards reviewed</h1><p>' +
+      (again ? again + ' marked Again, so they stay due today.' : 'Nothing marked Again. Nice.') + ' ' + dueList().length + ' still due.</p>' +
+      '<div class="acts" style="justify-content:center;display:flex;gap:8px;flex-wrap:wrap">' +
+      (dueList().length ? '<button class="btn acc" type="button" id="deck-more">Review the rest</button>' : '<button class="btn acc" type="button" id="deck-new">5 more new cards</button>') +
+      '<button class="btn ghost" type="button" data-view="home">Dashboard</button></div></div>';
+    return;
+  }
+  const p = deck.cards[deck.i];
+  const div = docOf(p);
+  const problem = section(div, 'the problem');
+  const idea = section(div, 'the idea');
+  const isNew = !srs[p.id];
+  $('page').innerHTML =
+    '<div class="deck-top"><div class="prog"><i style="width:' + (100 * deck.i / deck.cards.length) + '%"></i></div><span>' + (deck.i + 1) + ' / ' + deck.cards.length + (isNew ? ' · new' : ' · due') + '</span></div>' +
+    '<div class="card"><header class="head"><div class="num">' + p.num + '</div><h1>' + esc(p.title) + '</h1>' +
+    '<div class="meta"><span class="diff ' + p.difficulty + '">' + p.difficulty + '</span>' + p.lists.map(l => '<span class="tag list">' + esc(l) + '</span>').join('') + '<span class="tag">' + esc(p.topicName) + '</span></div></header>' +
+    '<div class="doc">' + problem + '</div>' +
+    '<p class="ask">Before revealing: what\'s the key idea, which pattern is it, and what\'s the time and space?</p>' +
+    '<div class="stage' + (deck.stage >= 1 ? '' : ' hidden') + '"><div class="doc"><h2>The idea</h2>' + idea +
+      (p.pattern ? '<p><strong>Pattern:</strong> ' + esc(p.pattern) + (p.time ? ' · <strong>Time</strong> <code>' + esc(p.time) + '</code>' : '') + (p.space ? ' · <strong>Space</strong> <code>' + esc(p.space) + '</code>' : '') + '</p>' : '') + '</div></div>' +
+    '<div class="stage' + (deck.stage >= 2 ? '' : ' hidden') + '"><div class="doc"><h2>My code</h2>' + codeBlock(p.code, p.lang === 'c' ? 'c' : 'python') + '</div></div>' +
+    '<div class="acts">' +
+      (deck.stage === 0 ? '<button class="btn" type="button" id="deck-reveal">Show the idea <kbd>space</kbd></button>' : '') +
+      (deck.stage === 1 ? '<button class="btn" type="button" id="deck-reveal">Show my code <kbd>space</kbd></button>' : '') +
+      '<button class="btn ghost" type="button" data-id="' + esc(p.id) + '">Open full notes</button>' +
+      '<button class="btn ghost" type="button" id="deck-skip">Skip</button>' +
+    '</div>' +
+    (deck.stage >= 1 ? rateBox(p) : '') + '</div>';
+  $('main').scrollTop = 0;
+}
+
+/* ---------- navigation ---------- */
+function closeMenu() { $('app').classList.remove('open'); }
 function go(id) {
   const p = P.find(p => p.id === id);
-  if (p) { show(p); document.body.classList.remove('open'); $('app').classList.remove('open'); }
+  if (p) { show(p); closeMenu(); }
 }
 function step(d) {
+  if (view !== 'problem') return;
   const i = P.indexOf(current) + d;
   if (P[i]) go(P[i].id);
 }
-function toggleDone() {
-  if (!current) return;
-  if (done[current.id]) delete done[current.id];
-  else { const t = new Date(); done[current.id] = t.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
-  store.set('done', done);
-  show(current, true);
+function route() {
+  const h = location.hash.slice(1);
+  if (h === 'review') review();
+  else if (h === 'home' || !h) home();
+  else go(h);
+}
+function applyTheme() {
+  const t = store.get('theme', 'auto');
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+  $('theme').textContent = { auto: 'Auto', light: 'Light', dark: 'Dark' }[t];
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('button,a');
+  const t = e.target.closest('button,a,[data-view]');
   if (!t) return;
   if (t.classList.contains('copy')) {
     const code = t.parentElement.querySelector('code').textContent;
@@ -281,36 +667,82 @@ document.addEventListener('click', e => {
     e.preventDefault();
     const h = document.getElementById(t.dataset.to);
     if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if (t.dataset.col) {
+    col = t.dataset.col; store.set('col', col); renderFilters(); renderList();
   } else if (t.dataset.d) {
     diff = t.dataset.d; store.set('diff', diff); renderFilters(); renderList();
+  } else if (t.dataset.rate) {
+    const r = +t.dataset.rate;
+    if (view === 'review' && deck) { rate(deck.cards[deck.i], r); deck.rated.push(r); if (r === 1) deck.cards.push(deck.cards[deck.i]); deck.i++; deck.stage = 0; review(); }
+    else if (current) { rate(current, r); show(current, true); const box = $('rate'); if (box) box.scrollIntoView({ block: 'nearest' }); }
+  } else if (t.dataset.view) {
+    closeMenu();
+    if (t.dataset.view === 'home') home(); else review(view !== 'review');
   } else if (t.dataset.id) {
     go(t.dataset.id);
   } else if (t.id === 'show-ans') {
     $('answer').classList.remove('hidden'); $('gate').remove();
     const f = $('file'); if (f) f.classList.remove('hidden');
     $('answer').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else if (t.id === 'mark') toggleDone();
+  } else if (t.id === 'run') run();
+  else if (t.id === 'stop') stopRun();
+  else if (t.id === 'reset') { if (current) { $('editor').value = current.code; $('out').innerHTML = ''; } }
+  else if (t.id === 'random') { const p = P[Math.floor(Math.random() * P.length)]; go(p.id); }
+  else if (t.id === 'deck-reveal') { deck.stage++; review(); }
+  else if (t.id === 'deck-skip') { deck.i++; deck.stage = 0; review(); }
+  else if (t.id === 'deck-more') { deck = buildDeck(0); review(); }
+  else if (t.id === 'deck-new') { deck = buildDeck(5); review(); }
   else if (t.id === 'menu') $('app').classList.add('open');
+  else if (t.id === 'theme') { const order = ['auto', 'light', 'dark']; store.set('theme', order[(order.indexOf(store.get('theme', 'auto')) + 1) % 3]); applyTheme(); }
 });
-$('scrim').addEventListener('click', () => $('app').classList.remove('open'));
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('[data-tip]');
+  const pop = $('pop');
+  if (!t) { pop.classList.add('hidden'); return; }
+  pop.textContent = t.dataset.tip;
+  pop.classList.remove('hidden');
+  const r = t.getBoundingClientRect();
+  pop.style.left = Math.max(8, Math.min(innerWidth - pop.offsetWidth - 8, r.left + r.width / 2 - pop.offsetWidth / 2)) + 'px';
+  pop.style.top = (r.top - pop.offsetHeight - 8 < 8 ? r.bottom + 8 : r.top - pop.offsetHeight - 8) + 'px';
+});
+$('main').addEventListener('scroll', () => $('pop').classList.add('hidden'), { passive: true });
+$('scrim').addEventListener('click', closeMenu);
 $('q').addEventListener('input', renderList);
-$('practice').addEventListener('change', () => { store.set('practice', $('practice').checked); if (current) show(current); });
+$('practice').addEventListener('change', () => { store.set('practice', $('practice').checked); if (view === 'problem' && current) show(current); });
 document.addEventListener('keydown', e => {
+  if (e.target.id === 'editor') {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
+    else if (e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      const ed = e.target, s = ed.selectionStart;
+      ed.setRangeText('    ', s, ed.selectionEnd, 'end');
+    } else if (e.key === 'Escape') e.target.blur();
+    return;
+  }
   if (e.target.matches('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) {
     if (e.key === 'Escape') e.target.blur();
     return;
   }
   if (e.key === 'j') step(1);
   else if (e.key === 'k') step(-1);
-  else if (e.key === 'r') toggleDone();
+  else if (e.key === 'g') home();
+  else if (e.key === 'v') review(view !== 'review');
+  else if (/^[1-4]$/.test(e.key) && $('rate')) { const b = $('rate').querySelector('[data-rate="' + e.key + '"]'); if (b) b.click(); }
+  else if (e.key === ' ' && view === 'review' && $('deck-reveal')) { e.preventDefault(); $('deck-reveal').click(); }
   else if (e.key === '/') { e.preventDefault(); $('app').classList.add('open'); $('q').focus(); }
 });
-window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!current || id !== current.id) go(id); });
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if ((id === 'home' && view === 'home') || (id === 'review' && view === 'review') || (current && id === current.id)) return;
+  route();
+});
 
+applyTheme();
 $('practice').checked = store.get('practice', false);
 renderFilters();
-const start = P.find(p => p.id === location.hash.slice(1)) || P.find(p => p.id === store.get('last', '')) || P[0];
-if (start) show(start); else { renderList(); $('page').innerHTML = '<p class="empty">No problems found. Run review/build.py after adding one.</p>'; }
+updateBadge();
+if (!P.length) { renderList(); $('page').innerHTML = '<p class="empty">No problems found. Run review/build.py after adding one.</p>'; }
+else route();
 }
 </script>
 </body>
