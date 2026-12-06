@@ -1,18 +1,40 @@
-# 155. Min Stack
+<!--
+Title: Min Stack
+Difficulty: Medium
+Topic: Stack, Design
+Link: https://leetcode.com/problems/min-stack/
+-->
 
-**Link:** https://leetcode.com/problems/min-stack/
-**Difficulty:** Medium
-**Topic:** Stack, Design
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="155. Min Stack · Medium · O(1) time, O(n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/min-stack/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Design a stack supporting `push`, `pop`, `top`, and `getMin` — all in O(1).
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Keep a second stack whose top is always the current minimum. Push onto it only when the new value is ≤ its top, pop together.
 
 The minimum only changes when you push something ≤ the current min, and only reverts when you pop that value. So keep a **second stack of minimums** that tracks the history of the min.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 155. Min Stack" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class MinStack:
@@ -51,14 +73,16 @@ class MinStack:
 - **Time:** O(1) for every operation.
 - **Space:** O(n) — the min stack holds at most `n` values.
 
-## Pattern to Remember
+## Pattern to remember
 
-**Auxiliary stack tracking state at each level.** Variant: store `(value, current_min)` pairs in a single stack.
+> [!IMPORTANT]
+> **Auxiliary stack tracking state at each level.** Variant: store `(value, current_min)` pairs in a single stack.
 
-## Edge Cases Handled
+## Edge cases
 
 - Duplicate minimums (`push(0), push(0), pop()`) → `<=` ensures both are recorded, so the min stays `0` after one pop.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

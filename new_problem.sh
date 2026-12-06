@@ -36,5 +36,4 @@ sed -e "s/{NUMBER}/${NUMBER}/g" \
 
 echo "Created ${DIR}/"
 echo ""
-echo "Add this row to the index table in README.md:"
-echo "| ${NUMBER} | ${TITLE} | ${DIFFICULTY} | ${TOPIC} | [link](${DIR}) |"
+echo "Fill in ${DIR}/README.md, then run: python viz/build.py"

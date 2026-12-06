@@ -1,10 +1,22 @@
-# 238. Product of Array Except Self
+<!--
+Title: Product of Array Except Self
+Difficulty: Medium
+Topic: Array, Prefix Sum / Prefix Product
+Link: https://leetcode.com/problems/product-of-array-except-self/
+-->
 
-**Link:** https://leetcode.com/problems/product-of-array-except-self/
-**Difficulty:** Medium
-**Topic:** Array, Prefix Sum / Prefix Product
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="238. Product of Array Except Self · Medium · O(n) time, O(1) extra space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/product-of-array-except-self/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given an integer array `nums`, return an array `answer` such that
 `answer[i]` equals the product of all elements of `nums` **except**
@@ -23,7 +35,8 @@ Output: [24, 12, 8, 6]
   trivial). Division is banned partly because it breaks if any element is
   `0`.
 
-## The Brute Force (and why we don't stop there)
+<details>
+<summary><b>Brute force, and why we don't stop there</b></summary>
 
 For each index `i`, multiply together every element except `nums[i]`:
 
@@ -41,7 +54,12 @@ That's **O(n²)** — for every index, we redo an O(n) multiplication pass.
 We're re-deriving "product of everything except index i" from scratch each
 time, when most of that work overlaps with the previous index's work.
 
-## The Key Insight
+</details>
+
+## The idea
+
+> [!TIP]
+> Answer[i] = (product of everything left of i) × (product of everything right of i). Two passes, no division.
 
 `answer[i]` = (product of everything **before** `i`) × (product of
 everything **after** `i`).
@@ -63,7 +81,14 @@ Stock — instead of recomputing a range product from scratch for every `i`
 (brute force), you carry forward one running value and update it
 incrementally.
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 238. Product of Array Except Self" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 n = len(nums)
@@ -103,7 +128,8 @@ The clever part: **`result` is reused as both the prefix array and the
 final answer array**, so no second full-size array is needed for `suffix` —
 just a single running variable.
 
-### Trace through `[1, 2, 3, 4]`
+<details>
+<summary><b>Trace through <code>[1, 2, 3, 4]</code></b></summary>
 
 **Pass 1 (prefix, left to right):**
 
@@ -127,6 +153,8 @@ just a single running variable.
 
 Final `result`: `[24, 12, 8, 6]` ✓ — matches the expected output.
 
+</details>
+
 ## Complexity
 
 - **Time: O(n)** — exactly two linear passes over the array (still O(n)
@@ -137,11 +165,12 @@ Final `result`: `[24, 12, 8, 6]` ✓ — matches the expected output.
   problem is careful to say "the output array does not count as extra
   space" in its full constraints.)
 
-## Pattern to Remember
+## Pattern to remember
 
-**"I need info from both directions relative to index i" → do two passes,
-one left-to-right and one right-to-left, combining a running accumulator
-each time.**
+> [!IMPORTANT]
+> **"I need info from both directions relative to index i" → do two passes,
+> one left-to-right and one right-to-left, combining a running accumulator
+> each time.**
 
 This is a step up from the single-direction running accumulator seen in
 Best Time to Buy/Sell Stock — here, the answer at each index depends on
@@ -155,7 +184,7 @@ Related problems using this two-direction pattern:
 - Candy — left-to-right pass then right-to-left pass to satisfy both
   neighbor constraints
 
-## Edge Cases Handled
+## Edge cases
 
 - **Zero in the array** (`[-1, 1, 0, -3, 3]`) — works correctly without
   division; every index except the one holding `0` gets `0` (since the
@@ -170,9 +199,7 @@ Related problems using this two-direction pattern:
   the product of "everything except itself" in a 1-element array is the
   empty product, `1`.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you initially try to use
-division and then have to rework it? Did you first use two separate arrays
-for prefix and suffix before realizing you could combine them into
-`result`?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you initially try to use division and then have to rework it? Did you first use two separate arrays for prefix and suffix before realizing you could combine them into `result`?

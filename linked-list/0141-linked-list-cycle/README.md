@@ -1,10 +1,22 @@
-# 141. Linked List Cycle
+<!--
+Title: Linked List Cycle
+Difficulty: Easy
+Topic: Linked List, Two Pointers (Floyd's Cycle Detection)
+Link: https://leetcode.com/problems/linked-list-cycle/
+-->
 
-**Link:** https://leetcode.com/problems/linked-list-cycle/
-**Difficulty:** Easy
-**Topic:** Linked List, Two Pointers (Floyd's Cycle Detection)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="141. Linked List Cycle · Easy · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/linked-list-cycle/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given the `head` of a linked list, determine if the list has a cycle in
 it — i.e., some node's `.next` pointer eventually loops back to a node
@@ -15,7 +27,8 @@ Input:  3 -> 2 -> 0 -> -4 -> (back to node with value 2)
 Output: true
 ```
 
-## The Brute Force (and why we don't stop there)
+<details>
+<summary><b>Brute force, and why we don't stop there</b></summary>
 
 The natural first idea: remember every node you've visited, and if you
 ever land on a node you've already seen, there's a cycle.
@@ -36,7 +49,12 @@ worst case (no cycle), you store every single node in the set before
 concluding `False`. For a problem this fundamental, there's a way to get
 the same O(n) time _without_ any extra memory.
 
-## The Key Insight
+</details>
+
+## The idea
+
+> [!TIP]
+> Move slow one step and fast two. With no cycle fast falls off the end; with a cycle fast laps slow and they meet.
 
 Imagine two runners on a track: one **slow** (moves 1 step at a time) and
 one **fast** (moves 2 steps at a time). Two possibilities:
@@ -57,7 +75,14 @@ extra memory needed — just two pointers and a comparison.
 This is why it's called **Floyd's Cycle Detection**, or informally
 "tortoise and hare."
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 141. Linked List Cycle" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 slow, fast = head, head
@@ -83,7 +108,8 @@ return False
 - If the loop exits naturally (fast ran off the end), there's no cycle —
   return `False`.
 
-### Trace through a cycle: `3 -> 2 -> 0 -> -4 -> (back to 2)`
+<details>
+<summary><b>Trace through a cycle: <code>3 -> 2 -> 0 -> -4 -> (back to 2)</code></b></summary>
 
 | step  | slow | fast | slow == fast?           |
 | ----- | ---- | ---- | ----------------------- |
@@ -94,7 +120,10 @@ return False
 
 The fast pointer wrapped around the cycle and caught up to the slow one.
 
-### Trace through no cycle: `1 -> 2 -> None`
+</details>
+
+<details>
+<summary><b>Trace through no cycle: <code>1 -> 2 -> None</code></b></summary>
 
 | step  | slow | fast | condition check                     |
 | ----- | ---- | ---- | ----------------------------------- |
@@ -102,6 +131,8 @@ The fast pointer wrapped around the cycle and caught up to the slow one.
 | 1     | 2    | None | fast is None → loop exits           |
 
 Return `False` — correct, no cycle exists.
+
+</details>
 
 ## Complexity
 
@@ -112,10 +143,11 @@ Return `False` — correct, no cycle exists.
   This is the entire reason Floyd's algorithm is preferred over the
   hash-set approach: same time complexity, but no extra memory.
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Detect a cycle / find a midpoint / detect a loop" → two pointers moving
-at different speeds (slow = 1 step, fast = 2 steps).**
+> [!IMPORTANT]
+> **"Detect a cycle / find a midpoint / detect a loop" → two pointers moving
+> at different speeds (slow = 1 step, fast = 2 steps).**
 
 This exact fast/slow pointer setup is the foundation for a family of
 linked list problems:
@@ -128,7 +160,7 @@ linked list problems:
 - Palindrome Linked List — find the midpoint (via fast/slow), then reverse
   the second half and compare
 
-## Edge Cases Handled
+## Edge cases
 
 - **Empty list** (`head = None`) — the `while fast and fast.next` check
   fails immediately (`fast` is `None`), loop never runs, returns `False`.
@@ -143,8 +175,7 @@ linked list problems:
   reference equality proves the pointers have actually converged on the
   same node.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you initially forget the
-`fast.next` half of the loop condition and hit an `AttributeError` trying
-to call `.next.next` on `None`?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you initially forget the `fast.next` half of the loop condition and hit an `AttributeError` trying to call `.next.next` on `None`?

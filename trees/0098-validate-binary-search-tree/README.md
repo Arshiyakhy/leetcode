@@ -1,10 +1,22 @@
-# 98. Validate Binary Search Tree
+<!--
+Title: Validate Binary Search Tree
+Difficulty: Medium
+Topic: Binary Search Tree, DFS, Recursion
+Link: https://leetcode.com/problems/validate-binary-search-tree/
+-->
 
-**Link:** https://leetcode.com/problems/validate-binary-search-tree/
-**Difficulty:** Medium
-**Topic:** Binary Search Tree, DFS, Recursion
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="98. Validate Binary Search Tree · Medium · O(n) time, O(h) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/validate-binary-search-tree/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given the `root` of a binary tree, determine if it is a valid **binary
 search tree (BST)**:
@@ -59,7 +71,10 @@ because it never checks `3` against `5` at all — only against `4`.
 ancestor, not just the immediate parent.** That's the actual insight this
 problem is testing.
 
-## The Key Insight (your solution)
+## The idea
+
+> [!TIP]
+> Every node must sit strictly between bounds inherited from all its ancestors, not just its parent. Narrow the bounds as you go down.
 
 The fix: instead of passing down just "the parent's value," pass down a
 **valid range** `(left, right)` that narrows as you descend. Every node
@@ -77,7 +92,14 @@ ancestors combined — not just its direct parent.
 This way, a node deep in the tree carries the accumulated constraints of
 _every_ ancestor above it, not just its immediate parent.
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 98. Validate Binary Search Tree" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 def isValidBST(self, root):
@@ -107,7 +129,8 @@ def isValidBST(self, root):
   right subtree is never even checked — Python's `and` stops evaluating
   as soon as it hits a `False`.
 
-### Trace through the broken example above: `[5, 1, 4, null, null, 3, 6]`
+<details>
+<summary><b>Trace through the broken example above: <code>[5, 1, 4, null, null, 3, 6]</code></b></summary>
 
 ```
         5
@@ -128,12 +151,17 @@ def isValidBST(self, root):
 Correctly identifies the tree as **invalid** — exactly the bug case the
 naive "check only direct parent" solution would have missed.
 
-### Trace through a valid tree: `[2, 1, 3]`
+</details>
+
+<details>
+<summary><b>Trace through a valid tree: <code>[2, 1, 3]</code></b></summary>
 
 - `valid(2, -inf, inf)` → `2` in range. Recurse:
   - Left: `valid(1, -inf, 2)` → `-inf < 1 < 2` ✓. Children `None` → `True`.
   - Right: `valid(3, 2, inf)` → `2 < 3 < inf` ✓. Children `None` → `True`.
 - `True and True` → `True`. Correctly valid.
+
+</details>
 
 ## Complexity
 
@@ -172,12 +200,13 @@ underlying BST property (inorder = sorted). Which one feels more natural
 often comes down to whether you're thinking in terms of "valid ranges" or
 "sorted sequence."
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Validate a property that depends on _all_ ancestors, not just the
-immediate parent" → pass down accumulated constraints (a range, a running
-value, a set of forbidden values, etc.) through the recursion, tightening
-them at each level.**
+> [!IMPORTANT]
+> **"Validate a property that depends on _all_ ancestors, not just the
+> immediate parent" → pass down accumulated constraints (a range, a running
+> value, a set of forbidden values, etc.) through the recursion, tightening
+> them at each level.**
 
 This range-narrowing technique generalizes well beyond BSTs:
 
@@ -187,7 +216,7 @@ This range-narrowing technique generalizes well beyond BSTs:
 - Any problem where "check against parent" is tempting but wrong because
   the real constraint comes from higher up the tree
 
-## Edge Cases Handled
+## Edge cases
 
 - **Single node** (`[1]`) — `valid(1, -inf, inf)` → in range, children
   are `None` → `True`. Any single-node tree is trivially a valid BST.
@@ -199,9 +228,7 @@ node.val < right`, not `<=`) correctly rejects duplicates, since the
   above) — correctly caught because the range narrows across every level
   of ancestry, not just the immediate parent.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you initially write the
-"check only the parent" version and get bitten by a nested violation test
-case? Did you use `<=` instead of `<` at first and fail on duplicate
-values?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you initially write the "check only the parent" version and get bitten by a nested violation test case? Did you use `<=` instead of `<` at first and fail on duplicate values?

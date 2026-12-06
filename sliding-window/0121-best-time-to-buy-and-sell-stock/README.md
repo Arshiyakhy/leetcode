@@ -1,10 +1,22 @@
-# 121. Best Time to Buy and Sell Stock
+<!--
+Title: Best Time to Buy and Sell Stock
+Difficulty: Easy
+Topic: Array, Sliding Window (Two Pointer)
+Link: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+-->
 
-**Link:** https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
-**Difficulty:** Easy
-**Topic:** Array, Sliding Window (Two Pointer)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="121. Best Time to Buy and Sell Stock · Easy · O(n) time, O(1) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 You're given an array `prices` where `prices[i]` is the price of a stock on
 day `i`. You may buy the stock on one day and sell it on a later day, to
@@ -16,7 +28,8 @@ Input:  prices = [7, 1, 5, 3, 6, 4]
 Output: 5        # buy at 1 (day 1), sell at 6 (day 4) -> profit 5
 ```
 
-## The Brute Force (and why we don't stop there)
+<details>
+<summary><b>Brute force, and why we don't stop there</b></summary>
 
 The obvious idea: try every possible (buy day, sell day) pair.
 
@@ -32,7 +45,12 @@ looking for the best sell day. For large inputs (LeetCode's constraints go
 up to 10^5 prices) this times out. We need to find the answer in a single
 pass.
 
-## The Key Insight
+</details>
+
+## The idea
+
+> [!TIP]
+> Walk the days once. Remember the cheapest price seen so far, and check what selling today would earn.
 
 This is where the "sliding window" framing helps, even though it doesn't
 look like the classic substring-window problems. Think of it as **two
@@ -58,7 +76,14 @@ remember the single smallest price seen so far. That collapses "check every
 earlier day" into "check one running value" — the same trade brute force
 misses.
 
-## Walkthrough of the Code
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 121. Best Time to Buy and Sell Stock" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 if not prices:
@@ -87,7 +112,8 @@ return max_profit
   but `current_profit` uses the post-update `lowest`, which for today would
   just give `0` — never negative, never invalid).
 
-### Trace through `[7, 1, 5, 3, 6, 4]`
+<details>
+<summary><b>Trace through <code>[7, 1, 5, 3, 6, 4]</code></b></summary>
 
 | i   | price | lowest (after update) | current_profit | max_profit |
 | --- | ----- | --------------------- | -------------- | ---------- |
@@ -100,6 +126,8 @@ return max_profit
 
 Final answer: `5` — matches buying at day 1 (price 1) and selling at day 4
 (price 6).
+
+</details>
 
 ## Complexity
 
@@ -114,10 +142,11 @@ O(n) space for O(n) time. Here we get O(n) time **and** O(1) space, because
 the problem only requires a running aggregate (minimum-so-far), not a
 lookup table.
 
-## Pattern to Remember
+## Pattern to remember
 
-**"Track a running best/min/max while scanning once" → O(n) single-pass,
-no extra structure needed.**
+> [!IMPORTANT]
+> **"Track a running best/min/max while scanning once" → O(n) single-pass,
+> no extra structure needed.**
 
 This shows up whenever the answer only depends on a _running statistic_ of
 everything before the current index, not on looking up arbitrary past
@@ -133,7 +162,7 @@ _which_ day had the lowest price, or look anything up by value — we only
 ever need one number: the minimum so far. That's what lets this drop all
 the way to O(1) space.
 
-## Edge Cases Handled
+## Edge cases
 
 - **Empty input** (`[]`) — explicit early return of `0`.
 - **Single price** (`[5]`) — loop runs once, `current_profit` is always
@@ -144,8 +173,7 @@ the way to O(1) space.
   never positive, so `max_profit` correctly stays `0` instead of going
   negative.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. did you initially update
-`lowest` after computing profit instead of before? Did you forget the empty
-list check?)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._ Did you initially update `lowest` after computing profit instead of before? Did you forget the empty list check?

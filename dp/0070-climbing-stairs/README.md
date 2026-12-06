@@ -1,18 +1,40 @@
-# 70. Climbing Stairs
+<!--
+Title: Climbing Stairs
+Difficulty: Easy
+Topic: Dynamic Programming
+Link: https://leetcode.com/problems/climbing-stairs/
+-->
 
-**Link:** https://leetcode.com/problems/climbing-stairs/
-**Difficulty:** Easy
-**Topic:** Dynamic Programming
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="70. Climbing Stairs · Easy · O(n) time, O(n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/climbing-stairs/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 You climb `n` stairs taking 1 or 2 steps at a time. How many distinct ways can you reach the top?
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> To reach step i your last move was 1 step (from i − 1) or 2 steps (from i − 2), so ways(i) = ways(i − 1) + ways(i − 2).
 
 To land on stair `i`, your last move came from `i - 1` (one step) or `i - 2` (two steps). So `ways(i) = ways(i-1) + ways(i-2)` — the Fibonacci recurrence.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 70. Climbing Stairs" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -34,14 +56,16 @@ class Solution:
 - **Time:** O(n).
 - **Space:** O(n) (O(1) with two variables).
 
-## Pattern to Remember
+## Pattern to remember
 
-**1D DP: answer at `i` depends on a few previous answers.** Foundation for House Robber, Decode Ways, Min Cost Climbing Stairs.
+> [!IMPORTANT]
+> **1D DP: answer at `i` depends on a few previous answers.** Foundation for House Robber, Decode Ways, Min Cost Climbing Stairs.
 
-## Edge Cases Handled
+## Edge cases
 
 - `n = 1` → `dp[1] = 1`.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

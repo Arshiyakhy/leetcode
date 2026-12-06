@@ -1,18 +1,40 @@
-# 300. Longest Increasing Subsequence
+<!--
+Title: Longest Increasing Subsequence
+Difficulty: Medium
+Topic: Dynamic Programming
+Link: https://leetcode.com/problems/longest-increasing-subsequence/
+-->
 
-**Link:** https://leetcode.com/problems/longest-increasing-subsequence/
-**Difficulty:** Medium
-**Topic:** Dynamic Programming
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="300. Longest Increasing Subsequence · Medium · O(n²) time, O(n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/longest-increasing-subsequence/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Return the length of the longest **strictly increasing** subsequence of `nums`.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> LIS[i] = the longest increasing run that starts at i. Fill from the right: 1 + the best LIS[j] for any later, bigger nums[j].
 
 Let `LIS[i]` = length of the longest increasing subsequence **starting** at `i`. It's `1` plus the best `LIS[j]` for any later `j` with `nums[j] > nums[i]`. Fill it right-to-left so every `LIS[j]` is ready when needed.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 300. Longest Increasing Subsequence" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -35,15 +57,17 @@ class Solution:
 - **Time:** O(n²).
 - **Space:** O(n).
 
-## Pattern to Remember
+## Pattern to remember
 
-**DP over "best subsequence starting/ending at i."** Follow-up: O(n log n) with patience sorting (`bisect_left` into a `tails` array).
+> [!IMPORTANT]
+> **DP over "best subsequence starting/ending at i."** Follow-up: O(n log n) with patience sorting (`bisect_left` into a `tails` array).
 
-## Edge Cases Handled
+## Edge cases
 
 - All equal → strictly increasing means length `1`.
 - Strictly decreasing → `1`.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

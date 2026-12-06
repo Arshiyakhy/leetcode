@@ -1,18 +1,40 @@
-# 15. 3Sum
+<!--
+Title: 3Sum
+Difficulty: Medium
+Topic: Two Pointers, Sorting
+Link: https://leetcode.com/problems/3sum/
+-->
 
-**Link:** https://leetcode.com/problems/3sum/
-**Difficulty:** Medium
-**Topic:** Two Pointers, Sorting
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="15. 3Sum · Medium · O(n²) time, O(1) extra space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/3sum/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Return all unique triplets `[a, b, c]` in `nums` with `a + b + c == 0`. No duplicate triplets.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Sort first. Fix nums[i], then find pairs that sum to -nums[i] with left/right pointers. Skip equal values to avoid duplicates.
 
 Sort, then fix one number `nums[i]` and solve **Two Sum II** on the rest with two pointers, looking for a pair summing to `-nums[i]`. Sorting also makes duplicates adjacent, so they're easy to skip.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 15. 3Sum" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -51,16 +73,18 @@ class Solution:
 - **Time:** O(n²) — O(n log n) sort plus an O(n) two-pointer scan for each `i`.
 - **Space:** O(1) extra (ignoring the output and sort's internal space).
 
-## Pattern to Remember
+## Pattern to remember
 
-**k-Sum = sort + fix (k−2) elements + two pointers.** Duplicate handling: skip equal neighbors after sorting.
+> [!IMPORTANT]
+> **k-Sum = sort + fix (k−2) elements + two pointers.** Duplicate handling: skip equal neighbors after sorting.
 
-## Edge Cases Handled
+## Edge cases
 
 - All zeros `[0, 0, 0]` → exactly one triplet thanks to the duplicate skips.
 - No solution → empty list.
 - Possible optimization: `break` once `nums[i] > 0` (nothing after can sum to 0).
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

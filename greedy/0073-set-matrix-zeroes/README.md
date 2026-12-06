@@ -1,18 +1,40 @@
-# 73. Set Matrix Zeroes
+<!--
+Title: Set Matrix Zeroes
+Difficulty: Medium
+Topic: Matrix, Hash Set
+Link: https://leetcode.com/problems/set-matrix-zeroes/
+-->
 
-**Link:** https://leetcode.com/problems/set-matrix-zeroes/
-**Difficulty:** Medium
-**Topic:** Matrix, Hash Set
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="73. Set Matrix Zeroes · Medium · O(m · n) time, O(m + n) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/set-matrix-zeroes/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 If an element is `0`, set its entire row and column to `0`, in place.
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> Don't zero while scanning or new zeros spread. First record which rows and columns contain a 0, then zero them in a second pass.
 
 Zeroing as you scan would create new zeros that wrongly spread. So split it into two passes: first **record** which rows and columns contain a zero, then **apply**.
 
-## Approach (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 73. Set Matrix Zeroes" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## The code
 
 ```python
 class Solution:
@@ -44,14 +66,16 @@ class Solution:
 - **Time:** O(m · n).
 - **Space:** O(m + n).
 
-## Pattern to Remember
+## Pattern to remember
 
-**Record then apply** to avoid in-place updates contaminating your own scan.
+> [!IMPORTANT]
+> **Record then apply** to avoid in-place updates contaminating your own scan.
 
-## Edge Cases Handled
+## Edge cases
 
 - Multiple zeros in the same row/col → sets handle the duplicates.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up)_
+> [!WARNING]
+> **What tripped me up:** _not written yet._

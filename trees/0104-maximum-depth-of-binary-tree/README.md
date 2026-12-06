@@ -1,10 +1,22 @@
-# 104. Maximum Depth of Binary Tree
+<!--
+Title: Maximum Depth of Binary Tree
+Difficulty: Easy
+Topic: Binary Tree, DFS, BFS, Recursion
+Link: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+-->
 
-**Link:** https://leetcode.com/problems/maximum-depth-of-binary-tree/
-**Difficulty:** Easy
-**Topic:** Binary Tree, DFS, BFS, Recursion
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="104. Maximum Depth of Binary Tree · Easy · O(n) time, O(h) space" src="assets/banner-light.svg" width="100%">
+</picture>
 
-## Problem
+<p align="center">
+  <a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
+  <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="../../README.md"><b>All problems</b></a>
+</p>
+
+## The problem
 
 Given the `root` of a binary tree, return its maximum depth — the number
 of nodes along the longest path from the root down to the farthest leaf.
@@ -14,7 +26,10 @@ Input:  root = [3, 9, 20, null, null, 15, 7]
 Output: 3
 ```
 
-## The Key Insight
+## The idea
+
+> [!TIP]
+> The depth of a tree is 1 for the root plus the deeper of its two subtrees. An empty tree has depth 0.
 
 "Maximum depth" has a beautifully simple **recursive definition**:
 
@@ -32,7 +47,14 @@ optimal solution. What's genuinely useful is seeing the **three different
 ways** to implement that same idea, since each reflects a different
 traversal strategy you'll reuse constantly on tree problems.
 
-## Approach 1 — Recursive DFS (your solution)
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.svg">
+  <img alt="Step-by-step walkthrough of 104. Maximum Depth of Binary Tree" src="assets/walkthrough-light.svg" width="100%">
+</picture>
+
+## Approach 1: Recursive DFS (my solution)
 
 ```python
 def maxDepth(self, root):
@@ -49,7 +71,8 @@ def maxDepth(self, root):
   natural way to express "depth" once you see the tree as defined in
   terms of its subtrees.
 
-### Trace through `[3, 9, 20, null, null, 15, 7]`
+<details>
+<summary><b>Trace through <code>[3, 9, 20, null, null, 15, 7]</code></b></summary>
 
 ```
         3
@@ -74,7 +97,9 @@ stack depth equals the tree's height `h` (worst case O(n) for a
 completely unbalanced/skewed tree, best case O(log n) for a balanced
 tree).
 
-## Approach 2 — Iterative BFS (Level-Order Traversal)
+</details>
+
+## Approach 2: Iterative BFS (Level-Order Traversal)
 
 ```python
 def maxDepthBFS(self, root):
@@ -115,7 +140,7 @@ level), since that's the largest the queue ever gets. For a wide, shallow
 tree this can be worse than the DFS version's O(h); for a narrow, deep
 tree it's much better.
 
-## Approach 3 — Iterative DFS (Explicit Stack)
+## Approach 3: Iterative DFS (Explicit Stack)
 
 ```python
 def maxDepthIterativeDFS(self, root):
@@ -162,13 +187,14 @@ asymptotic time complexity — the choice mostly comes down to which
 traversal style the rest of a larger problem needs, or whether recursion
 depth is a practical concern.
 
-## Pattern to Remember
+## Pattern to remember
 
-**Tree problems almost always reduce to "define the answer for a node in
-terms of the answer for its children" → recursive DFS is usually the
-most natural fit, but BFS (level-order) is the right tool whenever the
-question is specifically about levels/layers rather than depth in the
-abstract.**
+> [!IMPORTANT]
+> **Tree problems almost always reduce to "define the answer for a node in
+> terms of the answer for its children" → recursive DFS is usually the
+> most natural fit, but BFS (level-order) is the right tool whenever the
+> question is specifically about levels/layers rather than depth in the
+> abstract.**
 
 Related problems building on these same three templates:
 
@@ -180,7 +206,7 @@ Related problems building on these same three templates:
 - Balanced Binary Tree — recursive DFS, but check the height difference
   between subtrees at every node, not just compute a single depth
 
-## Edge Cases Handled
+## Edge cases
 
 - **Empty tree** (`root = None`) — all three approaches explicitly check
   for this and return `0` immediately.
@@ -193,9 +219,12 @@ Related problems building on these same three templates:
   illustration of when each approach's space complexity actually matters
   in practice.
 
-## What I Got Wrong / Things to Watch
+## My notes
 
-_(fill in anything that tripped you up — e.g. had you seen the `for _ in
-range(len(q))` level-order trick before? Would you reach for iterative
-DFS over recursive DFS if you were worried about a very deep/skewed
-tree?)\_
+> [!WARNING]
+> **What tripped me up:**
+>
+> _(fill in anything that tripped you up — e.g. had you seen the `for _ in
+> range(len(q))` level-order trick before? Would you reach for iterative
+> DFS over recursive DFS if you were worried about a very deep/skewed
+> tree?)\_
