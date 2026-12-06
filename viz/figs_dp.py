@@ -312,3 +312,59 @@ def lcs():
             ("Answer", "The bottom-right cell covers both full strings: the LCS is \"ace\".",
              row((5, 3), None, None, [("dp[5][3] = 3", "green", 700), ('LCS = "ace"', "mute", 500)]))]
     return {"walkthrough": partial(storyboard, title='text1 = "abcde", text2 = "ace" → 3', rows=rows, row_h=300)}
+
+
+# ---------------------------------------------------------------------------
+@problem("dp/0072-edit-distance", "O(m · n)", "O(m · n)", "Match: diagonal, else 1 + min(up, left, diagonal)",
+         "dp[i][j] = edits to turn word1[:i] into word2[:j]. Same last letter: copy the diagonal. Different: 1 + the cheapest of delete (up), insert (left) and replace (diagonal).")
+def edit_distance():
+    w1, w2 = "horse", "ros"
+    R, C = len(w1) + 1, len(w2) + 1
+    full = [[0] * C for _ in range(R)]
+    for i in range(R):
+        for j in range(C):
+            if i == 0 or j == 0:
+                full[i][j] = i + j
+            elif w1[i - 1] == w2[j - 1]:
+                full[i][j] = full[i - 1][j - 1]
+            else:
+                full[i][j] = 1 + min(full[i - 1][j], full[i][j - 1], full[i - 1][j - 1])
+
+    def row(upto, target, kind, note):
+        def draw(c: Canvas, x, y, w, h):
+            cell, gx, gy = 40, x + 30, y + 44
+            rows = [[str(full[r][k]) if r == 0 or k == 0 or (upto and (r, k) <= upto) else "" for k in range(C)] for r in range(R)]
+            fills = {(0, k): "blue_soft" for k in range(C)} | {(r, 0): "blue_soft" for r in range(R)}
+            strokes = {}
+            if target:
+                tr, tc = target
+                fills[target], strokes[target] = "acc_soft", "acc"
+                src = [(tr - 1, tc - 1)] if kind == "match" else [(tr - 1, tc), (tr, tc - 1), (tr - 1, tc - 1)]
+                for s in src:
+                    fills[s] = "green_soft"
+            if upto == (R - 1, C - 1) and not target:
+                fills[upto], strokes[upto] = "green_soft", "green"
+            c.grid(gx, gy, rows, cell=cell, fills=fills, strokes=strokes, size=15)
+            for k, ch in enumerate('"' + w2):
+                c.text(gx + k * cell + cell / 2, gy - 10, '""' if k == 0 else ch, size=13, fill="mute", anchor="middle", mono=True)
+            for r, ch in enumerate('"' + w1):
+                c.text(gx - 10, gy + r * cell + cell / 2 + 5, '""' if r == 0 else ch, size=13, fill="mute", anchor="end", mono=True)
+            if target:
+                tr, tc = target
+                cx, cy = gx + tc * cell + cell / 2, gy + tr * cell + cell / 2
+                c.arrow(cx - cell + 12, cy - cell + 12, cx - 12, cy - 12, stroke="green", sw=2, head=7)
+                if kind != "match":
+                    c.arrow(cx, cy - cell + 12, cx, cy - 13, stroke="green", sw=2, head=7)
+                    c.arrow(cx - cell + 12, cy, cx - 13, cy, stroke="green", sw=2, head=7)
+            say(c, gx + C * cell + 40, gy + 30, note)
+        return draw
+
+    rows = [("Edges", "Turning a prefix into the empty string (or back) takes one delete or insert per letter, so the edges count up.",
+             row(None, None, None, [("dp[i][0] = i,  dp[0][j] = j", "ink", 700), ("only deletes or inserts", "mute", 500)])),
+            ("Match", "word1 'o' equals word2 'o': no edit needed, so copy the diagonal.",
+             row((2, 2), (2, 2), "match", [("'o' == 'o'", "acc", 700), ("dp[2][2] = dp[1][1] = 1", "ink", 500)])),
+            ("Mismatch", "'s' vs 'o' differ: pay one edit plus the cheapest of delete (up), insert (left) or replace (diagonal).",
+             row((4, 2), (4, 2), "skip", [("'s' != 'o'", "acc", 700), ("1 + min(2, 3, 2) = 3", "ink", 500)])),
+            ("Answer", "The bottom-right cell covers both full words: 3 edits.",
+             row((R - 1, C - 1), None, None, [("dp[5][3] = 3", "green", 700), ("horse → rorse → rose → ros", "mute", 500)]))]
+    return {"walkthrough": partial(storyboard, title='word1 = "horse", word2 = "ros" → 3', rows=rows, row_h=300)}

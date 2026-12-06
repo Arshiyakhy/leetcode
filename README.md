@@ -34,7 +34,7 @@ Each problem lives in its own folder: `<topic>/<number>-<slug>/` containing `sol
 
 ## Part 1 · NeetCode 150
 
-**45 / 150** solved · **36 / 75** of the Blind 75 (marked ⭐)
+**46 / 150** solved · **36 / 75** of the Blind 75 (marked ⭐)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/neetcode-dark.svg">
@@ -120,6 +120,7 @@ Each problem lives in its own folder: `<topic>/<number>-<slug>/` containing `sol
 | 53 | [Maximum Subarray](dp/0053-maximum-subarray) ⭐ | 🟡&nbsp;Medium | Kadane: drop a negative prefix | O(n) | O(1) |
 | 62 | [Unique Paths](dp/0062-unique-paths) ⭐ | 🟡&nbsp;Medium | Grid DP: up + left | O(m · n) | O(m · n) |
 | 70 | [Climbing Stairs](dp/0070-climbing-stairs) ⭐ | 🟢&nbsp;Easy | Fibonacci-style DP | O(n) | O(n) |
+| 72 | [Edit Distance](dp/0072-edit-distance) | 🟡&nbsp;Medium | Match: diagonal, else 1 + min(up, left, diagonal) | O(m · n) | O(m · n) |
 | 139 | [Word Break](dp/0139-word-break) ⭐ | 🟡&nbsp;Medium | Prefix DP with memo | O(n · m · L) | O(n) |
 | 198 | [House Robber](dp/0198-house-robber) ⭐ | 🟡&nbsp;Medium | Take / skip DP | O(n) | O(n) |
 | 300 | [Longest Increasing Subsequence](dp/0300-longest-increasing-subsequence) ⭐ | 🟡&nbsp;Medium | LIS starting at i, from the right | O(n²) | O(n) |
