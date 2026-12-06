@@ -263,3 +263,52 @@ def coin_change():
             ("f(11)", "Try 1, 2 and 5 as the last coin: f(10) = 2, f(9) = 3, f(6) = 2. Best is 2, plus this coin.",
              row(11, [("f(11) = 1 + min(2, 3, 2) = 3", "green", 700), ("e.g. 5 + 5 + 1", "mute", 500)]))]
     return {"walkthrough": partial(storyboard, title="coins = [1, 2, 5], amount = 11", rows=rows, row_h=230)}
+
+
+# ---------------------------------------------------------------------------
+@problem("dp/1143-longest-common-subsequence", "O(m · n)", "O(m · n)", "Match: diagonal + 1, else max(up, left)",
+         "dp[i][j] = LCS of text1[:i] and text2[:j]. If the last characters match, extend the diagonal by 1; otherwise drop one of them and keep the better of up and left.")
+def lcs():
+    t1, t2 = "abcde", "ace"
+    full = [[0] * 4 for _ in range(6)]
+    for i in range(1, 6):
+        for j in range(1, 4):
+            full[i][j] = full[i - 1][j - 1] + 1 if t1[i - 1] == t2[j - 1] else max(full[i - 1][j], full[i][j - 1])
+
+    def row(upto, target, kind, note):
+        def draw(c: Canvas, x, y, w, h):
+            cell, gx, gy = 40, x + 30, y + 44
+            rows = [[str(full[r][k]) if (r, k) <= upto or r == 0 or k == 0 else "" for k in range(4)] for r in range(6)]
+            fills = {(0, k): "blue_soft" for k in range(4)} | {(r, 0): "blue_soft" for r in range(6)}
+            strokes = {}
+            if target:
+                tr, tc = target
+                fills[target], strokes[target] = "acc_soft", "acc"
+                src = [(tr - 1, tc - 1)] if kind == "match" else [(tr - 1, tc), (tr, tc - 1)]
+                for s in src:
+                    fills[s] = "green_soft"
+            if upto == (5, 3) and not target:
+                fills[(5, 3)], strokes[(5, 3)] = "green_soft", "green"
+            c.grid(gx, gy, rows, cell=cell, fills=fills, strokes=strokes, size=15)
+            for k, ch in enumerate('"' + t2):
+                c.text(gx + k * cell + cell / 2, gy - 10, '""' if k == 0 else ch, size=13, fill="mute", anchor="middle", mono=True)
+            for r, ch in enumerate('"' + t1):
+                c.text(gx - 10, gy + r * cell + cell / 2 + 5, '""' if r == 0 else ch, size=13, fill="mute", anchor="end", mono=True)
+            if target:
+                tr, tc = target
+                cx, cy = gx + tc * cell + cell / 2, gy + tr * cell + cell / 2
+                if kind == "match":
+                    c.arrow(cx - cell + 12, cy - cell + 12, cx - 12, cy - 12, stroke="green", sw=2, head=7)
+                else:
+                    c.arrow(cx, cy - cell + 12, cx, cy - 13, stroke="green", sw=2, head=7)
+                    c.arrow(cx - cell + 12, cy, cx - 13, cy, stroke="green", sw=2, head=7)
+            say(c, gx + 4 * cell + 40, gy + 30, note)
+        return draw
+
+    rows = [("Match", "text1[2] = 'c' equals text2[1] = 'c', so take the diagonal (LCS without both c's) and add 1.",
+             row((3, 2), (3, 2), "match", [("'c' == 'c'", "acc", 700), ("dp[3][2] = dp[2][1] + 1 = 2", "ink", 500)])),
+            ("Mismatch", "'d' vs 'e' differ: one of them isn't in the LCS, so keep the better of dropping either.",
+             row((4, 3), (4, 3), "skip", [("'d' != 'e'", "acc", 700), ("dp[4][3] = max(up, left) = 2", "ink", 500)])),
+            ("Answer", "The bottom-right cell covers both full strings: the LCS is \"ace\".",
+             row((5, 3), None, None, [("dp[5][3] = 3", "green", 700), ('LCS = "ace"', "mute", 500)]))]
+    return {"walkthrough": partial(storyboard, title='text1 = "abcde", text2 = "ace" → 3', rows=rows, row_h=300)}
