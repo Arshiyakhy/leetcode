@@ -3,8 +3,8 @@
 Usage (from the repo root):
     python review/build.py
 
-Reads every <topic>/<number>-<slug>/ folder (README.md + solution.py or
-solution.c) and fills review/template.html with that data, plus the full
+Reads every <topic>/<number>-<slug>/ folder (README.md + solution.py, solution.c
+and/or solution.cpp) and fills review/template.html with that data, plus the full
 NeetCode 150 / Blind 75 lists for the progress dashboard.
 """
 
@@ -67,6 +67,7 @@ def load(problem_dir: Path) -> dict:
     lang = "python"
     if not solution.exists() and (problem_dir / "solution.c").exists():
         solution, lang = problem_dir / "solution.c", "c"
+    langs = [name for ext, name in (("py", "Python"), ("c", "C"), ("cpp", "C++")) if (problem_dir / f"solution.{ext}").exists()]
     text = readme.read_text(encoding="utf-8") if readme.exists() else ""
     num = int(FOLDER.match(problem_dir.name).group(1))
 
@@ -101,6 +102,7 @@ def load(problem_dir: Path) -> dict:
         "body": body.strip(),
         "code": solution.read_text(encoding="utf-8").strip() if solution.exists() else "",
         "lang": lang,
+        "langs": langs,
         "slug": slug,
         "lists": lists_for(slug),
         "time": fig.get("time") or meta(text, "Time"),

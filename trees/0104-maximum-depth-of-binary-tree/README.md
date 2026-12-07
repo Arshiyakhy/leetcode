@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/maximum-depth-of-binary-tree/
 <p align="center">
   <a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -186,6 +187,44 @@ For _this specific problem_, all three give the same answer and the same
 asymptotic time complexity — the choice mostly comes down to which
 traversal style the rest of a larger problem needs, or whether recursion
 depth is a practical concern.
+
+## Also in C
+
+```c
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+int maxDepth(struct TreeNode* root) {
+    if(root==NULL)
+        return 0;
+    struct TreeNode** queue = malloc(10000 * sizeof(struct TreeNode*));
+    int front = 0, back = 0, depth = 0;
+    queue[back++] = root;
+    while(front<back){
+        int levelSize = back - front;   // number of nodes at current level
+        depth++;
+        for (int i = 0; i < levelSize; i++) {
+            struct TreeNode* node = queue[front++];
+            if (node->left)  queue[back++] = node->left;
+            if (node->right) queue[back++] = node->right;
+        }
+    }
+
+    free(queue);
+    return depth;
+}
+```
+
+- This is **Approach 2 (BFS, level by level)** written in C, not the recursion the Python version uses.
+- `levelSize = back - front` is how many nodes are on the current level; each pass of the `for` loop finishes one level.
+- The queue is a fixed array of 10,000 pointers, enough for LeetCode's limit; a general version would grow it.
+
+Accepted on LeetCode in 0 ms.
 
 ## Pattern to remember
 

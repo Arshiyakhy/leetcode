@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/linked-list-cycle/
 <p align="center">
   <a href="https://leetcode.com/problems/linked-list-cycle/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -133,6 +134,34 @@ The fast pointer wrapped around the cycle and caught up to the slow one.
 Return `False` — correct, no cycle exists.
 
 </details>
+
+## Also in C
+
+```c
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+bool hasCycle(struct ListNode *head) {
+    struct ListNode *f=head;
+    struct ListNode *s=head;
+    if(head==NULL)return FALSE;
+    while(f!=NULL && f->next!=NULL){
+        f=f->next->next;
+        s=s->next;
+        if(s==f)return TRUE;
+    }
+    return FALSE;
+}
+```
+
+- Same Floyd tortoise-and-hare: `f` moves two steps, `s` one; they meet only if there's a cycle.
+- `TRUE`/`FALSE` are macros LeetCode's C environment provides; plain C uses `true`/`false` from `<stdbool.h>`.
+
+Accepted on LeetCode in 14 ms.
 
 ## Complexity
 

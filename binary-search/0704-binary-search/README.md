@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/binary-search/
 <p align="center">
   <a href="https://leetcode.com/problems/binary-search/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -60,6 +61,26 @@ class Solution(object):
 - Inclusive bounds `low`, `high`, loop while `low <= high`.
 - `mid = low + (high - low) // 2` — avoids overflow in languages with fixed-size ints (habit worth keeping).
 - Found → return; too small → search right; too big → search left.
+
+## Also in C
+
+```c
+int search(int* nums, int numsSize, int target) {
+    int low = 0;
+    int high = numsSize -1;
+    while(low<=high){
+        int mid = low +(high-low) / 2;
+        if(nums[mid]==target)   return mid;
+        else if(nums[mid]<target)   low = mid +1;
+        else high = mid -1;
+    }
+    return -1;
+}
+```
+
+- Same loop. `low + (high - low) / 2` instead of `(low + high) / 2` avoids integer overflow when the indices are large, which matters in C but not in Python.
+
+Accepted on LeetCode in 0 ms.
 
 ## Complexity
 

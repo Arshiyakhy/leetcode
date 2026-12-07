@@ -12,6 +12,7 @@ Link: https://leetcode.com/problems/two-sum/
 <p align="center">
   <a href="https://leetcode.com/problems/two-sum/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.cpp"><b>solution.cpp</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -59,6 +60,30 @@ class Solution:
                 return [seen[remaining], i]
             seen[num] = i
 ```
+
+## Also in C++
+
+```cpp
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> seen;   // number -> its index
+        for (int i = 0; i < nums.size(); i++) {
+            int need = target - nums[i];
+            if (seen.count(need)) {
+                return {seen[need], i};
+            }
+            seen[nums[i]] = i;
+        }
+        return {};
+    }
+};
+```
+
+- Same one-pass idea: `unordered_map` plays the dict, mapping each number to its index.
+- `seen.count(need)` is the C++ way of asking `need in seen`.
+
+Accepted on LeetCode in 2 ms.
 
 ## Complexity
 

@@ -227,7 +227,7 @@ Each problem lives in its own folder: `<topic>/<number>-<slug>/` containing `sol
 ./new_problem.sh 1 two-sum arrays Easy
 ```
 
-This scaffolds the folder, `solution.py`, and a `README.md` from the template. (For a problem solved in C, save the code as `solution.c` instead.) Fill in the README, including the `Time`, `Space` and `Pattern` lines in its hidden header, then run:
+This scaffolds the folder, `solution.py`, and a `README.md` from the template. (For a problem solved in C, save the code as `solution.c` instead. If you also solved it in another language, add `solution.c` or `solution.cpp` next to `solution.py` and an "Also in C" or "Also in C++" section to the README.) Fill in the README, including the `Time`, `Space` and `Pattern` lines in its hidden header, then run:
 
 ```bash
 python viz/build.py      # banners, walkthrough figures, this index and the NeetCode 150 map

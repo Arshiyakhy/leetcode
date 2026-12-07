@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/reorder-list/
 <p align="center">
   <a href="https://leetcode.com/problems/reorder-list/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -183,6 +184,39 @@ second=3`.
 Result: `1 -> 4 -> 2 -> 3` ✓ — exactly matches the expected output.
 
 </details>
+
+## Also in C
+
+```c
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+void reorderList(struct ListNode* head) {
+    if(head==NULL || head->next==NULL || head->next->next==NULL)
+        return;
+    struct ListNode *end=head;
+    struct ListNode *befend=head;
+    while(end->next != NULL)
+        end=end->next;
+    while(befend->next!= end)
+        befend = befend ->next;
+    struct ListNode *save=head->next;
+    end->next=head->next;
+    head->next=end;
+    befend->next=NULL;
+    reorderList(save);
+}
+```
+
+- A different approach from the Python one: **repeatedly take the last node, move it after the head, then recurse on the rest.**
+- Finding the last node each time is a full walk, so this is O(n²) time (767 ms on LeetCode) and O(n) recursion depth.
+- The Python version's find-middle, reverse, merge is the O(n) time, O(1) space answer.
+
+Accepted on LeetCode in 767 ms.
 
 ## Complexity
 

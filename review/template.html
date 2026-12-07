@@ -300,7 +300,7 @@ function rateBox(p) {
 /* ---------- code highlighting & markdown ---------- */
 const KW = new Set('def class return if elif else for while in not and or is None True False import from as with try except finally raise lambda yield pass break continue global nonlocal del assert async await'.split(' '));
 const BI = new Set('len range enumerate zip min max sum sorted reversed list dict set tuple int str float abs map filter any all print isinstance self heapq collections deque defaultdict Counter'.split(' '));
-const CKW = new Set('struct int void return if else while for do NULL bool double long char unsigned sizeof static const true false TRUE FALSE break continue typedef'.split(' '));
+const CKW = new Set('struct int void return if else while for do NULL bool double long char unsigned sizeof static const true false TRUE FALSE break continue typedef class public private protected auto new delete nullptr using namespace template typename vector string unordered_map unordered_set map set pair'.split(' '));
 function highlight(src, c) {
   const re = c
     ? /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g
@@ -322,7 +322,7 @@ function highlight(src, c) {
   return out + esc(src.slice(last));
 }
 const codeBlock = (code, lang) => {
-  const isC = /^c$/i.test(lang || '');
+  const isC = /^(c|cpp|c\+\+)$/i.test(lang || '');
   const known = !lang || /py/.test(lang) || isC;
   return '<div class="cb"><button class="copy" type="button">Copy</button><pre><code>' + (known ? highlight(code, isC) : esc(code)) + '</code></pre></div>';
 };
@@ -411,7 +411,7 @@ function show(p, keepScroll) {
   const fname = isPy ? 'solution.py' : 'solution.c';
   $('page').innerHTML =
     '<header class="head"><div class="num">' + p.num + '</div><h1>' + esc(p.title) + '</h1>' +
-    '<div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + lists + '<span class="tag lang">' + (isPy ? 'Python' : 'C') + '</span>' + tags +
+    '<div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + lists + (p.langs && p.langs.length ? p.langs : [isPy ? 'Python' : 'C']).map(l => '<span class="tag lang">' + esc(l) + '</span>').join('') + tags +
     (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">Open on LeetCode ↗</a>' : '') + '</div></header>' +
     (p.time || p.pattern ? '<div class="facts">' + (p.time ? '<span>Time <b>' + esc(p.time) + '</b></span>' : '') + (p.space ? '<span>Space <b>' + esc(p.space) + '</b></span>' : '') + (p.pattern && !practice ? '<span>Pattern <b>' + esc(p.pattern) + '</b></span>' : '') + '</div>' : '') +
     (heads.length > 1 && !practice ? '<nav class="toc" aria-label="Sections">' + heads.map(h => '<a href="#' + p.id + '" data-to="' + h.id + '">' + esc(h.textContent) + '</a>').join('') +

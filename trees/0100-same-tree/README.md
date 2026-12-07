@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/same-tree/
 <p align="center">
   <a href="https://leetcode.com/problems/same-tree/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -56,6 +57,30 @@ class Solution(object):
 - Both `None` → same (base case).
 - Exactly one `None` → different shape.
 - Values equal → recurse on both children pairs; otherwise `False`.
+
+## Also in C
+
+```c
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+bool isSameTree(struct TreeNode* p, struct TreeNode* q) {
+    if (p == NULL && q == NULL) return true;
+    if (p == NULL || q == NULL) return false;
+    if (p->val != q->val) return false;
+    return isSameTree(p->left, q->left) &&
+           isSameTree(p->right, q->right);
+}
+```
+
+- Same recursion: both empty → equal; one empty or values differ → not equal; otherwise compare both subtrees.
+
+Accepted on LeetCode in 0 ms.
 
 ## Complexity
 

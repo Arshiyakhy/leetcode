@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/merge-two-sorted-lists/
 <p align="center">
   <a href="https://leetcode.com/problems/merge-two-sorted-lists/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -105,6 +106,35 @@ else:
 Unwinding the recursion: `1 -> 1 -> 2 -> 3 -> 4 -> 4` ✓
 
 </details>
+
+## Also in C
+
+```c
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
+    if(list1==NULL)
+        return list2;
+    if(list2==NULL)
+        return list1;
+    if(list1->val>=list2->val){
+        list2->next = mergeTwoLists(list1,list2->next);
+        return list2;
+    }
+    list1->next = mergeTwoLists(list1->next,list2);
+    return list1;
+}
+```
+
+- Same recursion. On equal values it takes `list2` first (`>=`), which still gives a correct sorted merge.
+- Recursion depth is up to m + n, so a very long list could overflow the stack; an iterative merge with a dummy node avoids that.
+
+Accepted on LeetCode in 0 ms.
 
 ## Complexity
 

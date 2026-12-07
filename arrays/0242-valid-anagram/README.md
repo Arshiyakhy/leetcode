@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/valid-anagram/
 <p align="center">
   <a href="https://leetcode.com/problems/valid-anagram/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.cpp"><b>solution.cpp</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -56,6 +57,25 @@ class Solution:
 - One dictionary `alphabet` acts as a running balance: `s` increments, `t` decrements.
 - If any balance is non-zero at the end, some character appeared more in one string than the other.
 - Using a single map (instead of two maps and comparing) saves a step and memory.
+
+## Also in C++
+
+```cpp
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        if(s.size()!=t.size()) return false;
+        sort(s.begin(), s.end());
+        sort(t.begin(),t.end());
+        return s==t;
+    }
+};
+```
+
+- A different approach from the Python one: **sort both strings and compare**. Simpler to write, but O(n log n) time instead of O(n).
+- `s` and `t` are passed by value, so sorting them doesn't change the caller's strings.
+
+Accepted on LeetCode in 6 ms.
 
 ## Complexity
 

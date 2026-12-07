@@ -12,6 +12,7 @@ Link: https://leetcode.com/problems/reverse-linked-list/
 <p align="center">
   <a href="https://leetcode.com/problems/reverse-linked-list/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -65,6 +66,36 @@ class Solution:
             curr = temp          # 4. slide curr forward
         return prev              # old tail = new head
 ```
+
+## Also in C
+
+```c
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* reverseList(struct ListNode* head) {
+    struct ListNode *p=NULL;
+    struct ListNode *c=head;
+    struct ListNode *n=NULL;
+    if(c==NULL)return NULL;
+    while(c!=NULL){
+        n=c->next;
+        c->next=p;
+        p=c;
+        c=n;
+
+    }
+    return p;
+}
+```
+
+- Same three-pointer loop: `p` (previous), `c` (current), `n` (next). The early `NULL` check isn't needed; the loop already handles an empty list.
+
+Accepted on LeetCode in 0 ms.
 
 ## Complexity
 

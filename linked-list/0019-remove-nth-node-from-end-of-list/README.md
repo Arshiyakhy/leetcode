@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 <p align="center">
   <a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.c"><b>solution.c</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -109,6 +110,44 @@ return head
 `5` (skipping `4` entirely). Result: `1 -> 2 -> 3 -> 5` ✓
 
 </details>
+
+## Also in C
+
+```c
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
+    struct ListNode* fast = head;
+    struct ListNode* slow = head;
+    struct ListNode* prev = NULL;
+    for (int i = 0; i < n; i++)
+        fast = fast->next;
+    if (fast == NULL) {
+        struct ListNode* newHead = head->next;
+        free(head);
+        return newHead;
+    }
+    while (fast != NULL) {
+        fast = fast->next;
+        prev = slow;
+        slow = slow->next;
+    }
+    prev->next = slow->next;
+    free(slow);
+    return head;
+}
+```
+
+- A different approach from the Python one: **two pointers `n` apart, one pass** instead of counting the length first.
+- If `fast` falls off the end after `n` steps, the head is the node to remove.
+- C has no garbage collector, so the removed node is `free`d.
+
+Accepted on LeetCode in 0 ms.
 
 ## Complexity
 

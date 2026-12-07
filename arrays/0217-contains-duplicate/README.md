@@ -13,6 +13,7 @@ Link: https://leetcode.com/problems/contains-duplicate/
 <p align="center">
   <a href="https://leetcode.com/problems/contains-duplicate/"><b>Open on LeetCode ↗</b></a> &nbsp;·&nbsp;
   <a href="solution.py"><b>solution.py</b></a> &nbsp;·&nbsp;
+  <a href="solution.cpp"><b>solution.cpp</b></a> &nbsp;·&nbsp;
   <a href="../../README.md"><b>All problems</b></a>
 </p>
 
@@ -113,6 +114,26 @@ Same time complexity on paper, but your version does less work on average
 and exits as soon as it can prove the answer.
 
 </details>
+
+## Also in C++
+
+```cpp
+class Solution {
+public:
+    bool containsDuplicate(vector<int>& nums) {
+        unordered_set<int> seen;
+        for (int x : nums) {
+            if(seen.count(x)) return true;
+            seen.insert(x);
+        }
+        return false;
+    }
+};
+```
+
+- Same set idea with `unordered_set`: stop at the first number already seen.
+
+Accepted on LeetCode in 86 ms.
 
 ## Complexity
 
