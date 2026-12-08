@@ -29,7 +29,7 @@ button{font:inherit;color:inherit}
 .brand{font:800 26px/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.01em;margin:0}
 .theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
 .count{color:var(--mute);font-size:14px;margin:4px 0 12px}
-.views{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
 .view{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
 .view[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badge{font:700 12px "JetBrains Mono",monospace;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px}
@@ -216,6 +216,42 @@ details.file .cb{margin:0 12px 12px}
 .rate-btns{grid-template-columns:repeat(2,1fr)}
 .stats{grid-template-columns:minmax(0,1fr)}
 }
+/* ---------- drill: one random problem, revealed step by step ---------- */
+.drill{max-width:860px;margin:0 auto}
+.drill-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font:600 13px "JetBrains Mono",monospace;color:var(--mute)}
+.drill-top .lbl{color:var(--acc-ink);letter-spacing:.06em;text-transform:uppercase}
+.drill .card{padding-bottom:22px}
+.think{margin:22px 0 0;padding:16px 18px;border-radius:12px;background:var(--side);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.think ol{margin:0;padding-left:20px;color:var(--ink);font-size:15px;line-height:1.7}
+.think .clock{width:64px;height:64px;position:relative}
+.think .clock svg{width:64px;height:64px;transform:rotate(-90deg)}
+.think .clock circle{fill:none;stroke-width:6}
+.think .clock .bg{stroke:var(--tile)}
+.think .clock .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.think .clock b{position:absolute;inset:0;display:grid;place-items:center;font:700 17px "JetBrains Mono",monospace}
+.steps{display:flex;gap:6px;margin:22px 0 4px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--tile)}
+.steps i.on{background:var(--acc)}
+.dstage{margin-top:26px;padding-top:4px;border-top:1px solid var(--line);animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dstage>h2{font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;margin:18px 0 10px;letter-spacing:-.01em}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.facts-row span{padding:6px 12px;border-radius:999px;background:var(--side);font-size:14px}
+.facts-row b{font-family:"JetBrains Mono",monospace;font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 0;padding-bottom:4px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabpane{margin-top:10px}
+.extra{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+.extra summary{cursor:pointer;font-weight:700;padding:10px 0}
+.dbar{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin:24px -4px 0;padding:12px 4px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 22%)}
+.dbar .btn{flex:1 1 auto}
+.dbar .good{background:var(--easy);color:light-dark(#fff,#120d0b)}
+.dbar .shaky{background:var(--hard);color:light-dark(#fff,#120d0b)}
+.dbar .marked{outline:3px solid var(--ink);outline-offset:2px}
+.drill-note{margin:10px 0 0;color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:600px){.dbar kbd{display:none}.think{grid-template-columns:1fr}.think .clock{display:none}.dbar .btn{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.dstage{animation:none}.think .clock .fg{transition:none}}
 @media(prefers-reduced-motion:reduce){.side,.ring .fg,.deck-top .prog i{transition:none}.tl.ok:hover{transform:none}}
 </style>
 </head>
@@ -228,6 +264,7 @@ details.file .cb{margin:0 12px 12px}
       <div class="views">
         <button class="view" type="button" data-view="home" id="v-home">Dashboard</button>
         <button class="view" type="button" data-view="review" id="v-review">Review <span class="badge" id="due-badge"></span></button>
+        <button class="view" type="button" data-view="drill" id="v-drill">Drill</button>
       </div>
       <input class="search" id="q" type="search" placeholder="Search number, title, topic or pattern" aria-label="Search problems">
       <div class="filters" id="cols" role="group" aria-label="Collection"></div>
@@ -377,6 +414,7 @@ function renderList() {
   ).join('') : '<p class="empty">No problems match. Clear the search or pick another filter.</p>';
   $('v-home').setAttribute('aria-current', view === 'home');
   $('v-review').setAttribute('aria-current', view === 'review');
+  $('v-drill').setAttribute('aria-current', view === 'drill');
 }
 
 /* ---------- problem page ---------- */
@@ -544,7 +582,7 @@ function home() {
   $('page').innerHTML =
     '<header class="hero"><div><h1>My LeetCode</h1><p>' + P.length + ' problems solved · ' + Object.keys(srs).length + ' in the review deck</p></div>' +
     '<div class="acts"><button class="btn acc" type="button" data-view="review">' + (due ? 'Review ' + due + ' due' : 'Start a review') + '</button>' +
-    '<button class="btn ghost" type="button" id="random">Random solved problem</button></div></header>' +
+    '<button class="btn ghost" type="button" data-view="drill">🎲 Drill me</button></div></header>' +
     '<div class="stats">' +
       '<div class="stat">' + ring(nc, 150, 'NeetCode 150') + '<div class="lbl"><b>NeetCode 150</b>' + nc + ' of 150 solved</div></div>' +
       '<div class="stat">' + ring(b75, 75, 'Blind 75') + '<div class="lbl"><b>Blind 75</b>' + b75 + ' of 75 solved</div></div>' +
@@ -634,6 +672,111 @@ function review(fresh) {
   $('main').scrollTop = 0;
 }
 
+/* ---------- drill: a random problem, revealed step by step ----------
+   #drill picks one (weighted toward the NeetCode 150 and problems marked shaky, never one of the
+   last 15 shown); #drill/<id> opens a given one, which is what the phone notifications link to. */
+let dr = null, drTimer = null;
+const DRILL = () => store.get('drill', { hist: [], marks: {}, days: {} });
+function pickDrill(exclude) {
+  const st = DRILL(), recent = new Set(st.hist.slice(-15));
+  if (exclude) recent.add(exclude);
+  let pool = P.filter(p => !recent.has(p.id));
+  if (!pool.length) pool = P.filter(p => p.id !== exclude);
+  const w = p => (p.lists.includes('NeetCode 150') ? 4 : 1) * (st.marks[p.id] === 'shaky' ? 3 : st.marks[p.id] === 'good' ? 0.5 : 1);
+  let r = Math.random() * pool.reduce((s, p) => s + w(p), 0);
+  for (const p of pool) { r -= w(p); if (r <= 0) return p; }
+  return pool[pool.length - 1];
+}
+function drill(id) {
+  const p = (id && P.find(x => x.id === id)) || pickDrill(dr && dr.p.id);
+  const st = DRILL();
+  if (st.hist[st.hist.length - 1] !== p.id) { st.hist.push(p.id); st.hist = st.hist.slice(-60); }
+  const day = today(); st.days[day] = (st.days[day] || 0) + 1;
+  Object.keys(st.days).sort().slice(0, -14).forEach(k => delete st.days[k]);
+  store.set('drill', st);
+  view = 'drill'; current = null; stopRun(); closeMenu();
+  const div = docOf(p);
+  const heads = [...div.querySelectorAll('h2')].map(h => h.textContent.trim());
+  const sec = name => section(div, name.toLowerCase());
+  const isSol = h => /^(the code|also in|another way|approach|.*alternative|a one-pass)/i.test(h);
+  const tabs = heads.filter(isSol).map(h => ({
+    label: /^the code$/i.test(h) ? 'My solution · ' + (p.lang === 'c' ? 'C' : 'Python') : /^also in (.+)/i.test(h) ? h.replace(/^also in /i, 'In ') : /^another way/i.test(h) ? 'Another way' : h.replace(/:.*$/, '').replace(/\s*\(.*\)$/, ''),
+    html: sec(h) }));
+  dr = { p, stage: 0, tab: 0, tabs,
+    problem: sec('The problem'), idea: sec('The idea'), pattern: sec('Pattern to remember'),
+    see: sec('See it work') || sec('The algorithm'), complexity: sec('Complexity'), edge: sec('Edge cases'),
+    notes: sec('My notes'), extras: heads.filter(h => !isSol(h) && !/^(the problem|the idea|pattern to remember|see it work|the algorithm|complexity|edge cases|my notes)$/i.test(h)).map(h => ({ h, html: sec(h) })) };
+  if (location.hash !== '#drill/' + p.id) history.replaceState(null, '', '#drill/' + p.id);
+  drawDrill();
+  $('main').scrollTop = 0;
+  renderList();
+}
+function drawDrill(scrollToNew, keepScroll) {
+  const { p } = dr, st = DRILL(), mark = st.marks[p.id];
+  const stages = dr.see ? ['Think', 'Idea', 'See it work', 'Solutions'] : ['Think', 'Idea', 'Solutions'];
+  const solStage = stages.length - 1;
+  const nextLabel = ['Reveal the idea', dr.see ? 'Show it working' : 'Show the solutions', 'Show the solutions'][dr.stage];
+  const lists = p.lists.map(l => '<span class="tag list">' + esc(l) + '</span>').join('') || '<span class="tag list">Beyond the 150</span>';
+  const n = (st.days[today()] || 0);
+  let h = '<div class="drill"><div class="drill-top"><span class="lbl">Drill</span><span>' + n + ' today · ' + (mark ? (mark === 'good' ? 'marked ✓ got it' : 'marked ✗ shaky') : 'not marked yet') + '</span></div>' +
+    '<div class="card"><header class="head"><div class="num">' + p.num + '</div><h1>' + esc(p.title) + '</h1>' +
+    '<div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + lists + '<span class="tag">' + esc(p.topicName) + '</span>' +
+    (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">LeetCode ↗</a>' : '') + '</div></header>' +
+    '<div class="steps" aria-label="Progress">' + stages.map((s, i) => '<i class="' + (i <= dr.stage ? 'on' : '') + '" title="' + s + '"></i>').join('') + '</div>' +
+    '<div class="doc">' + dr.problem + '</div>' +
+    '<div class="think"><div class="clock" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="d-arc" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><b id="d-sec">30</b></div>' +
+    '<ol><li>Which <b>pattern</b> is this?</li><li>What\'s the <b>time and space</b> you\'d aim for?</li><li>Which <b>edge case</b> would break a first attempt?</li></ol></div>';
+  if (dr.stage >= 1) h += '<section class="dstage" id="d-s1"><h2>The idea</h2><div class="doc">' + dr.idea + '</div>' +
+    (p.pattern || p.time ? '<div class="facts-row">' + (p.pattern ? '<span>Pattern <b>' + esc(p.pattern) + '</b></span>' : '') + (p.time ? '<span>Time <b>' + esc(p.time) + '</b></span>' : '') + (p.space ? '<span>Space <b>' + esc(p.space) + '</b></span>' : '') + '</div>' : '') +
+    (dr.pattern ? '<div class="doc">' + dr.pattern + '</div>' : '') + '</section>';
+  if (dr.see && dr.stage >= 2) h += '<section class="dstage" id="d-s2"><h2>See it work</h2><div class="doc">' + dr.see + '</div></section>';
+  if (dr.stage >= solStage) {
+    const t = dr.tabs[dr.tab] || dr.tabs[0];
+    h += '<section class="dstage" id="d-s' + solStage + '"><h2>' + (dr.tabs.length > 1 ? dr.tabs.length + ' solutions' : 'The solution') + '</h2>' +
+      (dr.tabs.length > 1 ? '<div class="tabs" role="tablist">' + dr.tabs.map((x, i) => '<button type="button" role="tab" data-tab="' + i + '" aria-selected="' + (i === dr.tab) + '">' + esc(x.label) + '</button>').join('') + '</div>' : '') +
+      '<div class="tabpane doc" role="tabpanel">' + (t ? t.html : codeBlock(p.code, p.lang)) + '</div>' +
+      (dr.complexity ? '<details class="extra" open><summary>Complexity</summary><div class="doc">' + dr.complexity + '</div></details>' : '') +
+      (dr.edge ? '<details class="extra"><summary>Edge cases</summary><div class="doc">' + dr.edge + '</div></details>' : '') +
+      dr.extras.map(x => '<details class="extra"><summary>' + esc(x.h) + '</summary><div class="doc">' + x.html + '</div></details>').join('') +
+      (dr.notes && !/not written yet/.test(dr.notes) ? '<details class="extra"><summary>My notes</summary><div class="doc">' + dr.notes + '</div></details>' : '') + '</section>';
+  }
+  h += '<div class="dbar">' +
+    (dr.stage < solStage ? '<button class="btn acc" type="button" id="d-reveal" data-dstep="' + (dr.stage + 1) + '">' + nextLabel + ' <kbd>space</kbd></button>'
+      : '<button class="btn good' + (mark === 'good' ? ' marked' : '') + '" type="button" id="d-good">✓ Got it</button><button class="btn shaky' + (mark === 'shaky' ? ' marked' : '') + '" type="button" id="d-shaky">✗ Shaky</button>') +
+    '<button class="btn ghost" type="button" id="d-next">🎲 Another one</button>' +
+    (p.lang === 'python' && p.code ? '<button class="btn ghost" type="button" id="d-solve">Solve it again ▶</button>' : '') + '</div>' +
+    (dr.stage >= solStage ? '<p class="drill-note">Shaky problems come back about 3× as often when you press Another one. Keys: space reveal · n another.</p>' : '') +
+    '</div></div>';
+  const y = $('main').scrollTop;
+  $('page').className = 'page';
+  $('page').innerHTML = h;
+  $('tb-num').textContent = 'Drill · ' + p.num + '. ' + p.title;
+  $('tb-pos').textContent = '';
+  document.title = 'Drill · ' + p.num + '. ' + p.title;
+  if (keepScroll) $('main').scrollTop = y;
+  else if (scrollToNew) { const s = $('d-s' + dr.stage); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  clearInterval(drTimer);
+  if (dr.stage === 0) {
+    let left = 30;
+    drTimer = setInterval(() => {
+      left--;
+      const a = $('d-arc'), b = $('d-sec');
+      if (!a || view !== 'drill') { clearInterval(drTimer); return; }
+      a.style.strokeDashoffset = (169.6 * (30 - left) / 30).toFixed(1);
+      b.textContent = left > 0 ? left : '✓';
+      if (left <= 0) clearInterval(drTimer);
+    }, 1000);
+  }
+}
+function markDrill(shaky) {
+  const st = DRILL();
+  st.marks[dr.p.id] = shaky ? 'shaky' : 'good';
+  store.set('drill', st);
+  rate(dr.p, shaky ? 1 : 3);   // also feeds the review deck's schedule
+  updateBadge();
+  drawDrill(false, true);
+}
+
 /* ---------- navigation ---------- */
 function closeMenu() { $('app').classList.remove('open'); }
 function go(id) {
@@ -648,6 +791,7 @@ function step(d) {
 function route() {
   const h = location.hash.slice(1);
   if (h === 'review') review();
+  else if (h === 'drill' || h.startsWith('drill/')) drill(h.slice(6) || null);
   else if (h === 'home' || !h) home();
   else go(h);
 }
@@ -677,7 +821,7 @@ document.addEventListener('click', e => {
     else if (current) { rate(current, r); show(current, true); const box = $('rate'); if (box) box.scrollIntoView({ block: 'nearest' }); }
   } else if (t.dataset.view) {
     closeMenu();
-    if (t.dataset.view === 'home') home(); else review(view !== 'review');
+    if (t.dataset.view === 'home') home(); else if (t.dataset.view === 'drill') drill(); else review(view !== 'review');
   } else if (t.dataset.id) {
     go(t.dataset.id);
   } else if (t.id === 'show-ans') {
@@ -692,6 +836,11 @@ document.addEventListener('click', e => {
   else if (t.id === 'deck-skip') { deck.i++; deck.stage = 0; review(); }
   else if (t.id === 'deck-more') { deck = buildDeck(0); review(); }
   else if (t.id === 'deck-new') { deck = buildDeck(5); review(); }
+  else if (t.dataset.dstep) { dr.stage = Math.max(dr.stage, +t.dataset.dstep); drawDrill(true); }
+  else if (t.dataset.tab) { dr.tab = +t.dataset.tab; drawDrill(false, true); }
+  else if (t.id === 'd-next') { drill(); }
+  else if (t.id === 'd-good' || t.id === 'd-shaky') { markDrill(t.id === 'd-shaky'); }
+  else if (t.id === 'd-solve') { $('practice').checked = true; store.set('practice', true); go(dr.p.id); }
   else if (t.id === 'menu') $('app').classList.add('open');
   else if (t.id === 'theme') { const order = ['auto', 'light', 'dark']; store.set('theme', order[(order.indexOf(store.get('theme', 'auto')) + 1) % 3]); applyTheme(); }
 });
@@ -729,11 +878,14 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'v') review(view !== 'review');
   else if (/^[1-4]$/.test(e.key) && $('rate')) { const b = $('rate').querySelector('[data-rate="' + e.key + '"]'); if (b) b.click(); }
   else if (e.key === ' ' && view === 'review' && $('deck-reveal')) { e.preventDefault(); $('deck-reveal').click(); }
+  else if (e.key === ' ' && view === 'drill' && $('d-reveal')) { e.preventDefault(); $('d-reveal').click(); }
+  else if (e.key === 'n' && view === 'drill') drill();
+  else if (e.key === 'd') drill();
   else if (e.key === '/') { e.preventDefault(); $('app').classList.add('open'); $('q').focus(); }
 });
 window.addEventListener('hashchange', () => {
   const id = location.hash.slice(1);
-  if ((id === 'home' && view === 'home') || (id === 'review' && view === 'review') || (current && id === current.id)) return;
+  if ((id === 'home' && view === 'home') || (id === 'review' && view === 'review') || (view === 'drill' && dr && id === 'drill/' + dr.p.id) || (view !== 'drill' && current && id === current.id)) return;
   route();
 });
 

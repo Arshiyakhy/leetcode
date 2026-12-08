@@ -246,3 +246,9 @@ Whether a problem goes in Part 1 or Part 2 is automatic: `viz/lists.py` holds th
 - **Practice mode:** hides the answer, and the runner starts with an empty `Solution` so you can solve it again.
 
 Pushing to `main` publishes it with GitHub Pages (`.github/workflows/pages.yml`) once Pages is set to deploy from GitHub Actions in the repo settings.
+
+## Daily drill
+
+Five times a day (9 AM, 12 PM, 3 PM, 6 PM and 9 PM US Eastern), `.github/workflows/drill.yml` sends a push notification to the ntfy app on my phone with one problem: four of the five from the NeetCode 150, one from beyond it. The order is shuffled, so nothing repeats until everything has come up.
+
+Tapping it opens the problem's **drill card** (`#drill/<problem>` on the notebook site), which reveals it one step at a time: think first (pattern, complexity, edge case) → the idea → the walkthrough → every solution in tabs. **Another one** picks a new random problem, never one from the last 15, and problems marked **Shaky** come back about three times as often. The ntfy topic is stored in the repo secret `NTFY_TOPIC`; run the workflow by hand from the Actions tab to get one right away.
