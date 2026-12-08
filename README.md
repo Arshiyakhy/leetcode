@@ -34,7 +34,7 @@ Each problem lives in its own folder: `<topic>/<number>-<slug>/` containing `sol
 
 ## Part 1 · NeetCode 150
 
-**46 / 150** solved · **36 / 75** of the Blind 75 (marked ⭐)
+**47 / 150** solved · **36 / 75** of the Blind 75 (marked ⭐)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/neetcode-dark.svg">
@@ -125,6 +125,7 @@ Each problem lives in its own folder: `<topic>/<number>-<slug>/` containing `sol
 | 198 | [House Robber](dp/0198-house-robber) ⭐ | 🟡&nbsp;Medium | Take / skip DP | O(n) | O(n) |
 | 300 | [Longest Increasing Subsequence](dp/0300-longest-increasing-subsequence) ⭐ | 🟡&nbsp;Medium | LIS starting at i, from the right | O(n²) | O(n) |
 | 322 | [Coin Change](dp/0322-coin-change) ⭐ | 🟡&nbsp;Medium | Min over the last coin | O(amount · coins) | O(amount) |
+| 518 | [Coin Change II](dp/0518-coin-change-ii) | 🟡&nbsp;Medium | Unbounded knapsack: up + left by coin | O(n · amount) | O(n · amount) |
 | 1143 | [Longest Common Subsequence](dp/1143-longest-common-subsequence) ⭐ | 🟡&nbsp;Medium | Match: diagonal + 1, else max(up, left) | O(m · n) | O(m · n) |
 
 ### Greedy, intervals & math

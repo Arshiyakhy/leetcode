@@ -368,3 +368,56 @@ def edit_distance():
             ("Answer", "The bottom-right cell covers both full words: 3 edits.",
              row((R - 1, C - 1), None, None, [("dp[5][3] = 3", "green", 700), ("horse → rorse → rose → ros", "mute", 500)]))]
     return {"walkthrough": partial(storyboard, title='word1 = "horse", word2 = "ros" → 3', rows=rows, row_h=300)}
+
+
+# ---------------------------------------------------------------------------
+@problem("dp/0518-coin-change-ii", "O(n · amount)", "O(n · amount)", "Unbounded knapsack: up + left by coin",
+         "dp[i][a] = ways to make amount a with the first i coins. Either never use coin i (the cell above) or use it at least once (the same row, coin to the left). Add the two.")
+def coin_change_ii():
+    amount, coins = 5, [1, 2, 5]
+    R, C = len(coins) + 1, amount + 1
+    full = [[0] * C for _ in range(R)]
+    for r in range(R):
+        full[r][0] = 1
+    for r in range(1, R):
+        for a in range(1, C):
+            full[r][a] = full[r - 1][a] + (full[r][a - coins[r - 1]] if a >= coins[r - 1] else 0)
+
+    def row(upto, target, kind, note):
+        def draw(c: Canvas, x, y, w, h):
+            cell, gx, gy = 40, x + 46, y + 44
+            rows = [[str(full[r][k]) if r == 0 or k == 0 or (upto and (r, k) <= upto) else "" for k in range(C)] for r in range(R)]
+            fills = {(0, k): "blue_soft" for k in range(C)} | {(r, 0): "blue_soft" for r in range(R)}
+            strokes = {}
+            if target:
+                tr, tc = target
+                fills[target], strokes[target] = "acc_soft", "acc"
+                fills[(tr - 1, tc)] = "green_soft"
+                if kind == "use":
+                    fills[(tr, tc - coins[tr - 1])] = "green_soft"
+            if upto == (R - 1, C - 1) and not target:
+                fills[upto], strokes[upto] = "green_soft", "green"
+            c.grid(gx, gy, rows, cell=cell, fills=fills, strokes=strokes, size=15)
+            for k in range(C):
+                c.text(gx + k * cell + cell / 2, gy - 10, str(k), size=13, fill="mute", anchor="middle", mono=True)
+            for r, lab in enumerate(["none"] + [f"+{v}" for v in coins]):
+                c.text(gx - 10, gy + r * cell + cell / 2 + 5, lab, size=13, fill="mute", anchor="end", mono=True)
+            if target:
+                tr, tc = target
+                cx, cy = gx + tc * cell + cell / 2, gy + tr * cell + cell / 2
+                c.arrow(cx, cy - cell + 12, cx, cy - 13, stroke="green", sw=2, head=7)
+                if kind == "use":
+                    sx = gx + (tc - coins[tr - 1]) * cell + cell / 2
+                    c.arrow(sx + 4, cy + 14, cx - 4, cy + 14, stroke="green", sw=2, head=6)
+            say(c, gx + C * cell + 40, gy + 30, note)
+        return draw
+
+    rows = [("Edges", "Amount 0 has exactly one way (take nothing). With no coins, every other amount has none.",
+             row(None, None, None, [("dp[i][0] = 1", "ink", 700), ("dp[0][a] = 0 for a > 0", "mute", 500)])),
+            ("Use the coin", "Coin 2 fits in amount 4: ways without it (above) plus ways that use it at least once (2 cells left, same row).",
+             row((2, 4), (2, 4), "use", [("coin 2 ≤ 4", "acc", 700), ("dp[2][4] = 1 + 2 = 3", "ink", 500)])),
+            ("Too big", "Coin 5 doesn't fit in amount 3, so the only ways are the ones without it: copy the cell above.",
+             row((3, 3), (3, 3), "skip", [("coin 5 > 3", "acc", 700), ("dp[3][3] = dp[2][3] = 2", "ink", 500)])),
+            ("Answer", "The bottom-right cell uses every coin for the full amount.",
+             row((R - 1, C - 1), None, None, [("dp[3][5] = 4", "green", 700), ("5 · 2+2+1 · 2+1+1+1 · 1×5", "mute", 500)]))]
+    return {"walkthrough": partial(storyboard, title="amount = 5, coins = [1, 2, 5] → 4", rows=rows, row_h=260)}
