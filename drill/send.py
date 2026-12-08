@@ -10,6 +10,8 @@ have come up.
     NTFY_TOPIC=<your topic> python drill/send.py            # sends only at a drill time
     NTFY_TOPIC=<your topic> python drill/send.py --now      # sends right away
     python drill/send.py --dry-run --now                    # prints what it would send
+    python drill/send.py --problem 518                      # sends one given problem
+    python drill/send.py --random 3                         # sends 3 random ones (for testing)
 """
 from __future__ import annotations
 
@@ -118,12 +120,11 @@ def pick(slot: int, probs: list[dict]) -> dict:
     return nth_in_cycle(nc, k, "neetcode")
 
 
-def message(p: dict, slot: int) -> dict:
+def message(p: dict, label: str) -> dict:
     which = "NeetCode 150" if p["neetcode"] else "Beyond the 150"
-    n = slot % len(HOURS) + 1
     body = f"{p['difficulty']} · {p['topic']} · {which}\n\n{p['teaser']}\n\nBefore you open it: which pattern, and what time and space?"
     return {
-        "title": f"Drill {n}/5 · {p['num']}. {p['title']}",
+        "title": f"{label} · {p['num']}. {p['title']}",
         "message": body,
         "tags": ["brain"],
         "click": f"{SITE}#drill/{p['id']}",
@@ -134,8 +135,37 @@ def message(p: dict, slot: int) -> dict:
     }
 
 
+def send(msg: dict, dry: bool) -> None:
+    if dry:
+        print(json.dumps(msg, indent=2, ensure_ascii=False))
+        return
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        raise SystemExit("NTFY_TOPIC is not set.")
+    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, **msg}).encode("utf-8"),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        print(f"Sent {msg['title']} (HTTP {r.status})")
+
+
 def main() -> int:
-    args = set(sys.argv[1:])
+    argv = sys.argv[1:]
+    args = set(argv)
+    dry = "--dry-run" in args
+    opt = lambda name: argv[argv.index(name) + 1] if argv.index(name) + 1 < len(argv) else ""
+    probs = problems()
+    if "--problem" in args:
+        want = opt("--problem").strip()
+        p = next((p for p in probs if str(p["num"]) == want.lstrip("0") or want in (p["id"], p["slug"])), None)
+        if not p:
+            raise SystemExit(f"No problem matches {want!r}.")
+        send(message(p, "Drill"), dry)
+        return 0
+    if "--random" in args:
+        n = max(1, min(5, int(opt("--random") or 1)))
+        for i, p in enumerate(random.sample(probs, n)):
+            send(message(p, f"Test drill {i + 1}/{n}"), dry)
+        return 0
     now = datetime.now(timezone.utc)
     slot = slot_now(now)
     if slot is None:
@@ -145,19 +175,8 @@ def main() -> int:
         local = new_york(now)
         nearest = min(range(len(HOURS)), key=lambda i: abs(local.hour + local.minute / 60 - HOURS[i]))
         slot = (local.date() - datetime(2026, 1, 1).date()).days * len(HOURS) + nearest
-    p = pick(slot, problems())
-    msg = message(p, slot)
-    if "--dry-run" in args:
-        print(json.dumps(msg, indent=2, ensure_ascii=False))
-        return 0
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if not topic:
-        print("NTFY_TOPIC is not set.", file=sys.stderr)
-        return 1
-    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps({"topic": topic, **msg}).encode("utf-8"),
-                                 headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        print(f"Sent {p['num']}. {p['title']} (HTTP {r.status})")
+    p = pick(slot, probs)
+    send(message(p, f"Drill {slot % len(HOURS) + 1}/5"), dry)
     return 0
 
 
