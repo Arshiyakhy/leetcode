@@ -11,7 +11,9 @@
    IDEA a learning path: every NeetCode category is a unit of round lesson nodes; a lesson walks
         one problem as a short course (read, quick quiz, the idea, the walkthrough, the code) and
         pays out XP, a daily streak and crowns
-   COLOUR low-glare warm paper (never pure white) and warm charcoal at night (never pure black);
+   COLOUR "Calm" (default): neutral, untinted greys, light grey paper with near-black text for long reading and
+          #141519 graphite at night (never pure white or black); one soft indigo accent for actions and progress;
+          "Warm" keeps the earlier persimmon palette. In both:
           every topic keeps one hue everywhere it appears (its unit, its nodes, its lessons), because
           consistent colour-coding is what actually helps recall; hues are set in OKLCH at matched
           lightness and moderate chroma so no topic shouts; persimmon for the main action, gold for
@@ -19,7 +21,9 @@
    TYPE Nunito 800-900 for headings, buttons and numbers, Nunito for reading, JetBrains Mono for code
    SHAPE big rounded corners and "pressable" buttons that sit on a darker bottom edge
    LAYOUT laptop: problem index at left; phone: top bar with a drawer; lessons use a fixed answer bar */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#1b1715);--ink:light-dark(#2a211c,#ece3dc);--mute:light-dark(#75685f,#a89a91);--line:light-dark(#e9dfd5,#352d28);--side:light-dark(#f5eee6,#221d1a);--code:light-dark(#f6efe8,#241e1b);--acc:light-dark(#e0592a,#ee8559);--acc-d:light-dark(#b5441c,#a9552f);--acc-ink:light-dark(#c24a1e,#f39a72);--gold:light-dark(#eea21a,#f0b84c);--gold-d:light-dark(#c07e08,#b5852a);--gold-ink:light-dark(#a8650a,#f5c565);--good:light-dark(#2b8a4b,#7fd39b);--good-d:light-dark(#1f6a38,#3f8f5a);--good-bg:light-dark(#e6f4ea,#1d2e22);--bad:light-dark(#c73e3e,#e77b70);--bad-d:light-dark(#9a2c2c,#a8473f);--bad-bg:light-dark(#fbe9e7,#36201d);--easy:light-dark(#0b7a4b,#3ccf8e);--med:light-dark(#a15c00,#f2a93b);--hard:light-dark(#c01d34,#ff6b7d);--tile:light-dark(#efe6dc,#2d2622)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#141519);--ink:light-dark(#1d2129,#e4e6eb);--mute:light-dark(#5f6675,#9aa0ac);--line:light-dark(#dfe2e8,#2a2d35);--side:light-dark(#eceef2,#1a1c21);--code:light-dark(#eef0f4,#1c1e24);--acc:light-dark(#5b5bd6,#9b98f2);--acc-d:light-dark(#4040ad,#6461c4);--acc-ink:light-dark(#4848c2,#b4b2f8);--gold:light-dark(#dc9b1c,#e6b453);--gold-d:light-dark(#ad7609,#a07d2c);--gold-ink:light-dark(#8f5e08,#efc46c);--good:light-dark(#278253,#72c79a);--good-d:light-dark(#1b6340,#3f8c63);--good-bg:light-dark(#e4f2ea,#172720);--bad:light-dark(#c2413f,#e88480);--bad-d:light-dark(#962f2e,#a8504d);--bad-bg:light-dark(#faeaea,#2c1b1c);--easy:light-dark(#278253,#72c79a);--med:light-dark(#9a6206,#e3ad5a);--hard:light-dark(#bf3a48,#ec8590);--tile:light-dark(#e4e7ec,#25282f)}
+/* the earlier warm palette, one tap away in the sidebar */
+:root[data-palette=warm]{--bg:light-dark(#fbf7f2,#1b1715);--ink:light-dark(#2a211c,#ece3dc);--mute:light-dark(#75685f,#a89a91);--line:light-dark(#e9dfd5,#352d28);--side:light-dark(#f5eee6,#221d1a);--code:light-dark(#f6efe8,#241e1b);--acc:light-dark(#e0592a,#ee8559);--acc-d:light-dark(#b5441c,#a9552f);--acc-ink:light-dark(#c24a1e,#f39a72);--gold:light-dark(#eea21a,#f0b84c);--gold-d:light-dark(#c07e08,#b5852a);--gold-ink:light-dark(#a8650a,#f5c565);--good:light-dark(#2b8a4b,#7fd39b);--good-d:light-dark(#1f6a38,#3f8f5a);--good-bg:light-dark(#e6f4ea,#1d2e22);--bad:light-dark(#c73e3e,#e77b70);--bad-d:light-dark(#9a2c2c,#a8473f);--bad-bg:light-dark(#fbe9e7,#36201d);--easy:light-dark(#0b7a4b,#3ccf8e);--med:light-dark(#a15c00,#f2a93b);--hard:light-dark(#c01d34,#ff6b7d);--tile:light-dark(#efe6dc,#2d2622)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +36,8 @@ button{font:inherit;color:inherit}
 .side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100%;overflow:hidden}
 .side-head{padding:18px 18px 10px}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{font:900 21px/1.1 "Nunito",sans-serif;margin:0;white-space:nowrap}
+.brand{font:900 18px/1.1 "Nunito",sans-serif;margin:0;white-space:nowrap}
+.tsw{display:flex;gap:6px}
 .theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
 .count{color:var(--mute);font-size:14px;margin:4px 0 12px}
 .views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
@@ -234,7 +239,7 @@ details.file .cb{margin:0 12px 12px}
 .btn:disabled,.btn.big:disabled{background:var(--tile);color:var(--mute);box-shadow:0 4px 0 var(--line);opacity:1;transform:none}
 
 /* topic colour: set --h (an OKLCH hue) on an element with class .hue */
-.hue{--u:light-dark(oklch(.63 .12 var(--h)),oklch(.75 .1 var(--h)));--ud:light-dark(oklch(.5 .11 var(--h)),oklch(.53 .08 var(--h)));--us:light-dark(oklch(.96 .025 var(--h)),oklch(.27 .03 var(--h)));--ut:light-dark(oklch(.42 .1 var(--h)),oklch(.86 .07 var(--h)))}
+.hue{--u:light-dark(oklch(.63 .12 var(--h)),oklch(.75 .1 var(--h)));--ud:light-dark(oklch(.5 .11 var(--h)),oklch(.53 .08 var(--h)));--us:light-dark(oklch(.965 .02 var(--h)),oklch(.235 .014 var(--h)));--ut:light-dark(oklch(.42 .1 var(--h)),oklch(.86 .07 var(--h)))}
 .lesson.hue .kick{color:var(--ut)}
 
 /* the path */
@@ -347,7 +352,7 @@ details.file .cb{margin:0 12px 12px}
 <div class="app" id="app">
   <aside class="side" id="side" aria-label="Problems">
     <div class="side-head">
-      <div class="brandrow"><p class="brand">LeetCode notebook</p><button class="theme" type="button" id="theme" aria-label="Switch colour theme">Auto</button></div>
+      <div class="brandrow"><p class="brand">LeetCode notebook</p><span class="tsw"><button class="theme" type="button" id="palette" aria-label="Switch colour palette">Calm</button><button class="theme" type="button" id="theme" aria-label="Switch light or dark">Auto</button></span></div>
       <p class="count" id="count">Loading problems…</p>
       <div class="gstats" id="gstats"></div>
       <div class="views">
@@ -701,7 +706,7 @@ function home() {
   const msg = n >= GOAL ? 'Daily goal done. Anything more is a bonus.' : n ? (GOAL - n) + ' more lesson' + (GOAL - n > 1 ? 's' : '') + ' to hit today\'s goal.' : 'One lesson takes about 3 minutes.';
   $('page').innerHTML =
     '<section class="lhero"><div><p class="kick">' + (streakNow(g) ? '🔥 ' + streakNow(g) + '-day streak' : 'Start a streak today') + '</p><h1>' + (n >= GOAL ? 'Goal reached!' : n ? 'Keep it going' : 'Ready for a lesson?') + '</h1><p>' + msg + '</p>' +
-      '<div class="hacts"><button class="btn big go" type="button" data-view="drill">Start a lesson</button>' + (due ? '<button class="btn ghost" type="button" data-view="review">Review ' + due + ' due</button>' : '') + '</div></div>' + goalRing(n) + '</section>' +
+      '<div class="hacts"><button class="btn big acc" type="button" data-view="drill">Start a lesson</button>' + (due ? '<button class="btn ghost" type="button" data-view="review">Review ' + due + ' due</button>' : '') + '</div></div>' + goalRing(n) + '</section>' +
     '<div class="chips"><span>🔥 ' + streakNow(g) + ' <em>day streak</em></span><span>⚡ ' + g.xp + ' <em>XP</em></span><span>👑 ' + crowns + ' <em>crowns</em></span><span>' + nc + '/150 <em>NeetCode</em></span><span>' + b75 + '/75 <em>Blind 75</em></span></div>' +
     D.neetcode.map((c, k) => {
       const items = c.items.map(i => ({ p: bySlug.get(i.slug), num: i.num, title: i.title, slug: i.slug }));
@@ -861,7 +866,7 @@ function drawDrill(keepScroll) {
       '<div class="rc" style="--c:var(--good)"><b>Quiz</b><span>' + (r.asked ? r.right + '/' + r.asked : '—') + '</span></div>' +
       '<div class="rc" style="--c:var(--acc)"><b>Streak</b><span>🔥 ' + streakNow(g) + '</span></div></div>' +
       '<div class="gbar"><p><span>Daily goal</span><span>' + Math.min(n, GOAL) + ' / ' + GOAL + (n >= GOAL ? ' ✓' : '') + '</span></p><div><i style="width:' + Math.min(100, 100 * n / GOAL) + '%"></i></div></div></div>';
-    foot = '<div class="l-foot"><div class="in"><button class="btn ghost" type="button" data-view="home">Back to the path</button>' + cont('Next lesson', 'go') + '</div></div>';
+    foot = '<div class="l-foot"><div class="in"><button class="btn ghost" type="button" data-view="home">Back to the path</button>' + cont('Next lesson', 'acc') + '</div></div>';
   } else if (s.type === 'intro') {
     body = '<p class="kick">' + (g.crowns[p.id] ? 'Practice' : 'New lesson') + ' · ' + esc(p.topicName) + '</p>' +
       '<div class="l-prob"><span class="pnum">' + p.num + '</span><div><h1>' + esc(p.title) + '</h1><div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + lists +
@@ -876,7 +881,7 @@ function drawDrill(keepScroll) {
         if (dr.checked) cls = o === s.answer ? ' right' : i === dr.pick ? ' wrong' : '';
         return '<button type="button" class="opt' + cls + '" role="radio" data-opt="' + i + '" aria-checked="' + (i === dr.pick) + '"' + (dr.checked ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd><span>' + (mono ? '<code>' + esc(o) + '</code>' : esc(o)) + '</span></button>';
       }).join('') + '</div>';
-    if (!dr.checked) foot = '<div class="l-foot"><div class="in"><button class="btn ghost" type="button" id="l-skip">Skip</button><button class="btn big go" type="button" id="l-check"' + (dr.pick == null ? ' disabled' : '') + '>Check</button></div></div>';
+    if (!dr.checked) foot = '<div class="l-foot"><div class="in"><button class="btn ghost" type="button" id="l-skip">Skip</button><button class="btn big acc" type="button" id="l-check"' + (dr.pick == null ? ' disabled' : '') + '>Check</button></div></div>';
     else {
       const ok = s.options[dr.pick] === s.answer;
       foot = '<div class="l-foot ' + (ok ? 'ok' : 'bad') + '" role="status"><div class="in"><div class="fb"><span class="ic">' + (ok ? '✓' : '✕') + '</span><div><b>' + (ok ? ['Nice!', 'Correct!', 'You got it!', 'Spot on!'][dr.i % 4] + ' +5 XP' : 'Not quite') + '</b><span>' + (ok ? '' : 'Answer: ' + esc(s.answer)) + '</span></div></div>' + cont('Continue', ok ? 'go' : 'no') + '</div></div>';
@@ -962,6 +967,9 @@ function applyTheme() {
   const t = store.get('theme', 'auto');
   if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
   $('theme').textContent = { auto: 'Auto', light: 'Light', dark: 'Dark' }[t];
+  const pal = store.get('palette', 'calm');
+  if (pal === 'calm') document.documentElement.removeAttribute('data-palette'); else document.documentElement.dataset.palette = pal;
+  $('palette').textContent = pal === 'calm' ? 'Calm' : 'Warm';
 }
 
 document.addEventListener('click', e => {
@@ -1007,6 +1015,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'l-skip') { dr.i++; dr.pick = null; dr.checked = false; drawDrill(); }
   else if (t.id === 'd-solve') { $('practice').checked = true; store.set('practice', true); go(dr.p.id); }
   else if (t.id === 'menu') $('app').classList.add('open');
+  else if (t.id === 'palette') { store.set('palette', store.get('palette', 'calm') === 'calm' ? 'warm' : 'calm'); applyTheme(); }
   else if (t.id === 'theme') { const order = ['auto', 'light', 'dark']; store.set('theme', order[(order.indexOf(store.get('theme', 'auto')) + 1) % 3]); applyTheme(); }
 });
 document.addEventListener('mouseover', e => {
