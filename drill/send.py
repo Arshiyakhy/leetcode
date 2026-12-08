@@ -129,8 +129,8 @@ def message(p: dict, label: str) -> dict:
         "tags": ["brain"],
         "click": f"{SITE}#drill/{p['id']}",
         "actions": [
-            {"action": "view", "label": "Open the card", "url": f"{SITE}#drill/{p['id']}", "clear": True},
-            {"action": "view", "label": "Another one", "url": f"{SITE}#drill", "clear": True},
+            {"action": "view", "label": "Start the lesson", "url": f"{SITE}#drill/{p['id']}", "clear": True},
+            {"action": "view", "label": "Random lesson", "url": f"{SITE}#drill", "clear": True},
         ],
     }
 

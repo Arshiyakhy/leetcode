@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeetCode Notebook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* VOICE everyday study tool, calm and dense, built for long reading sessions
-   IDEA a printed study notebook: an index tab per topic down the side, one problem per spread,
-        a progress board on the first page and a deck of flashcards at the back
-   COLOUR white paper, near-black ink, vermilion #ff4a1c for the number, active item and links; night is the same on warm black
-   TYPE Sofia Sans Condensed 800 for numbers and titles, Instrument Sans for reading, JetBrains Mono for code
-   LAYOUT laptop: index column at left, one reading column; phone: top bar with a drawer for the index */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#121212,#f2ebe6);--mute:light-dark(#62605d,#a99f98);--line:light-dark(#e6e2de,#2c2420);--side:light-dark(#faf8f6,#18110e);--code:light-dark(#f6f3f0,#1d1612);--acc:#ff4a1c;--acc-ink:light-dark(#d4330c,#ff6a42);--easy:light-dark(#0b7a4b,#3ccf8e);--med:light-dark(#a15c00,#f2a93b);--hard:light-dark(#c01d34,#ff6b7d);--tile:light-dark(#f1ede9,#211915)}
+/* VOICE friendly and encouraging, like a learning app: short steps, instant feedback, small wins
+   IDEA a learning path: every NeetCode category is a unit of round lesson nodes; a lesson walks
+        one problem as a short course (read, quick quiz, the idea, the walkthrough, the code) and
+        pays out XP, a daily streak and crowns
+   COLOUR warm paper, near-black ink, vermilion #ff5a1f for the main action and progress, gold for
+          XP, streaks and crowns, green and red only for right and wrong answers; night on warm black
+   TYPE Nunito 800-900 for headings, buttons and numbers, Nunito for reading, JetBrains Mono for code
+   SHAPE big rounded corners and "pressable" buttons that sit on a darker bottom edge
+   LAYOUT laptop: problem index at left; phone: top bar with a drawer; lessons use a fixed answer bar */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#151010);--ink:light-dark(#2b1d16,#f4ebe5);--mute:light-dark(#7a6a60,#ab9c93);--line:light-dark(#efe1d6,#33261f);--side:light-dark(#fff3ea,#1c1512);--code:light-dark(#fbf1e9,#1f1714);--acc:light-dark(#ff5a1f,#ff6a33);--acc-d:light-dark(#cc3f0c,#b8400f);--acc-ink:light-dark(#d4400c,#ff7a45);--gold:#ffb020;--gold-d:#c98500;--gold-ink:light-dark(#b86e00,#ffc04d);--good:light-dark(#2f9e44,#51cf66);--good-d:light-dark(#237a34,#2b8a3e);--good-bg:light-dark(#e7f7ea,#14301b);--bad:light-dark(#e03131,#ff6b6b);--bad-d:light-dark(#b02525,#c92a2a);--bad-bg:light-dark(#fdeaea,#3a1616);--easy:light-dark(#0b7a4b,#3ccf8e);--med:light-dark(#a15c00,#f2a93b);--hard:light-dark(#c01d34,#ff6b7d);--tile:light-dark(#f4e8de,#2a201b)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.65 "Nunito",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc-ink)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -26,22 +29,22 @@ button{font:inherit;color:inherit}
 .side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100%;overflow:hidden}
 .side-head{padding:18px 18px 10px}
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{font:800 26px/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+.brand{font:900 21px/1.1 "Nunito",sans-serif;margin:0;white-space:nowrap}
 .theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
 .count{color:var(--mute);font-size:14px;margin:4px 0 12px}
 .views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
-.view{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
-.view[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:14px;padding:7px 8px;cursor:pointer;font-weight:800;font-size:14px;min-height:44px}
+.view[aria-current=true]{background:color-mix(in srgb,var(--acc) 10%,var(--bg));color:var(--acc-ink);border-color:var(--acc)}
 .badge{font:700 12px "JetBrains Mono",monospace;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px}
-.search{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.search{width:100%;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer;min-height:34px}
+.chip{font-weight:700;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer;min-height:34px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .toggle{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;cursor:pointer;user-select:none}
 .toggle input{width:18px;height:18px;accent-color:var(--acc)}
 .list{overflow-y:auto;padding:4px 10px 28px;flex:1}
 .topic{font-weight:700;font-size:14px;color:var(--mute);margin:16px 8px 4px;display:flex;justify-content:space-between}
-.item{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3;min-height:44px}
+.item{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:12px;font-weight:600;cursor:pointer;font-size:15px;line-height:1.3;min-height:44px}
 .item:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .item[aria-current=true]{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .item .n{font:600 13px "JetBrains Mono",monospace;color:var(--mute)}
@@ -56,8 +59,8 @@ button{font:inherit;color:inherit}
 .page{max-width:820px;padding:40px max(4vw,20px) 80px;margin:0 auto}
 .page.wide{max-width:1080px}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:end;padding-bottom:22px;border-bottom:3px solid var(--ink)}
-.num{font:800 clamp(64px,10vw,112px)/.82 "Sofia Sans Condensed",sans-serif;color:var(--acc);letter-spacing:-.03em;grid-row:span 2}
-h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.num{font:800 clamp(64px,10vw,112px)/.82 "Nunito",sans-serif;color:var(--acc);letter-spacing:-.03em;grid-row:span 2}
+h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Nunito",sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
 .meta>*{flex:none}
 .diff{font-weight:700;padding:3px 10px;border-radius:999px;color:light-dark(#fff,#120d0b)}
@@ -73,18 +76,18 @@ h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Sofia Sans Condensed",sans-serif;letter
 .toc a:hover{border-color:var(--acc)}
 .toc a.run{border-color:var(--acc);color:var(--acc-ink);font-weight:600}
 @media(min-width:900px){.toc{position:sticky;top:0;z-index:2}}
-.doc h2,.sec-h{font:800 28px/1.1 "Sofia Sans Condensed",sans-serif;margin:44px 0 12px;letter-spacing:-.01em}
+.doc h2,.sec-h{font:800 28px/1.1 "Nunito",sans-serif;margin:44px 0 12px;letter-spacing:-.01em}
 .doc h3{font-size:18px;margin:30px 0 8px}
 .doc p,.doc li{max-width:70ch}
 .doc ul,.doc ol{padding-left:1.3em}
 .doc li{margin:6px 0}
 .doc strong{font-weight:700}
-.doc blockquote{margin:18px 0;padding:10px 18px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 8px 8px 0}
+.doc blockquote{margin:18px 0;padding:12px 18px;border:2px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:16px}
 .doc blockquote p{margin:4px 0}
 .doc em{color:var(--mute)}
 .doc :not(pre)>code{font:14.5px "JetBrains Mono",monospace;background:var(--code);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
 .cb{position:relative;margin:16px 0}
-.cb pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",monospace;tab-size:4}
+.cb pre{margin:0;background:var(--code);border:2px solid var(--line);border-radius:16px;padding:16px 18px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",monospace;tab-size:4}
 .copy{position:absolute;top:8px;right:8px;font-size:13px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;opacity:.85}
 .copy:hover{opacity:1;border-color:var(--acc)}
 .tw{overflow-x:auto;margin:16px 0}
@@ -99,9 +102,10 @@ h1{font:800 clamp(30px,4.2vw,46px)/1.05 "Sofia Sans Condensed",sans-serif;letter
 .hl-bi{color:light-dark(#8a5a00,#f2c36b)}
 .reveal{margin:28px 0;padding:24px;border:2px dashed var(--line);border-radius:12px;text-align:center}
 .reveal p{margin:0 0 12px;color:var(--mute)}
-.btn{border:0;background:var(--ink);color:var(--bg);font-weight:600;padding:11px 20px;border-radius:8px;cursor:pointer;min-height:44px}
-.btn.acc{background:var(--acc);color:#fff}
-.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn{border:0;background:var(--ink);color:var(--bg);font:800 15px/1.2 "Nunito",sans-serif;padding:12px 20px;border-radius:14px;cursor:pointer;min-height:46px;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 55%,#000);transition:transform .06s}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn.acc{background:var(--acc);color:#fff;box-shadow:0 4px 0 var(--acc-d)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .btn:disabled{opacity:.5;cursor:default}
 .hidden{display:none!important}
 .doc img.fig{display:block;width:100%;height:auto;margin:16px 0}
@@ -133,7 +137,7 @@ details.file .cb{margin:0 12px 12px}
 .rate h3{margin:0 0 4px;font-size:17px}
 .rate p{margin:0 0 14px;color:var(--mute);font-size:14px}
 .rate-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.rb{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px}
+.rb{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:14px;font-family:"Nunito",sans-serif;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px}
 .rb b{font-size:15px}
 .rb span{font-size:12.5px;color:var(--mute)}
 .rb:hover{border-color:var(--ink)}
@@ -150,19 +154,19 @@ details.file .cb{margin:0 12px 12px}
 .hero .acts{display:flex;gap:8px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
 .stat{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;background:var(--bg)}
-.stat .big{font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+.stat .big{font:800 40px/1 "Nunito",sans-serif}
 .stat .lbl{font-size:14px;color:var(--mute);line-height:1.3}
 .stat .lbl b{display:block;color:var(--ink);font-size:15px}
 .ring{flex:none}
 .ring .bg{stroke:var(--tile)}
 .ring .fg{stroke:var(--acc);transition:stroke-dashoffset .8s ease}
-.ring text{font:800 17px "Sofia Sans Condensed",sans-serif;fill:var(--ink)}
+.ring text{font:800 17px "Nunito",sans-serif;fill:var(--ink)}
 .stat.due{cursor:pointer;border-color:var(--acc)}
 .stat.due .big{color:var(--acc)}
 .diffbar{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:3px;margin:4px 0 6px}
 .diffbar div{min-width:max-content;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;color:light-dark(#fff,#120d0b);white-space:nowrap;overflow:hidden}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.sec-h small{font:500 15px "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:0}
+.sec-h small{font:500 15px "Nunito",sans-serif;color:var(--mute);letter-spacing:0}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px 28px}
 .cat{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
 .cat-h{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
@@ -183,7 +187,7 @@ details.file .cb{margin:0 12px 12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .pcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;cursor:pointer;align-items:start}
 .pcard:hover{border-color:var(--acc)}
-.pcard .n{font:800 24px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc);grid-row:span 2}
+.pcard .n{font:800 24px/1 "Nunito",sans-serif;color:var(--acc);grid-row:span 2}
 .pcard .t{font-weight:600;font-size:14.5px;line-height:1.3}
 .pcard .s{font-size:12.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
 .group-h{font-weight:700;font-size:14px;color:var(--mute);margin:18px 0 8px}
@@ -193,13 +197,13 @@ details.file .cb{margin:0 12px 12px}
 .deck-top .prog{flex:1;height:6px;border-radius:3px;background:var(--tile);overflow:hidden}
 .deck-top .prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .deck-top span{font:600 13px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
-.card{border:2px solid var(--ink);border-radius:16px;padding:28px clamp(18px,4vw,36px);box-shadow:6px 6px 0 var(--ink);background:var(--bg)}
+.card{border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;padding:28px clamp(18px,4vw,36px);background:var(--bg)}
 .card .num{font-size:clamp(56px,8vw,84px)}
 .card .ask{margin:22px 0 0;padding:14px 16px;border-radius:10px;background:var(--side);color:var(--mute);font-size:15px}
 .card .stage{margin-top:8px}
 .card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .summary{text-align:center;padding:40px 20px}
-.summary .big{font:800 72px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+.summary .big{font:800 72px/1 "Nunito",sans-serif;color:var(--acc)}
 .scrim{display:none}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
@@ -208,7 +212,7 @@ details.file .cb{margin:0 12px 12px}
 .open .side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
 .open .scrim{display:block;position:fixed;inset:0;z-index:19}
 .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}
-.topbar b{font:800 20px "Sofia Sans Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar b{font:800 20px "Nunito",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .topbar span{color:var(--mute);font-size:14px;margin-left:auto;white-space:nowrap}
 .page{padding-top:24px}
 .head{grid-template-columns:minmax(0,1fr)}
@@ -216,42 +220,119 @@ details.file .cb{margin:0 12px 12px}
 .rate-btns{grid-template-columns:repeat(2,1fr)}
 .stats{grid-template-columns:minmax(0,1fr)}
 }
-/* ---------- drill: one random problem, revealed step by step ---------- */
-.drill{max-width:860px;margin:0 auto}
-.drill-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font:600 13px "JetBrains Mono",monospace;color:var(--mute)}
-.drill-top .lbl{color:var(--acc-ink);letter-spacing:.06em;text-transform:uppercase}
-.drill .card{padding-bottom:22px}
-.think{margin:22px 0 0;padding:16px 18px;border-radius:12px;background:var(--side);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
-.think ol{margin:0;padding-left:20px;color:var(--ink);font-size:15px;line-height:1.7}
-.think .clock{width:64px;height:64px;position:relative}
-.think .clock svg{width:64px;height:64px;transform:rotate(-90deg)}
-.think .clock circle{fill:none;stroke-width:6}
-.think .clock .bg{stroke:var(--tile)}
-.think .clock .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
-.think .clock b{position:absolute;inset:0;display:grid;place-items:center;font:700 17px "JetBrains Mono",monospace}
-.steps{display:flex;gap:6px;margin:22px 0 4px}
-.steps i{flex:1;height:5px;border-radius:3px;background:var(--tile)}
-.steps i.on{background:var(--acc)}
-.dstage{margin-top:26px;padding-top:4px;border-top:1px solid var(--line);animation:rise .35s ease}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.dstage>h2{font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;margin:18px 0 10px;letter-spacing:-.01em}
-.facts-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.facts-row span{padding:6px 12px;border-radius:999px;background:var(--side);font-size:14px}
-.facts-row b{font-family:"JetBrains Mono",monospace;font-weight:600}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 0;padding-bottom:4px}
-.tabs button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* ---------- learn: the path, lessons, XP and streaks ---------- */
+.gstats{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.gs{display:inline-flex;align-items:center;gap:5px;font:800 14px "Nunito",sans-serif;padding:4px 10px;border-radius:999px;background:var(--tile)}
+.gs.fire{color:var(--acc-ink)}.gs.xp{color:var(--gold-ink)}.gs.goal{color:var(--good)}
+.kick{font:800 13px "Nunito",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--acc-ink);margin:0}
+.btn.big{font:900 16px/1.2 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:15px 26px;min-height:54px;border-radius:16px}
+.btn.go{background:var(--good);color:#fff;box-shadow:0 4px 0 var(--good-d)}
+.btn.no{background:var(--bad);color:#fff;box-shadow:0 4px 0 var(--bad-d)}
+.btn:disabled,.btn.big:disabled{background:var(--tile);color:var(--mute);box-shadow:0 4px 0 var(--line);opacity:1;transform:none}
+
+/* the path */
+.page.path{max-width:760px}
+.lhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;padding:22px 24px;background:var(--side)}
+.lhero h1{font-size:clamp(28px,5vw,40px);margin:4px 0 6px}
+.lhero p{margin:0;color:var(--mute);font-weight:600}
+.lhero .hacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.goalring{position:relative;width:108px;height:108px}
+.goalring svg{width:108px;height:108px;transform:rotate(-90deg)}
+.goalring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.goalring .bg{stroke:var(--tile)}.goalring .fg{stroke:var(--gold);transition:stroke-dashoffset .8s ease}
+.goalring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:900 24px/1 "Nunito",sans-serif}
+.goalring small{display:block;font:800 11px "Nunito",sans-serif;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chips span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:14px;padding:7px 12px;font:800 15px "Nunito",sans-serif}
+.chips span em{font-style:normal;color:var(--mute);font-weight:700;font-size:13px}
+.unit{--ud:color-mix(in srgb,var(--u) 72%,#000);margin:38px 0 0;border-radius:20px;padding:16px 20px;color:#fff;background:var(--u);box-shadow:0 6px 0 var(--ud);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.unit h2{margin:0;font:900 21px/1.15 "Nunito",sans-serif}
+.unit p{margin:2px 0 0;font:800 12.5px "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.unit .ub{flex:none;width:58px;height:58px;position:relative}
+.unit .ub svg{width:58px;height:58px;transform:rotate(-90deg)}
+.unit .ub circle{fill:none;stroke-width:6}
+.unit .ub .bg{stroke:rgba(255,255,255,.28)}.unit .ub .fg{stroke:#fff;stroke-linecap:round}
+.unit .ub b{position:absolute;inset:0;display:grid;place-items:center;font:900 14px "Nunito",sans-serif}
+.nodes{--k:1;display:flex;flex-direction:column;align-items:center;gap:20px;padding:30px 0 6px}
+.pn{position:relative;transform:translateX(calc(var(--x) * var(--k)))}
+.node{--ud:color-mix(in srgb,var(--u) 72%,#000);position:relative;width:74px;height:70px;border-radius:50%;border:0;background:var(--u);color:#fff;font:900 19px "Nunito",sans-serif;box-shadow:0 7px 0 var(--ud);cursor:pointer;display:grid;place-items:center;text-decoration:none;padding:0;transition:transform .08s}
+.node:hover{filter:brightness(1.06)}
+.node:active{transform:translateY(7px);box-shadow:0 0 0 var(--ud)}
+.node.todo{width:56px;height:52px;background:var(--tile);color:var(--mute);box-shadow:0 5px 0 var(--line);font-size:14px}
+.node.todo:active{box-shadow:none;transform:translateY(5px)}
+.node.weak::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px dashed var(--bad)}
+.node .crown{position:absolute;top:-9px;right:-10px;background:var(--gold);color:#4a2c00;border-radius:999px;font:900 12px/1 "Nunito",sans-serif;padding:4px 6px;box-shadow:0 2px 0 var(--gold-d);white-space:nowrap}
+.pl{position:absolute;top:50%;transform:translateY(-50%);width:170px;font:800 14px/1.25 "Nunito",sans-serif;color:var(--ink)}
+.pl.r{left:calc(100% + 16px)}.pl.l{right:calc(100% + 16px);text-align:right}
+.pl small{display:block;color:var(--mute);font-weight:700;font-size:12.5px;margin-top:2px}
+.pl.todo{color:var(--mute);font-weight:700}
+
+/* a lesson */
+.lesson{max-width:680px;margin:0 auto}
+.l-top{display:flex;align-items:center;gap:14px;padding:4px 0 22px;position:sticky;top:0;z-index:4;background:var(--bg)}
+.l-x{flex:none;border:0;background:none;font-size:28px;line-height:1;color:var(--mute);cursor:pointer;width:44px;height:44px;border-radius:12px}
+.l-x:hover{background:var(--tile);color:var(--ink)}
+.l-prog{flex:1;height:18px;border-radius:999px;background:var(--tile);overflow:hidden}
+.l-prog i{display:block;height:100%;border-radius:999px;background:var(--acc);box-shadow:inset 0 5px 0 rgba(255,255,255,.28);transition:width .45s cubic-bezier(.3,1.4,.6,1)}
+.l-streak{flex:none;font:900 17px "Nunito",sans-serif;color:var(--acc-ink)}
+.l-body{padding-bottom:150px;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.l-h{font:900 clamp(25px,4.6vw,32px)/1.15 "Nunito",sans-serif;margin:6px 0 18px;text-wrap:balance}
+.l-prob{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.l-prob .pnum{flex:none;width:64px;height:60px;border-radius:50%;display:grid;place-items:center;font:900 18px "Nunito",sans-serif;color:#fff;background:var(--acc);box-shadow:0 6px 0 var(--acc-d)}
+.l-prob h1{font-size:clamp(24px,4.4vw,32px)}
+.l-ask{margin:22px 0 0;padding:14px 18px;border-radius:16px;background:var(--side);border:2px solid var(--line);font-weight:700;color:var(--mute)}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--bg);color:var(--ink);padding:14px 16px;font:700 16.5px/1.35 "Nunito",sans-serif;cursor:pointer;min-height:64px;transition:transform .06s}
+.opt:hover{background:var(--side)}
+.opt:active{transform:translateY(2px);border-bottom-width:3px}
+.opt kbd{flex:none;width:30px;height:30px;border:2px solid var(--line);border-radius:9px;display:grid;place-items:center;font:800 13px "Nunito",sans-serif;color:var(--mute)}
+.opt code{font:600 15px "JetBrains Mono",monospace}
+.opt[aria-checked=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg));color:var(--acc-ink)}
+.opt[aria-checked=true] kbd{border-color:var(--acc);color:var(--acc-ink)}
+.opt.right{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.opt.right kbd{border-color:var(--good);color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt:disabled{cursor:default;transform:none}
+.opt:disabled:not(.right):not(.wrong){opacity:.55}
+.l-foot{position:fixed;left:310px;right:0;bottom:0;z-index:8;border-top:2px solid var(--line);background:var(--bg);padding:16px 22px calc(16px + env(safe-area-inset-bottom))}
+.l-foot .in{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.l-foot .in>.btn:only-child{margin-left:auto}
+.l-foot.ok{background:var(--good-bg);border-color:transparent;animation:slideup .25s ease}
+.l-foot.bad{background:var(--bad-bg);border-color:transparent;animation:slideup .25s ease}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+.fb{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 260px}
+.fb .ic{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:900 28px "Nunito",sans-serif;background:var(--bg)}
+.fb b{display:block;font:900 22px/1.2 "Nunito",sans-serif}
+.fb span{display:block;font-weight:700;overflow-wrap:anywhere}
+.l-foot.ok .fb{color:var(--good)}.l-foot.bad .fb{color:var(--bad)}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choice{border:2px solid var(--line);border-bottom-width:6px;border-radius:20px;background:var(--bg);color:var(--ink);padding:22px 16px;cursor:pointer;display:grid;gap:6px;justify-items:center;text-align:center;font:800 17px "Nunito",sans-serif}
+.choice i{font-style:normal;font-size:40px;line-height:1}
+.choice small{color:var(--mute);font-weight:700;font-size:13.5px}
+.choice:hover{background:var(--side)}
+.choice.good:hover{border-color:var(--good)}.choice.shaky:hover{border-color:var(--bad)}
+.done-l{text-align:center;padding:10px 0 150px}
+.done-l .burst{font-size:76px;line-height:1;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.done-l h1{font-size:clamp(30px,6vw,40px);color:var(--gold-ink);margin:14px 0 4px}
+.done-l>p{color:var(--mute);font-weight:700;margin:0}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:540px;margin:26px auto 0}
+.rc{border:2px solid var(--c);border-radius:18px;overflow:hidden;background:var(--bg)}
+.rc b{display:block;background:var(--c);color:#fff;font:900 12px "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 4px}
+.rc span{display:block;font:900 25px "Nunito",sans-serif;padding:14px 4px;color:var(--c)}
+.gbar{max-width:540px;margin:22px auto 0;text-align:left}
+.gbar p{display:flex;justify-content:space-between;font:800 14px "Nunito",sans-serif;margin:0 0 6px}
+.gbar div{height:16px;border-radius:999px;background:var(--tile);overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:999px;background:var(--gold);box-shadow:inset 0 5px 0 rgba(255,255,255,.3);transition:width .8s ease}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:6px 0 0;padding-bottom:6px}
+.tabs button{flex:none;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 14px;font:800 14.5px "Nunito",sans-serif;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{border-color:var(--acc);color:var(--acc-ink);background:color-mix(in srgb,var(--acc) 9%,var(--bg))}
 .tabpane{margin-top:10px}
-.extra{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:4px 16px}
-.extra summary{cursor:pointer;font-weight:700;padding:10px 0}
-.dbar{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin:24px -4px 0;padding:12px 4px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 22%)}
-.dbar .btn{flex:1 1 auto}
-.dbar .good{background:var(--easy);color:light-dark(#fff,#120d0b)}
-.dbar .shaky{background:var(--hard);color:light-dark(#fff,#120d0b)}
-.dbar .marked{outline:3px solid var(--ink);outline-offset:2px}
-.drill-note{margin:10px 0 0;color:var(--mute);font-size:13.5px;text-align:center}
-@media(max-width:600px){.dbar kbd{display:none}.think{grid-template-columns:1fr}.think .clock{display:none}.dbar .btn{padding:11px 12px}}
-@media(prefers-reduced-motion:reduce){.dstage{animation:none}.think .clock .fg{transition:none}}
+.extra{margin-top:16px;border:2px solid var(--line);border-radius:16px;padding:2px 16px}
+.extra summary{cursor:pointer;font-weight:800;padding:12px 0}
+@media(max-width:800px){.l-foot{left:0}.nodes{--k:.62}.pl{width:118px;font-size:13px}.lhero{grid-template-columns:1fr}.goalring{display:none}.choose{grid-template-columns:1fr}.res{gap:8px}.rc span{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.l-body,.l-foot.ok,.l-foot.bad,.done-l .burst{animation:none}.l-prog i,.gbar i{transition:none}.node,.btn,.opt{transition:none}}
 @media(prefers-reduced-motion:reduce){.side,.ring .fg,.deck-top .prog i{transition:none}.tl.ok:hover{transform:none}}
 </style>
 </head>
@@ -261,10 +342,11 @@ details.file .cb{margin:0 12px 12px}
     <div class="side-head">
       <div class="brandrow"><p class="brand">LeetCode notebook</p><button class="theme" type="button" id="theme" aria-label="Switch colour theme">Auto</button></div>
       <p class="count" id="count">Loading problems…</p>
+      <div class="gstats" id="gstats"></div>
       <div class="views">
-        <button class="view" type="button" data-view="home" id="v-home">Dashboard</button>
+        <button class="view" type="button" data-view="home" id="v-home">Learn</button>
         <button class="view" type="button" data-view="review" id="v-review">Review <span class="badge" id="due-badge"></span></button>
-        <button class="view" type="button" data-view="drill" id="v-drill">Drill</button>
+        <button class="view" type="button" data-view="drill" id="v-drill">Lesson</button>
       </div>
       <input class="search" id="q" type="search" placeholder="Search number, title, topic or pattern" aria-label="Search problems">
       <div class="filters" id="cols" role="group" aria-label="Collection"></div>
@@ -566,50 +648,58 @@ function ring(n, total, label) {
     '<circle class="fg" cx="38" cy="38" r="' + r + '" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 38 38)" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - f)).toFixed(1) + '"/>' +
     '<text x="38" y="44" text-anchor="middle">' + Math.round(f * 100) + '%</text></svg>';
 }
+function goalRing(n, size) {
+  const r = 46, c = 2 * Math.PI * r, f = Math.min(1, n / GOAL);
+  return '<div class="goalring" aria-label="' + n + ' of ' + GOAL + ' lessons today"><svg viewBox="0 0 108 108"><circle class="bg" cx="54" cy="54" r="' + r + '"/><circle class="fg" cx="54" cy="54" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - f)).toFixed(1) + '"/></svg><div>' + n + '/' + GOAL + '<small>today</small></div></div>';
+}
+function unitRing(k, n) {
+  const r = 24, c = 2 * Math.PI * r;
+  return '<div class="ub"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="' + r + '"/><circle class="fg" cx="29" cy="29" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - k / n)).toFixed(1) + '"/></svg><b>' + k + '/' + n + '</b></div>';
+}
+const UNIT_COLORS = ['#ff5a1f', '#f08c00', '#e8590c', '#d6336c', '#c2410c', '#e67700', '#f76707', '#be4bdb', '#d9480f'];
+const WAVE = [0, 52, 84, 52, 0, -52, -84, -52];
+function pathNodes(items, color) {
+  const g = GAME(), st = DRILL();
+  return '<div class="nodes">' + items.map((it, i) => {
+    const x = WAVE[i % WAVE.length], side = x > 0 ? 'l' : 'r';
+    const p = it.p;
+    if (!p) return '<div class="pn" style="--x:' + x + 'px"><a class="node todo" href="https://leetcode.com/problems/' + esc(it.slug) + '/" target="_blank" rel="noopener" aria-label="' + esc(it.num + '. ' + it.title + ', not solved yet, opens LeetCode') + '">' + it.num + '</a>' +
+      '<span class="pl ' + side + ' todo">' + esc(it.title) + '<small>Not solved yet ↗</small></span></div>';
+    const crowns = g.crowns[p.id] || 0, weak = st.marks[p.id] === 'shaky';
+    return '<div class="pn" style="--x:' + x + 'px"><button type="button" class="node' + (weak ? ' weak' : '') + '" style="--u:' + color + '" data-lesson="' + esc(p.id) + '" aria-label="' + esc('Lesson: ' + p.num + '. ' + p.title + (crowns ? ', ' + crowns + ' crowns' : '') + (weak ? ', marked shaky' : '')) + '">' + p.num +
+      (crowns ? '<span class="crown">👑' + (crowns > 1 ? crowns : '') + '</span>' : '') + '</button>' +
+      '<span class="pl ' + side + '">' + esc(p.title) + '<small>' + p.difficulty + (weak ? ' · shaky' : crowns ? ' · ' + '👑'.repeat(crowns) : '') + '</small></span></div>';
+  }).join('') + '</div>';
+}
 function home() {
   view = 'home';
   current = null;
   stopRun();
-  $('page').className = 'page wide';
+  $('page').className = 'page path';
+  const g = GAME(), n = g.days[today()] || 0;
   const nc = D.neetcode.reduce((a, c) => a + c.items.filter(i => bySlug.has(i.slug)).length, 0);
   const b75 = D.blind.filter(s => bySlug.has(s)).length;
+  const crowns = Object.values(g.crowns).reduce((a, b) => a + b, 0);
+  const due = dueList().length;
   const beyond = P.filter(p => !p.lists.includes('NeetCode 150'));
-  const due = dueList().length, fresh = P.filter(p => !srs[p.id]).length;
-  const counts = ['Easy', 'Medium', 'Hard'].map(d => [d, P.filter(p => p.difficulty === d).length]);
-  const nextNc = D.neetcode.flatMap(c => c.items).find(i => !bySlug.has(i.slug));
   const topics = [];
-  for (const p of beyond) { let g = topics.find(g => g.name === p.topicName); if (!g) topics.push(g = { name: p.topicName, items: [] }); g.items.push(p); }
+  for (const p of beyond) { let t = topics.find(t => t.name === p.topicName); if (!t) topics.push(t = { name: p.topicName, items: [] }); t.items.push({ p, num: p.num, title: p.title, slug: p.slug }); }
+  const msg = n >= GOAL ? 'Daily goal done. Anything more is a bonus.' : n ? (GOAL - n) + ' more lesson' + (GOAL - n > 1 ? 's' : '') + ' to hit today\'s goal.' : 'One lesson takes about 3 minutes.';
   $('page').innerHTML =
-    '<header class="hero"><div><h1>My LeetCode</h1><p>' + P.length + ' problems solved · ' + Object.keys(srs).length + ' in the review deck</p></div>' +
-    '<div class="acts"><button class="btn acc" type="button" data-view="review">' + (due ? 'Review ' + due + ' due' : 'Start a review') + '</button>' +
-    '<button class="btn ghost" type="button" data-view="drill">🎲 Drill me</button></div></header>' +
-    '<div class="stats">' +
-      '<div class="stat">' + ring(nc, 150, 'NeetCode 150') + '<div class="lbl"><b>NeetCode 150</b>' + nc + ' of 150 solved</div></div>' +
-      '<div class="stat">' + ring(b75, 75, 'Blind 75') + '<div class="lbl"><b>Blind 75</b>' + b75 + ' of 75 solved</div></div>' +
-      '<div class="stat"><div class="big">' + beyond.length + '</div><div class="lbl"><b>Beyond the 150</b>other problems solved</div></div>' +
-      '<div class="stat due" data-view="review" role="button" tabindex="0"><div class="big">' + due + '</div><div class="lbl"><b>Due for review</b>' + fresh + ' never reviewed</div></div>' +
-    '</div>' +
-    '<div class="diffbar" role="img" aria-label="' + counts.map(c => c[1] + ' ' + c[0]).join(', ') + '">' + counts.filter(c => c[1]).map(([d, n]) => '<div class="d-' + d + '" style="flex:' + n + '">' + d + ' ' + n + '</div>').join('') + '</div>' +
-    '<h2 class="sec-h">NeetCode 150 <small>' + (nextNc ? 'Next up: <a href="https://leetcode.com/problems/' + esc(nextNc.slug) + '/" target="_blank" rel="noopener">' + nextNc.num + '. ' + esc(nextNc.title) + ' ↗</a>' : 'All 150 done!') + '</small></h2>' +
-    '<div class="map">' + D.neetcode.map(c => {
-      const k = c.items.filter(i => bySlug.has(i.slug)).length;
-      return '<div class="cat"><div class="cat-h">' + esc(c.cat) + '<span>' + k + '/' + c.items.length + '</span></div>' +
-        '<div class="cat-bar"><i style="width:' + (100 * k / c.items.length) + '%"></i></div><div class="tiles">' +
-        c.items.map(i => {
-          const p = bySlug.get(i.slug), b = BLIND.has(i.slug) ? ' b75' : '';
-          const tip = i.num + '. ' + i.title + ' · ' + i.difficulty + (b ? ' · Blind 75' : '') + (p ? (srs[p.id] ? ' · next review ' + srs[p.id].due : ' · solved') : ' · not solved yet, opens LeetCode');
-          return p
-            ? '<button type="button" class="tl ok ' + i.difficulty + b + '" data-id="' + esc(p.id) + '" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + i.num + '</button>'
-            : '<a class="tl todo' + b + '" href="https://leetcode.com/problems/' + esc(i.slug) + '/" target="_blank" rel="noopener" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + i.num + '</a>';
-        }).join('') + '</div></div>';
-    }).join('') + '</div>' +
-    '<div class="legend"><span><i class="d-Easy"></i>Easy</span><span><i class="d-Medium"></i>Medium</span><span><i class="d-Hard"></i>Hard</span><span><i style="background:var(--tile)"></i>not solved yet (opens LeetCode)</span><span>• dot = Blind 75</span></div>' +
-    '<h2 class="sec-h">Beyond the 150 <small>' + beyond.length + ' more problems</small></h2>' +
-    topics.map(g => '<div class="group-h">' + esc(g.name) + ' · ' + g.items.length + '</div><div class="cards">' +
-      g.items.map(p => '<button type="button" class="pcard" data-id="' + esc(p.id) + '"><span class="n">' + p.num + '</span><span class="t">' + esc(p.title) + '</span>' +
-        '<span class="s"><span class="dot d-' + p.difficulty + '"></span>' + p.difficulty + (p.lang === 'c' ? ' · C' : '') + (done[p.id] ? ' · ✓' : '') + '</span></button>').join('') + '</div>').join('');
-  $('tb-num').textContent = 'Dashboard';
-  $('tb-pos').textContent = '';
+    '<section class="lhero"><div><p class="kick">' + (streakNow(g) ? '🔥 ' + streakNow(g) + '-day streak' : 'Start a streak today') + '</p><h1>' + (n >= GOAL ? 'Goal reached!' : n ? 'Keep it going' : 'Ready for a lesson?') + '</h1><p>' + msg + '</p>' +
+      '<div class="hacts"><button class="btn big go" type="button" data-view="drill">Start a lesson</button>' + (due ? '<button class="btn ghost" type="button" data-view="review">Review ' + due + ' due</button>' : '') + '</div></div>' + goalRing(n) + '</section>' +
+    '<div class="chips"><span>🔥 ' + streakNow(g) + ' <em>day streak</em></span><span>⚡ ' + g.xp + ' <em>XP</em></span><span>👑 ' + crowns + ' <em>crowns</em></span><span>' + nc + '/150 <em>NeetCode</em></span><span>' + b75 + '/75 <em>Blind 75</em></span></div>' +
+    D.neetcode.map((c, k) => {
+      const items = c.items.map(i => ({ p: bySlug.get(i.slug), num: i.num, title: i.title, slug: i.slug }));
+      const solved = items.filter(i => i.p).length, color = UNIT_COLORS[k % UNIT_COLORS.length];
+      return '<section style="--u:' + color + '"><div class="unit"><div><p>Unit ' + (k + 1) + '</p><h2>' + esc(c.cat) + '</h2></div>' + unitRing(solved, items.length) + '</div>' + pathNodes(items, color) + '</section>';
+    }).join('') +
+    topics.map((t, k) => {
+      const color = UNIT_COLORS[(k + 3) % UNIT_COLORS.length];
+      return '<section style="--u:' + color + '"><div class="unit"><div><p>Beyond the 150</p><h2>' + esc(t.name) + '</h2></div>' + unitRing(t.items.length, t.items.length) + '</div>' + pathNodes(t.items, color) + '</section>';
+    }).join('');
+  $('tb-num').textContent = 'Learn';
+  $('tb-pos').textContent = '🔥 ' + streakNow(g) + ' · ⚡ ' + g.xp;
   document.title = 'LeetCode notebook';
   if (location.hash !== '#home') history.replaceState(null, '', '#home');
   $('main').scrollTop = 0;
@@ -672,11 +762,19 @@ function review(fresh) {
   $('main').scrollTop = 0;
 }
 
-/* ---------- drill: a random problem, revealed step by step ----------
-   #drill picks one (weighted toward the NeetCode 150 and problems marked shaky, never one of the
-   last 15 shown); #drill/<id> opens a given one, which is what the phone notifications link to. */
-let dr = null, drTimer = null;
-const DRILL = () => store.get('drill', { hist: [], marks: {}, days: {} });
+/* ---------- lessons: a problem as a short course with quick quizzes ----------
+   #drill starts a lesson on a random problem (weighted toward the NeetCode 150 and anything marked
+   shaky, never one of the last 15); #drill/<id> starts one on a given problem, which is what the
+   phone notifications open. Finishing gives XP, keeps the daily streak and counts toward the goal. */
+let dr = null;
+const GOAL = 5;
+const DRILL = () => store.get('drill', { hist: [], marks: {} });
+const GAME = () => store.get('game', { xp: 0, streak: 0, last: '', days: {}, crowns: {} });
+const streakNow = g => (g.last === today() || g.last === addDays(today(), -1)) ? g.streak : 0;
+function renderStats() {
+  const g = GAME(), el = $('gstats');
+  if (el) el.innerHTML = '<span class="gs fire" title="Day streak">🔥 ' + streakNow(g) + '</span><span class="gs xp" title="Total XP">⚡ ' + g.xp + '</span><span class="gs goal" title="Lessons today">🎯 ' + (g.days[today()] || 0) + '/' + GOAL + '</span>';
+}
 function pickDrill(exclude) {
   const st = DRILL(), recent = new Set(st.hist.slice(-15));
   if (exclude) recent.add(exclude);
@@ -687,12 +785,29 @@ function pickDrill(exclude) {
   for (const p of pool) { r -= w(p); if (r <= 0) return p; }
   return pool[pool.length - 1];
 }
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sameAns = s => String(s).toLowerCase().replace(/[\s·*×]/g, '');
+// Time and space are compared and shown as their big-O term only, so "O(1)" and "O(1) extra"
+// can't both appear as different choices, and notes like "(O(1) with two variables)" don't give the answer away.
+const bigO = s => { const m = String(s || '').match(/O\((?:[^()]|\([^()]*\))*\)/); return m ? m[0] : ''; };
+function quiz(q, field, p) {
+  const val = o => field === 'pattern' ? o[field] : bigO(o[field]);
+  const answer = val(p);
+  if (!answer) return null;
+  const seen = new Set([sameAns(answer)]), wrong = [];
+  for (const o of shuffle(P)) {
+    const v = val(o);
+    if (!v || seen.has(sameAns(v))) continue;
+    seen.add(sameAns(v)); wrong.push(v);
+    if (wrong.length === 3) break;
+  }
+  if (wrong.length < 2) return null;
+  return { type: 'quiz', q, field, answer, options: shuffle([answer, ...wrong]) };
+}
 function drill(id) {
   const p = (id && P.find(x => x.id === id)) || pickDrill(dr && dr.p.id);
   const st = DRILL();
   if (st.hist[st.hist.length - 1] !== p.id) { st.hist.push(p.id); st.hist = st.hist.slice(-60); }
-  const day = today(); st.days[day] = (st.days[day] || 0) + 1;
-  Object.keys(st.days).sort().slice(0, -14).forEach(k => delete st.days[k]);
   store.set('drill', st);
   view = 'drill'; current = null; stopRun(); closeMenu();
   const div = docOf(p);
@@ -702,79 +817,113 @@ function drill(id) {
   const tabs = heads.filter(isSol).map(h => ({
     label: /^the code$/i.test(h) ? 'My solution · ' + (p.lang === 'c' ? 'C' : 'Python') : /^also in (.+)/i.test(h) ? h.replace(/^also in /i, 'In ') : /^another way/i.test(h) ? 'Another way' : h.replace(/:.*$/, '').replace(/\s*\(.*\)$/, ''),
     html: sec(h) }));
-  dr = { p, stage: 0, tab: 0, tabs,
-    problem: sec('The problem'), idea: sec('The idea'), pattern: sec('Pattern to remember'),
-    see: sec('See it work') || sec('The algorithm'), complexity: sec('Complexity'), edge: sec('Edge cases'),
-    notes: sec('My notes'), extras: heads.filter(h => !isSol(h) && !/^(the problem|the idea|pattern to remember|see it work|the algorithm|complexity|edge cases|my notes)$/i.test(h)).map(h => ({ h, html: sec(h) })) };
+  const idea = sec('The idea'), pattern = sec('Pattern to remember'), see = sec('See it work') || sec('The algorithm');
+  const steps = [
+    { type: 'intro', html: sec('The problem') },
+    quiz('Which pattern cracks this one?', 'pattern', p),
+    quiz('What time complexity should you aim for?', 'time', p),
+    quiz('And how much extra space?', 'space', p),
+    { type: 'learn', kick: 'The key idea', title: 'Here\'s the trick', html: idea + (pattern ? '<h3>Pattern to remember</h3>' + pattern : '') },
+    see ? { type: 'learn', kick: 'Watch it', title: 'See it work', html: see } : null,
+    { type: 'code', kick: 'Solutions', title: tabs.length > 1 ? tabs.length + ' ways to solve it' : 'The solution' },
+    { type: 'rate' }
+  ].filter(Boolean);
+  const extras = heads.filter(h => !isSol(h) && !/^(the problem|the idea|pattern to remember|see it work|the algorithm|complexity|edge cases|my notes)$/i.test(h)).map(h => ({ h, html: sec(h) }));
+  dr = { p, steps, i: 0, pick: null, checked: false, right: 0, asked: 0, tab: 0, tabs, extras, complexity: sec('Complexity'), edge: sec('Edge cases'), result: null };
   if (location.hash !== '#drill/' + p.id) history.replaceState(null, '', '#drill/' + p.id);
   drawDrill();
-  $('main').scrollTop = 0;
   renderList();
 }
-function drawDrill(scrollToNew, keepScroll) {
-  const { p } = dr, st = DRILL(), mark = st.marks[p.id];
-  const stages = dr.see ? ['Think', 'Idea', 'See it work', 'Solutions'] : ['Think', 'Idea', 'Solutions'];
-  const solStage = stages.length - 1;
-  const nextLabel = ['Reveal the idea', dr.see ? 'Show it working' : 'Show the solutions', 'Show the solutions'][dr.stage];
+function drawDrill(keepScroll) {
+  const { p, steps } = dr, s = steps[dr.i], g = GAME();
   const lists = p.lists.map(l => '<span class="tag list">' + esc(l) + '</span>').join('') || '<span class="tag list">Beyond the 150</span>';
-  const n = (st.days[today()] || 0);
-  let h = '<div class="drill"><div class="drill-top"><span class="lbl">Drill</span><span>' + n + ' today · ' + (mark ? (mark === 'good' ? 'marked ✓ got it' : 'marked ✗ shaky') : 'not marked yet') + '</span></div>' +
-    '<div class="card"><header class="head"><div class="num">' + p.num + '</div><h1>' + esc(p.title) + '</h1>' +
-    '<div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + lists + '<span class="tag">' + esc(p.topicName) + '</span>' +
-    (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">LeetCode ↗</a>' : '') + '</div></header>' +
-    '<div class="steps" aria-label="Progress">' + stages.map((s, i) => '<i class="' + (i <= dr.stage ? 'on' : '') + '" title="' + s + '"></i>').join('') + '</div>' +
-    '<div class="doc">' + dr.problem + '</div>' +
-    '<div class="think"><div class="clock" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="d-arc" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><b id="d-sec">30</b></div>' +
-    '<ol><li>Which <b>pattern</b> is this?</li><li>What\'s the <b>time and space</b> you\'d aim for?</li><li>Which <b>edge case</b> would break a first attempt?</li></ol></div>';
-  if (dr.stage >= 1) h += '<section class="dstage" id="d-s1"><h2>The idea</h2><div class="doc">' + dr.idea + '</div>' +
-    (p.pattern || p.time ? '<div class="facts-row">' + (p.pattern ? '<span>Pattern <b>' + esc(p.pattern) + '</b></span>' : '') + (p.time ? '<span>Time <b>' + esc(p.time) + '</b></span>' : '') + (p.space ? '<span>Space <b>' + esc(p.space) + '</b></span>' : '') + '</div>' : '') +
-    (dr.pattern ? '<div class="doc">' + dr.pattern + '</div>' : '') + '</section>';
-  if (dr.see && dr.stage >= 2) h += '<section class="dstage" id="d-s2"><h2>See it work</h2><div class="doc">' + dr.see + '</div></section>';
-  if (dr.stage >= solStage) {
+  const pct = dr.result ? 100 : Math.round(100 * dr.i / steps.length);
+  let body = '', foot = '';
+  const cont = (label, cls) => '<button class="btn big ' + (cls || 'acc') + '" type="button" id="l-go">' + (label || 'Continue') + '</button>';
+  if (dr.result) {
+    const r = dr.result, n = g.days[today()] || 0;
+    body = '<div class="done-l"><div class="burst">' + (r.perfect ? '🏆' : r.shaky ? '💪' : '🎉') + '</div><h1>' + (r.perfect ? 'Perfect lesson!' : 'Lesson complete!') + '</h1><p>' + p.num + '. ' + esc(p.title) + (r.shaky ? ' · marked shaky, it will come back sooner' : r.crowns ? ' · ' + '👑'.repeat(r.crowns) : '') + '</p>' +
+      '<div class="res"><div class="rc" style="--c:var(--gold)"><b>Total XP</b><span>+' + r.xp + '</span></div>' +
+      '<div class="rc" style="--c:var(--good)"><b>Quiz</b><span>' + (r.asked ? r.right + '/' + r.asked : '—') + '</span></div>' +
+      '<div class="rc" style="--c:var(--acc)"><b>Streak</b><span>🔥 ' + streakNow(g) + '</span></div></div>' +
+      '<div class="gbar"><p><span>Daily goal</span><span>' + Math.min(n, GOAL) + ' / ' + GOAL + (n >= GOAL ? ' ✓' : '') + '</span></p><div><i style="width:' + Math.min(100, 100 * n / GOAL) + '%"></i></div></div></div>';
+    foot = '<div class="l-foot"><div class="in"><button class="btn ghost" type="button" data-view="home">Back to the path</button>' + cont('Next lesson', 'go') + '</div></div>';
+  } else if (s.type === 'intro') {
+    body = '<p class="kick">' + (g.crowns[p.id] ? 'Practice' : 'New lesson') + ' · ' + esc(p.topicName) + '</p>' +
+      '<div class="l-prob"><span class="pnum">' + p.num + '</span><div><h1>' + esc(p.title) + '</h1><div class="meta"><span class="diff ' + esc(p.difficulty) + '">' + esc(p.difficulty) + '</span>' + lists +
+      (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">LeetCode ↗</a>' : '') + '</div></div></div>' +
+      '<div class="doc">' + s.html + '</div><p class="l-ask">Read it, and picture how you\'d solve it. A few quick questions come next.</p>';
+    foot = '<div class="l-foot"><div class="in">' + cont() + '</div></div>';
+  } else if (s.type === 'quiz') {
+    const mono = s.field !== 'pattern';
+    body = '<p class="kick">Quick check · ' + p.num + '. ' + esc(p.title) + '</p><h2 class="l-h">' + esc(s.q) + '</h2><div class="opts" role="radiogroup">' +
+      s.options.map((o, i) => {
+        let cls = '';
+        if (dr.checked) cls = o === s.answer ? ' right' : i === dr.pick ? ' wrong' : '';
+        return '<button type="button" class="opt' + cls + '" role="radio" data-opt="' + i + '" aria-checked="' + (i === dr.pick) + '"' + (dr.checked ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd><span>' + (mono ? '<code>' + esc(o) + '</code>' : esc(o)) + '</span></button>';
+      }).join('') + '</div>';
+    if (!dr.checked) foot = '<div class="l-foot"><div class="in"><button class="btn ghost" type="button" id="l-skip">Skip</button><button class="btn big go" type="button" id="l-check"' + (dr.pick == null ? ' disabled' : '') + '>Check</button></div></div>';
+    else {
+      const ok = s.options[dr.pick] === s.answer;
+      foot = '<div class="l-foot ' + (ok ? 'ok' : 'bad') + '" role="status"><div class="in"><div class="fb"><span class="ic">' + (ok ? '✓' : '✕') + '</span><div><b>' + (ok ? ['Nice!', 'Correct!', 'You got it!', 'Spot on!'][dr.i % 4] + ' +5 XP' : 'Not quite') + '</b><span>' + (ok ? '' : 'Answer: ' + esc(s.answer)) + '</span></div></div>' + cont('Continue', ok ? 'go' : 'no') + '</div></div>';
+    }
+  } else if (s.type === 'learn') {
+    body = '<p class="kick">' + esc(s.kick) + '</p><h2 class="l-h">' + esc(s.title) + '</h2><div class="doc">' + s.html + '</div>' +
+      (s.kick === 'The key idea' && (p.time || p.space) ? '<div class="facts">' + (p.time ? '<span>Time <b>' + esc(p.time) + '</b></span>' : '') + (p.space ? '<span>Space <b>' + esc(p.space) + '</b></span>' : '') + '</div>' : '');
+    foot = '<div class="l-foot"><div class="in">' + cont() + '</div></div>';
+  } else if (s.type === 'code') {
     const t = dr.tabs[dr.tab] || dr.tabs[0];
-    h += '<section class="dstage" id="d-s' + solStage + '"><h2>' + (dr.tabs.length > 1 ? dr.tabs.length + ' solutions' : 'The solution') + '</h2>' +
+    body = '<p class="kick">' + esc(s.kick) + '</p><h2 class="l-h">' + esc(s.title) + '</h2>' +
       (dr.tabs.length > 1 ? '<div class="tabs" role="tablist">' + dr.tabs.map((x, i) => '<button type="button" role="tab" data-tab="' + i + '" aria-selected="' + (i === dr.tab) + '">' + esc(x.label) + '</button>').join('') + '</div>' : '') +
       '<div class="tabpane doc" role="tabpanel">' + (t ? t.html : codeBlock(p.code, p.lang)) + '</div>' +
-      (dr.complexity ? '<details class="extra" open><summary>Complexity</summary><div class="doc">' + dr.complexity + '</div></details>' : '') +
+      (dr.complexity ? '<details class="extra"><summary>Complexity</summary><div class="doc">' + dr.complexity + '</div></details>' : '') +
       (dr.edge ? '<details class="extra"><summary>Edge cases</summary><div class="doc">' + dr.edge + '</div></details>' : '') +
-      dr.extras.map(x => '<details class="extra"><summary>' + esc(x.h) + '</summary><div class="doc">' + x.html + '</div></details>').join('') +
-      (dr.notes && !/not written yet/.test(dr.notes) ? '<details class="extra"><summary>My notes</summary><div class="doc">' + dr.notes + '</div></details>' : '') + '</section>';
+      dr.extras.map(x => '<details class="extra"><summary>' + esc(x.h) + '</summary><div class="doc">' + x.html + '</div></details>').join('');
+    foot = '<div class="l-foot"><div class="in">' + (p.lang === 'python' && p.code ? '<button class="btn ghost" type="button" id="d-solve">Solve it again ▶</button>' : '') + cont() + '</div></div>';
+  } else if (s.type === 'rate') {
+    body = '<p class="kick">Last step</p><h2 class="l-h">How well did you know ' + esc(p.title) + '?</h2><div class="choose">' +
+      '<button type="button" class="choice good" data-mark="good"><i>💡</i>I knew it<small>Earns a crown and shows up less often</small></button>' +
+      '<button type="button" class="choice shaky" data-mark="shaky"><i>🌱</i>Still shaky<small>Comes back about 3× as often</small></button></div>';
   }
-  h += '<div class="dbar">' +
-    (dr.stage < solStage ? '<button class="btn acc" type="button" id="d-reveal" data-dstep="' + (dr.stage + 1) + '">' + nextLabel + ' <kbd>space</kbd></button>'
-      : '<button class="btn good' + (mark === 'good' ? ' marked' : '') + '" type="button" id="d-good">✓ Got it</button><button class="btn shaky' + (mark === 'shaky' ? ' marked' : '') + '" type="button" id="d-shaky">✗ Shaky</button>') +
-    '<button class="btn ghost" type="button" id="d-next">🎲 Another one</button>' +
-    (p.lang === 'python' && p.code ? '<button class="btn ghost" type="button" id="d-solve">Solve it again ▶</button>' : '') + '</div>' +
-    (dr.stage >= solStage ? '<p class="drill-note">Shaky problems come back about 3× as often when you press Another one. Keys: space reveal · n another.</p>' : '') +
-    '</div></div>';
-  const y = $('main').scrollTop;
   $('page').className = 'page';
-  $('page').innerHTML = h;
-  $('tb-num').textContent = 'Drill · ' + p.num + '. ' + p.title;
+  $('page').innerHTML = '<div class="lesson"><div class="l-top"><button class="l-x" type="button" data-view="home" aria-label="Quit the lesson">✕</button>' +
+    '<div class="l-prog" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div><span class="l-streak" title="Day streak">🔥 ' + streakNow(g) + '</span></div>' +
+    '<div class="l-body"' + (keepScroll ? ' style="animation:none"' : '') + '>' + body + '</div>' + foot + '</div>';
+  $('tb-num').textContent = 'Lesson · ' + p.num + '. ' + p.title;
   $('tb-pos').textContent = '';
-  document.title = 'Drill · ' + p.num + '. ' + p.title;
-  if (keepScroll) $('main').scrollTop = y;
-  else if (scrollToNew) { const s = $('d-s' + dr.stage); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  clearInterval(drTimer);
-  if (dr.stage === 0) {
-    let left = 30;
-    drTimer = setInterval(() => {
-      left--;
-      const a = $('d-arc'), b = $('d-sec');
-      if (!a || view !== 'drill') { clearInterval(drTimer); return; }
-      a.style.strokeDashoffset = (169.6 * (30 - left) / 30).toFixed(1);
-      b.textContent = left > 0 ? left : '✓';
-      if (left <= 0) clearInterval(drTimer);
-    }, 1000);
-  }
+  document.title = 'Lesson · ' + p.num + '. ' + p.title;
+  if (!keepScroll) $('main').scrollTop = 0;
+  renderStats();
 }
-function markDrill(shaky) {
-  const st = DRILL();
-  st.marks[dr.p.id] = shaky ? 'shaky' : 'good';
+function lessonNext() {
+  if (dr.result) { drill(); return; }
+  const s = dr.steps[dr.i];
+  if (s.type === 'quiz' && !dr.checked) {
+    if (dr.pick == null) return;
+    dr.checked = true; dr.asked++;
+    if (s.options[dr.pick] === s.answer) dr.right++;
+    drawDrill(true);
+    return;
+  }
+  dr.i++; dr.pick = null; dr.checked = false;
+  drawDrill();
+}
+function finishLesson(shaky) {
+  const p = dr.p, st = DRILL(), g = GAME(), day = today();
+  st.marks[p.id] = shaky ? 'shaky' : 'good';
   store.set('drill', st);
-  rate(dr.p, shaky ? 1 : 3);   // also feeds the review deck's schedule
+  rate(p, shaky ? 1 : 3);   // also schedules it in the review deck
+  const perfect = dr.asked > 0 && dr.right === dr.asked;
+  const xp = 10 + 5 * dr.right + (perfect ? 5 : 0);
+  g.xp += xp;
+  if (g.last !== day) { g.streak = g.last === addDays(day, -1) ? g.streak + 1 : 1; g.last = day; }
+  g.days[day] = (g.days[day] || 0) + 1;
+  Object.keys(g.days).sort().slice(0, -30).forEach(k => delete g.days[k]);
+  if (!shaky) g.crowns[p.id] = Math.min(3, (g.crowns[p.id] || 0) + 1);
+  store.set('game', g);
+  dr.result = { xp, right: dr.right, asked: dr.asked, perfect, shaky, crowns: g.crowns[p.id] || 0 };
   updateBadge();
-  drawDrill(false, true);
+  drawDrill();
 }
 
 /* ---------- navigation ---------- */
@@ -836,10 +985,12 @@ document.addEventListener('click', e => {
   else if (t.id === 'deck-skip') { deck.i++; deck.stage = 0; review(); }
   else if (t.id === 'deck-more') { deck = buildDeck(0); review(); }
   else if (t.id === 'deck-new') { deck = buildDeck(5); review(); }
-  else if (t.dataset.dstep) { dr.stage = Math.max(dr.stage, +t.dataset.dstep); drawDrill(true); }
-  else if (t.dataset.tab) { dr.tab = +t.dataset.tab; drawDrill(false, true); }
-  else if (t.id === 'd-next') { drill(); }
-  else if (t.id === 'd-good' || t.id === 'd-shaky') { markDrill(t.id === 'd-shaky'); }
+  else if (t.dataset.opt) { if (!dr.checked) { dr.pick = +t.dataset.opt; drawDrill(true); } }
+  else if (t.dataset.tab) { dr.tab = +t.dataset.tab; drawDrill(true); }
+  else if (t.dataset.lesson) { drill(t.dataset.lesson); }
+  else if (t.dataset.mark) { finishLesson(t.dataset.mark === 'shaky'); }
+  else if (t.id === 'l-go' || t.id === 'l-check') { lessonNext(); }
+  else if (t.id === 'l-skip') { dr.i++; dr.pick = null; dr.checked = false; drawDrill(); }
   else if (t.id === 'd-solve') { $('practice').checked = true; store.set('practice', true); go(dr.p.id); }
   else if (t.id === 'menu') $('app').classList.add('open');
   else if (t.id === 'theme') { const order = ['auto', 'light', 'dark']; store.set('theme', order[(order.indexOf(store.get('theme', 'auto')) + 1) % 3]); applyTheme(); }
@@ -878,8 +1029,8 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'v') review(view !== 'review');
   else if (/^[1-4]$/.test(e.key) && $('rate')) { const b = $('rate').querySelector('[data-rate="' + e.key + '"]'); if (b) b.click(); }
   else if (e.key === ' ' && view === 'review' && $('deck-reveal')) { e.preventDefault(); $('deck-reveal').click(); }
-  else if (e.key === ' ' && view === 'drill' && $('d-reveal')) { e.preventDefault(); $('d-reveal').click(); }
-  else if (e.key === 'n' && view === 'drill') drill();
+  else if (view === 'drill' && dr && /^[1-4]$/.test(e.key) && !dr.checked && dr.steps[dr.i] && dr.steps[dr.i].type === 'quiz') { const b = document.querySelector('[data-opt="' + (+e.key - 1) + '"]'); if (b) b.click(); }
+  else if (view === 'drill' && e.key === 'Enter' && ($('l-check') || $('l-go'))) { e.preventDefault(); const b = $('l-check') || $('l-go'); if (!b.disabled) b.click(); }
   else if (e.key === 'd') drill();
   else if (e.key === '/') { e.preventDefault(); $('app').classList.add('open'); $('q').focus(); }
 });
@@ -890,6 +1041,7 @@ window.addEventListener('hashchange', () => {
 });
 
 applyTheme();
+renderStats();
 $('practice').checked = store.get('practice', false);
 renderFilters();
 updateBadge();
