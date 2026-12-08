@@ -119,6 +119,26 @@ Final answer: `6` — matches `[4, -1, 2, 1]`.
 
 </details>
 
+## Another way I solved it
+
+Kadane's algorithm written the other common way: the best subarray ending here either starts fresh at `num` or extends the previous one.
+
+```python
+class Solution(object):
+    def maxSubArray(self, nums):
+        current_max = nums[0]
+        global_max = nums[0]
+        for num in nums[1:]:
+            current_max = max(num,current_max + num)
+            global_max = max(global_max, current_max)
+        return global_max
+```
+
+- `current_max = max(num, current_max + num)` makes the same choice as "reset `curSum` when it goes negative", in one line.
+- Same O(n) time, O(1) space.
+
+Accepted on LeetCode in 91 ms.
+
 ## Complexity
 
 - **Time: O(n)** — a single pass, constant work per element.

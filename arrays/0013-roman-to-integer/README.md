@@ -56,6 +56,77 @@ class Solution(object):
 - `VALUES` is a class-level dict so it's built once.
 - `i + 1 < len(s)` guards the lookahead on the last character.
 
+## Another way I solved it
+
+My first accepted version spelled out every case by hand: for `I`, `X` and `C`, peek at the next letter to catch the six subtractive pairs (IV, IX, XL, XC, CD, CM), otherwise add the letter's value.
+
+<details>
+<summary><b>Show the code</b></summary>
+
+```python
+class Solution(object):
+    def romanToInt(self, s):
+        output = 0
+        i = 0
+        lst = list(s)
+
+        while i < len(lst):
+            if lst[i] == "I":
+                if i + 1 < len(lst) and lst[i+1] == "V":
+                    output += 4
+                    i += 2
+                elif i + 1 < len(lst) and lst[i+1] == "X":
+                    output += 9
+                    i += 2
+                else:
+                    output += 1
+                    i += 1
+
+            elif lst[i] == "X":
+                if i + 1 < len(lst) and lst[i+1] == "L":
+                    output += 40
+                    i += 2
+                elif i + 1 < len(lst) and lst[i+1] == "C":
+                    output += 90
+                    i += 2
+                else:
+                    output += 10
+                    i += 1
+
+            elif lst[i] == "C":
+                if i + 1 < len(lst) and lst[i+1] == "D":
+                    output += 400
+                    i += 2
+                elif i + 1 < len(lst) and lst[i+1] == "M":
+                    output += 900
+                    i += 2
+                else:
+                    output += 100
+                    i += 1
+
+            elif lst[i] == "V":
+                output += 5
+                i += 1
+            elif lst[i] == "L":
+                output += 50
+                i += 1
+            elif lst[i] == "D":
+                output += 500
+                i += 1
+            elif lst[i] == "M":
+                output += 1000
+                i += 1
+
+        return output
+```
+
+</details>
+
+- Also O(n), but 50 lines of branches where the version above needs one rule: **a smaller value before a larger one is subtracted.**
+- Seeing the pattern behind the six special cases is what shrinks it.
+
+Accepted on LeetCode in 15 ms.
+
 ## Complexity
 
 - **Time:** O(n)

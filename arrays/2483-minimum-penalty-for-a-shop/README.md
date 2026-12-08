@@ -59,6 +59,32 @@ class Solution:
 - Each step: `'Y'` → `penalty -= 1`, `'N'` → `penalty += 1`.
 - Your version resets `penalty = best` when it finds a new minimum. That looks odd, but it works: from then on `penalty − best` still equals the true penalty minus the true minimum, so `penalty < best` fires at exactly the same hours. The textbook form is `best = penalty`.
 
+## Another way I solved it
+
+The textbook version, with `best = penalty` when a new minimum is found.
+
+```python
+class Solution:
+    def bestClosingTime(self, customers: str) -> int:
+        penalty = customers.count("Y")
+        best = penalty
+        best_hour = 0
+        for i, c in enumerate(customers):
+            if c == "Y":
+                penalty -= 1
+            else:
+                penalty += 1
+
+            if penalty < best:
+                best = penalty
+                best_hour = i +1
+        return best_hour
+```
+
+- Same O(n) one-pass scan as above; the only difference is that `best` is updated instead of `penalty` being reset.
+
+Accepted on LeetCode in 51 ms.
+
 ## Complexity
 
 - **Time:** O(n)

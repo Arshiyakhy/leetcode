@@ -51,6 +51,31 @@ class Solution:
 - Fill `dp[2..n]` bottom-up.
 - Space optimization: only the last two values are needed, so two variables suffice.
 
+## Another way I solved it
+
+Top-down: recurse from `n`, and write each answer in a memo dict so it's computed only once.
+
+```python
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        memo = {}
+
+        def f(k):
+            if k == 0: return 1
+            if k < 0: return 0
+            if k in memo:             # have I already written down k?
+                return memo[k]      # then just read it
+            memo[k] = f(k-1) + f(k-2)   # compute and write it down
+            return memo[k]
+
+        return f(n)
+```
+
+- `f(k) = f(k-1) + f(k-2)`, with `f(0) = 1` and `f(negative) = 0` as base cases.
+- Same O(n) time, but O(n) recursion depth too; the bottom-up table above has no recursion.
+
+Accepted on LeetCode in 0 ms.
+
 ## Complexity
 
 - **Time:** O(n).

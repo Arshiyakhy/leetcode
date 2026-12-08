@@ -77,6 +77,30 @@ public:
 
 Accepted on LeetCode in 6 ms.
 
+## Another way I solved it
+
+My first version: for each letter of `s`, find it in a list of `t`'s letters and remove it.
+
+```python
+class Solution(object):
+    def isAnagram(self, s, t):
+        if len(s) != len(t):
+            return False
+        t_list = list(t)
+
+        for char in s:
+            if char in t_list:
+                t_list.remove(char)
+            else:
+                return False
+        return True
+```
+
+- Correct, but `char in t_list` and `t_list.remove(char)` each scan the list, so it's **O(n²)**: 1,039 ms on LeetCode, against 11 ms for counting.
+- Counting with a dict (above) does the same matching in one pass each.
+
+Accepted on LeetCode in 1039 ms.
+
 ## Complexity
 
 - **Time:** O(n) — one pass over each string plus one pass over the map.

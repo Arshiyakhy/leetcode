@@ -149,6 +149,34 @@ struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
 
 Accepted on LeetCode in 0 ms.
 
+## Another way I solved it
+
+One pass with two pointers: move `right` `n` steps ahead, then move both until `right` falls off the end. `left` then sits just before the node to remove.
+
+```python
+class Solution(object):
+    def removeNthFromEnd(self, head, n):
+        dummy = ListNode(0, head)
+        left = dummy
+        right = head
+
+        while n > 0:
+            right = right.next
+            n -= 1
+
+        while right:
+            left = left.next
+            right = right.next
+
+        left.next = left.next.next
+        return dummy.next
+```
+
+- A **dummy** node before `head` means removing the first node needs no special case.
+- One pass instead of two (count, then walk); both are O(n) time, O(1) space.
+
+Accepted on LeetCode in 3 ms.
+
 ## Complexity
 
 - **Time: O(n)** — two full passes over the list (or fewer, since pass 2
