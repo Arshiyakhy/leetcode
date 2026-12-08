@@ -1,18 +1,17 @@
 # Sends a LeetCode drill to your phone 5 times a day (9 AM, 12 PM, 3 PM, 6 PM, 9 PM US Eastern) via ntfy.
-# GitHub cron runs in UTC, so it fires at both the daylight-time and standard-time hours and
-# drill/send.py only sends from the one that lands on a drill time in New York.
+# GitHub's own schedule never fired for this repo, so cron-job.org starts it instead: it calls the
+# workflow_dispatch API with mode "on schedule" at :01 past 9/12/3/6/9 New York time, and
+# drill/send.py sends only if the run lands within 50 minutes after a drill hour.
 # Setup: install the ntfy app, subscribe to your topic, and store it as the repo secret NTFY_TOPIC.
 name: Daily drill
 
 on:
-  schedule:
-    - cron: "3 1,2,13,14,16,17,19,20,22,23 * * *"
   workflow_dispatch:
     inputs:
       mode:
         description: "What to send"
         type: choice
-        options: [the current drill, a given problem, random ones]
+        options: [the current drill, a given problem, random ones, on schedule]
         default: the current drill
       problem:
         description: "Problem number, for 'a given problem' (e.g. 518)"
@@ -40,5 +39,5 @@ jobs:
             "a given problem")   python3 drill/send.py --problem "$PROBLEM" ;;
             "random ones")       python3 drill/send.py --random "$COUNT" ;;
             "the current drill") python3 drill/send.py --now ;;
-            *)                   python3 drill/send.py ;;
+            *)                   python3 drill/send.py ;;   # "on schedule"
           esac
