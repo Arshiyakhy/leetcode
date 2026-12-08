@@ -97,7 +97,7 @@ def nth_in_cycle(group: list[dict], n: int, name: str) -> dict:
 def slot_now(now: datetime) -> int | None:
     """Index of the drill slot this run belongs to, or None when it isn't a drill time.
 
-    The workflow fires at :07 past both possible UTC hours (daylight time and standard time);
+    The workflow fires at :03 past both possible UTC hours (daylight time and standard time);
     a run counts only if it is within 50 minutes after a drill hour in New York time, so the
     other copy, an hour off, does nothing. GitHub can start scheduled runs late, hence the margin."""
     local = new_york(now)
